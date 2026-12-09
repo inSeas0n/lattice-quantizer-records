@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="lq-hero-dark-t lq-hero-dark-d">
+  <title id="lq-hero-dark-t">Lattice Quantizer Records (n = 17..23)</title>
+  <desc id="lq-hero-dark-d">Parametric Λ17*(s* = 1.067834931) &amp; Exact Algebraic Dual Laminated Cross-Sections Λ18*..Λ23*</desc>
+  <defs>
+    <linearGradient id="lq-hero-dark-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4C96FF"/>
+      <stop offset="20%" stop-color="#A8A7FF"/>
+      <stop offset="44%" stop-color="#FF62A1"/>
+      <stop offset="58%" stop-color="#FF595E"/>
+      <stop offset="76%" stop-color="#FFD22E"/>
+      <stop offset="90%" stop-color="#1CD173"/>
+      <stop offset="100%" stop-color="#79C7FF"/>
+    </linearGradient>
+    <clipPath id="lq-hero-dark-card-clip">
+      <rect x="8" y="8" width="1184" height="224" rx="18"/>
+    </clipPath>
+    <radialGradient id="lq-hero-dark-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#FFD22E" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#FFD22E" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#FFD22E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lq-hero-dark-emb-bg" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#272011"/>
+      <stop offset="58%" stop-color="#141319"/>
+      <stop offset="100%" stop-color="#090A0F"/>
+    </radialGradient>
+    <linearGradient id="lq-hero-dark-emb-cell" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD22E" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4C96FF" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="1184" height="224" rx="18" fill="#141619" stroke="#2C313C" stroke-width="1.2"/>
+  <g clip-path="url(#lq-hero-dark-card-clip)">
+    <rect x="8" y="8" width="1184" height="224" fill="url(#lq-hero-dark-glow)"/>
+    <rect x="8" y="8" width="1184" height="4" fill="url(#lq-hero-dark-crown)"/>
+  </g>
+  <g>
+    <circle cx="104.0" cy="122.0" r="68.0" fill="url(#lq-hero-dark-emb-bg)" stroke="#6B561B" stroke-width="2.5"/>
+    <polygon points="166.1,132.8 146.1,143.5 126.1,132.8 126.1,111.2 146.1,100.5 166.1,111.2" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="146.1" cy="122.0" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="145.0,165.8 125.1,176.6 105.1,165.8 105.1,144.3 125.1,133.5 145.0,144.3" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="125.1" cy="155.1" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="102.9,165.8 82.9,176.6 63.0,165.8 63.0,144.3 82.9,133.5 102.9,144.3" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="82.9" cy="155.1" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="81.9,132.8 61.9,143.5 41.9,132.8 41.9,111.2 61.9,100.5 81.9,111.2" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="61.9" cy="122.0" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="102.9,99.7 82.9,110.5 63.0,99.7 63.0,78.2 82.9,67.4 102.9,78.2" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="82.9" cy="88.9" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="145.0,99.7 125.1,110.5 105.1,99.7 105.1,78.2 125.1,67.4 145.0,78.2" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="125.1" cy="88.9" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="130.1,135.2 104.0,148.4 77.9,135.2 77.9,108.8 104.0,95.6 130.1,108.8" fill="url(#lq-hero-dark-emb-cell)" stroke="#FFD22E" stroke-width="2.2"/>
+    <line x1="60.5" y1="122.0" x2="147.5" y2="122.0" stroke="#FFE074" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="60.5" cy="122.0" r="3.8" fill="#FFD22E"/>
+    <circle cx="147.5" cy="122.0" r="3.8" fill="#FFD22E"/>
+    <circle cx="104.0" cy="122.0" r="5.5" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(214.0,42.0)">
+    <path d="M 0 -6.5 A 6.5 6.5 0 0 1 6.5 0" fill="none" stroke="#4285F4" stroke-width="2.7"/>
+    <path d="M 6.5 0 A 6.5 6.5 0 0 1 0 6.5" fill="none" stroke="#EA4335" stroke-width="2.7"/>
+    <path d="M 0 6.5 A 6.5 6.5 0 0 1 -6.5 0" fill="none" stroke="#FBBC04" stroke-width="2.7"/>
+    <path d="M -6.5 0 A 6.5 6.5 0 0 1 0 -6.5" fill="none" stroke="#34A853" stroke-width="2.7"/>
+    <circle cx="0" cy="0" r="3.0" fill="#141619"/>
+  </g>
+  <text x="230" y="46.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.95" fill="#FFE074">NUMERICAL FRONTIER · EXACT FP64 SCHNORR–EUCHNER CVP · v1.0.1</text>
+  <text x="204" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5" fill="#F0F2F5">Lattice Quantizer Records (n = 17..23)</text>
+  <text x="204" y="116" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#C7CDD6">Parametric Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*(s* = 1.067834931) &amp; Exact Algebraic Dual Laminated Cross-Sections Λ<tspan baseline-shift="sub" font-size="72%">18</tspan>*..Λ<tspan baseline-shift="sub" font-size="72%">23</tspan>*</text>
+  <g transform="translate(204.0,152.0)">
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#FFD22E" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#FFD22E"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">7/7 Dimensions</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#FFE074">Beat 2022–23 &amp; 2025 SOTA</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#6B561B" stroke-width="0.6" opacity="0.55"/>
+  </g>
+  <g transform="translate(450.0,152.0)">
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#4C96FF" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#4C96FF"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">8.39M–33.55M</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#8EBCFF">FP64 MC CVP samples/dim</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#2E4E80" stroke-width="0.6" opacity="0.55"/>
+  </g>
+  <g transform="translate(696.0,152.0)">
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#1CD173" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#1CD173"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">+8.38σ at n = 17</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#6FE8B0">Parametric vs rigid Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#245E46" stroke-width="0.6" opacity="0.55"/>
+  </g>
+  <g transform="translate(942.0,152.0)">
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#8D8BFF" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#8D8BFF"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">+13.00σ at n = 23</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#BCB9FF">Dual Λ<tspan baseline-shift="sub" font-size="72%">23</tspan>* vs primal Λ<tspan baseline-shift="sub" font-size="72%">23</tspan></text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#424087" stroke-width="0.6" opacity="0.55"/>
+  </g>
+</svg>

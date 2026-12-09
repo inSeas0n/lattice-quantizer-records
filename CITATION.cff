@@ -14,7 +14,7 @@ identifiers:
     description: "Zenodo concept DOI representing all versions (latest release)"
 license: "CC0-1.0"
 repository-code: "https://github.com/inSeas0n/lattice-quantizer-records"
-url: "https://jordanendres.com"
+url: "https://jordanendres.com/records#lattice-quantizers"
 authors:
   - family-names: "Endres"
     given-names: "Jordan D."

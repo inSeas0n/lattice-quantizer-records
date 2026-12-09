@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="lq-chart-light-t lq-chart-light-d">
+  <title id="lq-chart-light-t">Lattice Quantizer Records NSM Frontier &amp; Parametric Sweep</title>
+  <desc id="lq-chart-light-d">Normalized second moment G_hat frontier across dimensions 17 to 23 versus 2022-23 and 2025 SOTA and Zador bounds, plus the parametric Lambda_17*(s) stretch curve and reconciled 33.55M +8.38 sigma canonical marker.</desc>
+  <defs>
+    <linearGradient id="lq-chart-light-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3085FF"/>
+      <stop offset="20%" stop-color="#81A2FD"/>
+      <stop offset="44%" stop-color="#FE53A0"/>
+      <stop offset="58%" stop-color="#FC413F"/>
+      <stop offset="76%" stop-color="#FDC701"/>
+      <stop offset="90%" stop-color="#01AD57"/>
+      <stop offset="100%" stop-color="#3CC5E9"/>
+    </linearGradient>
+    <clipPath id="lq-chart-light-card-clip">
+      <rect x="8" y="8" width="1184" height="364" rx="18"/>
+    </clipPath>
+    <radialGradient id="lq-chart-light-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#E5A000" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#E5A000" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#E5A000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="1184" height="364" rx="18" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="1.2"/>
+  <g clip-path="url(#lq-chart-light-card-clip)">
+    <rect x="8" y="8" width="1184" height="364" fill="url(#lq-chart-light-glow)"/>
+    <rect x="8" y="8" width="1184" height="4" fill="url(#lq-chart-light-crown)"/>
+  </g>
+  <g transform="translate(38.0,36.0)">
+    <path d="M 0 -6.2 A 6.2 6.2 0 0 1 6.2 0" fill="none" stroke="#4285F4" stroke-width="2.6"/>
+    <path d="M 6.2 0 A 6.2 6.2 0 0 1 0 6.2" fill="none" stroke="#EA4335" stroke-width="2.6"/>
+    <path d="M 0 6.2 A 6.2 6.2 0 0 1 -6.2 0" fill="none" stroke="#FBBC04" stroke-width="2.6"/>
+    <path d="M -6.2 0 A 6.2 6.2 0 0 1 0 -6.2" fill="none" stroke="#34A853" stroke-width="2.6"/>
+    <circle cx="0" cy="0" r="2.9" fill="#FFFFFF"/>
+  </g>
+  <text x="53" y="40.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#945200">RECONCILED FP64 MONTE CARLO NSM FRONTIER &amp; PARAMETRIC Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*(s) SWEEP</text>
+  <text x="1172" y="40.5" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#5C6370">Source: canonical_records_n17_23.json · parametric_n17_sweep.json</text>
+  <rect x="28" y="66" width="594" height="286" rx="14" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
+  <text x="44" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#181A1D">Normalized Second Moment Frontier (n = 17..23, Lower is Better)</text>
+  <g transform="translate(44,105)">
+    <line x1="0" y1="0" x2="16" y2="0" stroke="#3085FF" stroke-width="3"/>    <text x="21" y="3.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#181A1D">Ours Λ_n*</text>
+    <line x1="94" y1="0" x2="110" y2="0" stroke="#E5A000" stroke-width="2.2"/>    <text x="115" y="3.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#945200">2025 SOTA</text>
+    <line x1="186" y1="0" x2="202" y2="0" stroke="#FC413F" stroke-width="1.8" stroke-dasharray="3 2"/>    <text x="207" y="3.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#C21F36">2022–23</text>
+    <line x1="266" y1="0" x2="282" y2="0" stroke="#01AD57" stroke-width="1.6" stroke-dasharray="4 2"/>    <text x="287" y="3.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#0A7740">Zador LB</text>
+    <line x1="354" y1="0" x2="370" y2="0" stroke="#5C6370" stroke-width="1.4" stroke-dasharray="4 3"/>    <text x="375" y="3.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#5C6370">Zador UB</text>
+  </g>
+    <line x1="92" y1="286.4" x2="594" y2="286.4" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="84" y="289.9" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5C6370">0.066</text>
+    <line x1="92" y1="247.3" x2="594" y2="247.3" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="84" y="250.8" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5C6370">0.067</text>
+    <line x1="92" y1="208.1" x2="594" y2="208.1" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="84" y="211.6" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5C6370">0.068</text>
+    <line x1="92" y1="169.0" x2="594" y2="169.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="84" y="172.5" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5C6370">0.069</text>
+    <line x1="92" y1="129.8" x2="594" y2="129.8" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="84" y="133.3" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5C6370">0.070</text>
+    <text x="92.0" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#3B4048">n=17</text>
+    <text x="175.7" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#3B4048">n=18</text>
+    <text x="259.3" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#3B4048">n=19</text>
+    <text x="343.0" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#3B4048">n=20</text>
+    <text x="426.7" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#3B4048">n=21</text>
+    <text x="510.3" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#3B4048">n=22</text>
+    <text x="594.0" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#3B4048">n=23</text>
+    <polygon points="92.0,236.7 175.7,248.1 259.3,258.7 343.0,268.5 426.7,277.7 510.3,286.2 594.0,294.2 594.0,306.0 92.0,306.0" fill="#01AD57" fill-opacity="0.09"/>
+    <polyline points="92.0,134.3 175.7,153.2 259.3,170.6 343.0,186.7 426.7,201.4 510.3,214.9 594.0,227.5" fill="none" stroke="#5C6370" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.65"/>
+    <polyline points="92.0,236.7 175.7,248.1 259.3,258.7 343.0,268.5 426.7,277.7 510.3,286.2 594.0,294.2" fill="none" stroke="#01AD57" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <polyline points="92.0,165.1 175.7,182.3 259.3,154.9 343.0,220.3 426.7,194.0 510.3,187.4 594.0,164.3" fill="none" stroke="#FC413F" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.85"/>
+    <polyline points="92.0,199.1 175.7,208.1 259.3,214.2 343.0,220.3 426.7,217.1 510.3,240.3 594.0,164.3" fill="none" stroke="#E5A000" stroke-width="2.1"/>
+    <polyline points="92.0,203.5 175.7,213.5 259.3,224.2 343.0,237.3 426.7,248.7 510.3,262.9 594.0,277.5" fill="none" stroke="#3085FF" stroke-width="3"/>
+    <circle cx="92.0" cy="199.1" r="3.4" fill="#E5A000"/>
+    <circle cx="92.0" cy="203.5" r="5.2" fill="#3085FF" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="175.7" cy="208.1" r="3.4" fill="#E5A000"/>
+    <circle cx="175.7" cy="213.5" r="5.2" fill="#3085FF" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="259.3" cy="214.2" r="3.4" fill="#E5A000"/>
+    <circle cx="259.3" cy="224.2" r="5.2" fill="#3085FF" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="343.0" cy="220.3" r="3.4" fill="#E5A000"/>
+    <circle cx="343.0" cy="237.3" r="5.2" fill="#3085FF" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="426.7" cy="217.1" r="3.4" fill="#E5A000"/>
+    <circle cx="426.7" cy="248.7" r="5.2" fill="#3085FF" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="510.3" cy="240.3" r="3.4" fill="#E5A000"/>
+    <circle cx="510.3" cy="262.9" r="5.2" fill="#3085FF" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="594.0" cy="164.3" r="3.4" fill="#E5A000"/>
+    <circle cx="594.0" cy="277.5" r="5.2" fill="#3085FF" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="100.0" y="219.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#1557C9">0.068119</text>
+    <rect x="466.0" y="235.5" width="132" height="20" rx="6" fill="#EDF4FF" stroke="#B8D4FF" stroke-width="0.9"/>
+    <text x="532.0" y="249.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1557C9">0.066227 (-2.89e-3)</text>
+  <rect x="642" y="66" width="530" height="286" rx="14" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
+  <text x="658" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#181A1D">Parametric Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*(s) Stretch: 16.78M Sweep vs 33.55M Canonical</text>
+  <text x="658" y="106" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#4D48D6">● 10-pt 16.78M sweep (±2σ)    ◆ 33.55M canonical (+8.38σ over rigid)</text>
+    <line x1="718" y1="306.0" x2="1146" y2="306.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="710" y="309.5" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#5C6370">0.06811</text>
+    <line x1="718" y1="275.3" x2="1146" y2="275.3" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="710" y="278.8" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#5C6370">0.06812</text>
+    <line x1="718" y1="244.7" x2="1146" y2="244.7" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="710" y="248.2" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#5C6370">0.06813</text>
+    <line x1="718" y1="214.0" x2="1146" y2="214.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="710" y="217.5" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#5C6370">0.06814</text>
+    <line x1="718" y1="183.3" x2="1146" y2="183.3" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="710" y="186.8" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#5C6370">0.06815</text>
+    <line x1="718" y1="152.7" x2="1146" y2="152.7" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="710" y="156.2" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#5C6370">0.06816</text>
+    <line x1="718" y1="122.0" x2="1146" y2="122.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="710" y="125.5" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#5C6370">0.06817</text>
+    <text x="741.8" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3B4048">s=0.96</text>
+    <text x="836.9" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3B4048">s=1.00</text>
+    <text x="932.0" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3B4048">s=1.04</text>
+    <text x="1027.1" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3B4048">s=1.08</text>
+    <text x="1122.2" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#3B4048">s=1.12</text>
+    <line x1="718" y1="223.5" x2="1146" y2="223.5" stroke="#FC413F" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="1142.0" y="217.5" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#C21F36">Rigid Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>* (33.55M): 0.068137</text>
+    <polyline points="741.8,146.1 836.9,211.0 884.4,244.4 932.0,260.8 955.8,266.9 979.6,277.0 1003.3,279.5 1027.1,273.1 1074.7,258.8 1122.2,272.9" fill="none" stroke="#7472FE" stroke-width="2.2"/>
+    <line x1="741.8" y1="133.2" x2="741.8" y2="159.1" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="741.8" cy="146.1" r="3.6" fill="#7472FE"/>
+    <line x1="836.9" y1="198.1" x2="836.9" y2="223.9" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="836.9" cy="211.0" r="3.6" fill="#7472FE"/>
+    <line x1="884.4" y1="231.5" x2="884.4" y2="257.3" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="884.4" cy="244.4" r="3.6" fill="#7472FE"/>
+    <line x1="932.0" y1="247.9" x2="932.0" y2="273.7" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="932.0" cy="260.8" r="3.6" fill="#7472FE"/>
+    <line x1="955.8" y1="254.0" x2="955.8" y2="279.8" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="955.8" cy="266.9" r="3.6" fill="#7472FE"/>
+    <line x1="979.6" y1="264.0" x2="979.6" y2="289.9" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="979.6" cy="277.0" r="3.6" fill="#7472FE"/>
+    <line x1="1003.3" y1="266.6" x2="1003.3" y2="292.4" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1003.3" cy="279.5" r="3.6" fill="#7472FE"/>
+    <line x1="1027.1" y1="260.2" x2="1027.1" y2="286.0" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1027.1" cy="273.1" r="3.6" fill="#7472FE"/>
+    <line x1="1074.7" y1="245.9" x2="1074.7" y2="271.8" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1074.7" cy="258.8" r="3.6" fill="#7472FE"/>
+    <line x1="1122.2" y1="260.0" x2="1122.2" y2="285.8" stroke="#7472FE" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1122.2" cy="272.9" r="3.6" fill="#7472FE"/>
+    <line x1="998.2" y1="226.5" x2="998.2" y2="267.6" stroke="#01AD57" stroke-width="2" stroke-dasharray="3 2"/>
+    <line x1="998.2" y1="268.5" x2="998.2" y2="286.8" stroke="#01AD57" stroke-width="2.4"/>
+    <polygon points="998.2,269.6 1006.2,277.6 998.2,285.6 990.2,277.6" fill="#01AD57" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="856" y="130" width="252" height="44" rx="9" fill="#E8F8F2" stroke="#9CE3C8" stroke-width="1.1"/>
+    <text x="866" y="147" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#0A7740">Reconciled 33.55M Canonical s*</text>
+    <text x="866" y="164" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.0" fill="#181A1D">s*=1.067835 · 0.06811925 (+8.38σ)</text>
+</svg>

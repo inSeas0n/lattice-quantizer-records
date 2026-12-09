@@ -1,10 +1,37 @@
-# Lattice Quantizer Records (`n = 17..23`, `v1.0.0`)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="Lattice Quantizer Records (n = 17..23, v1.0.1: Parametric Lambda_17*(s*) and Rigid Lambda_18*..Lambda_23*)" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025975.svg)](https://doi.org/10.5281/zenodo.25025975) · **Version `v1.0.1` DOI:** [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976) *(Concept: [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975))*
+<p align="center">
+  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.0.1"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.0.1"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025976"><img src="https://img.shields.io/badge/v1.0.1_DOI-10.5281%2Fzenodo.25025976-e5a000?style=flat-square" alt="v1.0.1 DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025975"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025975-5c6370?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://github.com/inSeas0n/lattice-quantizer-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/lattice-quantizer-records/verify.yml?branch=main&style=flat-square&label=CI" alt="Verify Lattice Quantizer Records"></a>
+  <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Matrices_%26_Data-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-3085ff?style=flat-square" alt="Code License: MIT"></a>
+  <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
+  <a href="https://jordanendres.com/records#lattice-quantizers"><img src="https://img.shields.io/badge/Interactive_Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
+</p>
+
+# Lattice Quantizer Records (`n = 17..23`, `v1.0.1`)
+
+**Version `v1.0.1` DOI:** [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976) *(Concept: [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975))* · **Showcase:** [jordanendres.com/records#lattice-quantizers](https://jordanendres.com/records#lattice-quantizers)
 
 > **Improved lattice vector quantizers in dimensions 17 through 23: Parametric $\Lambda_{17}^*(s^* = 1.067834931)$ and exact algebraic dual laminated Leech cross-sections $\Lambda_{18}^* \dots \Lambda_{23}^*$, with standalone exact FP64 CPU/GPU Schnorr–Euchner verification.**
 
 This archival repository provides unit-covolume lower-triangular row-generator matrices (`.npy`, `.csv`, and `.txt` under **CC0-1.0**), one single reconciled high-sample FP64 Monte Carlo evaluation table (`data/canonical_records_n17_23.json`), a standalone NumPy/Python CPU exact Schnorr–Euchner verifier (`verify_quantizers.py`), and the optional CUDA FP64 sphere-decoder kernel (`cuda/lattice_cvp_kernels.cu`).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/nsm-frontier-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/nsm-frontier-light.svg">
+    <img alt="Normalized second moment frontier across n=17..23 and parametric Lambda_17*(s) sweep with reconciled 33.55M canonical marker" src="assets/nsm-frontier-light.svg" width="100%">
+  </picture>
+</p>
 
 ## Canonical Results (`n = 17..23`, Reconciled FP64 Monte Carlo)
 
