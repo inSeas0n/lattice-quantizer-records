@@ -1,5 +1,7 @@
 # Lattice Quantizer Records (`n = 17..23`, `v1.0.0`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025975.svg)](https://doi.org/10.5281/zenodo.25025975) · **Version `v1.0.1` DOI:** [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976) *(Concept: [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975))*
+
 > **Improved lattice vector quantizers in dimensions 17 through 23: Parametric $\Lambda_{17}^*(s^* = 1.067834931)$ and exact algebraic dual laminated Leech cross-sections $\Lambda_{18}^* \dots \Lambda_{23}^*$, with standalone exact FP64 CPU/GPU Schnorr–Euchner verification.**
 
 This archival repository provides unit-covolume lower-triangular row-generator matrices (`.npy`, `.csv`, and `.txt` under **CC0-1.0**), one single reconciled high-sample FP64 Monte Carlo evaluation table (`data/canonical_records_n17_23.json`), a standalone NumPy/Python CPU exact Schnorr–Euchner verifier (`verify_quantizers.py`), and the optional CUDA FP64 sphere-decoder kernel (`cuda/lattice_cvp_kernels.cu`).

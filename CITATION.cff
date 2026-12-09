@@ -4,6 +4,14 @@ title: "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Parametr
 type: dataset
 version: "1.0.1"
 date-released: "2026-12-09"
+doi: "10.5281/zenodo.25025976"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25025976"
+    description: "Zenodo archival DOI for v1.0.1"
+  - type: doi
+    value: "10.5281/zenodo.25025975"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license: "CC0-1.0"
 repository-code: "https://github.com/inSeas0n/lattice-quantizer-records"
 url: "https://jordanendres.com"
