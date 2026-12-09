@@ -23,7 +23,13 @@ from lattice_core import (
     prepare_dual_lll_lower,
 )
 
-from verify_quantizers import load_csv_matrix, load_txt_matrix, verify_cvp_voronoi_optimality
+from verify_quantizers import (
+    load_csv_matrix,
+    load_txt_matrix,
+    smith_normal_form_diag,
+    verify_cvp_voronoi_optimality,
+    verify_rigid_dual_gram_invariants,
+)
 
 
 def test_dual_lll_invariants() -> None:
@@ -71,6 +77,11 @@ def test_canonical_matrices_and_json_consistency() -> None:
         assert float(rec["G_hat"]) + 2.0 * float(rec["sigma_1"]) < float(rec["sota_2025_2026_G"])
         assert rec["paired_cpu_gpu_parity"]["blockdim1_guard_passed"] is True
         assert rec["paired_cpu_gpu_parity"]["gpu_vs_cpu_avg_nodes_exact_match"] is True
+        if n >= 18:
+            exp_det = {18: 192, 19: 128, 20: 64, 21: 32, 22: 12, 23: 4}[n]
+            Bp = gen_laminated_from_leech(n, dual=False)
+            exp_snf = smith_normal_form_diag(np.round(Bp @ Bp.T).astype(np.int64))
+            verify_rigid_dual_gram_invariants(L_npy, n, exp_det, exp_snf)
 
 
 def test_cpu_exact_cvp_spot_check() -> None:

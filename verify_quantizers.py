@@ -78,6 +78,83 @@ def load_txt_matrix(path: Path) -> np.ndarray:
     return np.array(rows, dtype=np.float64)
 
 
+def smith_normal_form_diag(M_int: np.ndarray) -> list[int]:
+    """Exact Smith Normal Form invariant factors of a square integer matrix (basis- & rotation-invariant)."""
+    A = [[int(x) for x in row] for row in M_int]
+    n = len(A)
+    diag: list[int] = []
+    for k in range(n):
+        while True:
+            best: tuple[int, int, int] | None = None
+            for i in range(k, n):
+                for j in range(k, n):
+                    v = abs(A[i][j])
+                    if v != 0 and (best is None or v < best[0]):
+                        best = (v, i, j)
+            if best is None:
+                diag.append(0)
+                break
+            _, pi, pj = best
+            if pi != k:
+                A[k], A[pi] = A[pi], A[k]
+            if pj != k:
+                for row in A:
+                    row[k], row[pj] = row[pj], row[k]
+            if A[k][k] < 0:
+                A[k] = [-x for x in A[k]]
+            piv = A[k][k]
+            changed = False
+            for i in range(k + 1, n):
+                if A[i][k] != 0:
+                    q = A[i][k] // piv
+                    for j in range(k, n):
+                        A[i][j] -= q * A[k][j]
+                    if A[i][k] != 0:
+                        changed = True
+            if changed:
+                continue
+            for j in range(k + 1, n):
+                if A[k][j] != 0:
+                    q = A[k][j] // piv
+                    for i in range(k, n):
+                        A[i][j] -= q * A[i][k]
+                    if A[k][j] != 0:
+                        changed = True
+            if changed:
+                continue
+            bad: tuple[int, int] | None = None
+            for i in range(k + 1, n):
+                for j in range(k + 1, n):
+                    if A[i][j] % piv != 0:
+                        bad = (i, j)
+                        break
+                if bad is not None:
+                    break
+            if bad is not None:
+                bi, _ = bad
+                for j in range(k, n):
+                    A[k][j] += A[bi][j]
+                continue
+            diag.append(piv)
+            break
+    return diag
+
+
+def verify_rigid_dual_gram_invariants(L: np.ndarray, n: int, expected_det: int, expected_snf: list[int]) -> None:
+    """Verify basis- and rotation-invariant algebraic identity of unit-covolume dual Lambda_n*."""
+    G_dual_unnorm = (expected_det ** (-1.0 / n)) * (L @ L.T)
+    G_primal = np.linalg.inv(G_dual_unnorm)
+    err = float(np.max(np.abs(G_primal - np.round(G_primal))))
+    assert err < 1e-8, f"n={n} inverse dual Gram not integral (max err={err:.2e})"
+    G_int = np.round(G_primal).astype(np.int64)
+    assert np.array_equal(G_int, G_int.T), f"n={n} inverse dual Gram not symmetric"
+    assert round(float(np.linalg.det(G_int))) == expected_det, f"n={n} primal Gram det != {expected_det}"
+    assert bool(np.all(np.diag(G_int) % 2 == 0)), f"n={n} primal lattice not even"
+    assert int(np.min(np.diag(G_int))) >= 4, f"n={n} primal min norm^2 < 4"
+    snf_actual = smith_normal_form_diag(G_int)
+    assert snf_actual == expected_snf, f"n={n} discriminant SNF mismatch: {snf_actual} != {expected_snf}"
+
+
 def verify_cvp_voronoi_optimality(L: np.ndarray, e: np.ndarray) -> None:
     """Sanity-check that e in Voronoi cell satisfies ||e||^2 <= ||e +/- b_i||^2 for all basis rows."""
     e2 = float(np.dot(e, e))
@@ -157,15 +234,15 @@ def main() -> None:
         cond = float(np.linalg.cond(L_npy @ L_npy.T))
         assert abs(cond - float(rec["gram_cond"])) / cond < 1e-9, f"n={n} gram_cond drift"
 
-        # Verify rigid algebraic equivalence for n=18..23
+        # Verify rigid algebraic equivalence for n=18..23 (unimodular & orthogonal invariant)
         if not args.skip_algebraic and n >= 18:
+            exp_det = {18: 192, 19: 128, 20: 64, 21: 32, 22: 12, 23: 4}[n]
+            Bp = gen_laminated_from_leech(n, dual=False)
+            Gp_regen = np.round(Bp @ Bp.T).astype(np.int64)
+            exp_snf = smith_normal_form_diag(Gp_regen)
+            verify_rigid_dual_gram_invariants(L_npy, n, exp_det, exp_snf)
             L_regen = prepare_dual_lll_lower(gen_laminated_from_leech(n, dual=True))
-            # Check unimodular + orthogonal equivalence via sorted singular values of Gram matrix
-            sv_disk = np.sort(np.linalg.eigvalsh(L_npy @ L_npy.T))
-            sv_regen = np.sort(np.linalg.eigvalsh(L_regen @ L_regen.T))
-            # More directly: check lattice basis transformation L_npy @ Q = U @ L_regen?
-            # Since prepare_dual_lll_lower is deterministic on identical input, check direct closeness!
-            assert np.max(np.abs(sv_disk - sv_regen)) < 1e-9, f"n={n} rigid Lambda_{n}* Gram spectrum drift"
+            verify_rigid_dual_gram_invariants(L_regen, n, exp_det, exp_snf)
 
         # Independent CPU exact Schnorr-Euchner CVP samples
         d2s = []
