@@ -5,7 +5,7 @@ Verifies:
   2. Structural invariants: strictly lower-triangular, positive diagonal, unit covolume (1 +/- 1e-13),
      size-reduced off-diagonals, and Gram condition numbers matching canonical_records_n17_23.json.
   3. Exact algebraic reconstruction from Leech Lambda_24: Conway-Sloane SPLAG Table 6.1 primal
-     Gram determinants (256, 256, 192, 128, 64, 32, 12, 4) and exact Gram-spectrum equivalence
+     Gram determinants (256, 256, 192, 128, 64, 32, 12, 4) and exact primal Gram determinant & Smith Normal Form equivalence
      of rigid Lambda_18*..Lambda_23* matrices on disk.
   4. Independent CPU exact Schnorr-Euchner CVP verification on E8 and all 7 canonical lattices
      n = 17..23 (plus optional SHA256SUMS.txt verification via --check-sha256).

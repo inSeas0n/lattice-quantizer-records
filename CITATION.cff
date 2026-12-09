@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these lattice quantizer generator matrices or verification scripts, please cite this dataset. Matrices and tables are CC0-1.0; code is MIT."
 title: "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Parametric Lambda_17*(s*) and Dual Laminated Lattices Lambda_18*..Lambda_23*)"
 type: dataset
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-09"
 license: "CC0-1.0"
 repository-code: "https://github.com/inSeas0n/lattice-quantizer-records"

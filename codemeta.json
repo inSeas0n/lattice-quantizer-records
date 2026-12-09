@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "lattice-quantizer-records",
   "description": "Improved lattice vector quantizers in dimensions 17 through 23 (Parametric Lambda_17*(s* = 1.067834931) and exact algebraic dual laminated Leech cross-sections Rigid Lambda_18*..Lambda_23*), accompanied by reconciled 8.39M-33.55M sample exact FP64 Schnorr-Euchner NSM tables, unit-covolume lower-triangular generator matrices (.npy/.csv/.txt), standalone CPU verifier, and CUDA FP64 sphere-decoding kernels.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "datePublished": "2026-12-09",
   "license": [
     "https://spdx.org/licenses/CC0-1.0",
