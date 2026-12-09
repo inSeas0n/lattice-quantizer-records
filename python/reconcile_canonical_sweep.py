@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -28,15 +29,15 @@ from lattice_core import (
     prepare_dual_lll_lower,
 )
 
-SOURCE_PARAM_N17 = Path(
-    r"C:\Antigravity\Research\lattice_quantizer_frontier\results\record_parametric_Lambda17_star.npy"
-)
-SOURCE_PARAM_SWEEP = Path(
-    r"C:\Antigravity\Research\lattice_quantizer_frontier\results\parametric_n17_proof.json"
-)
-
 DATA_DIR = REPO_ROOT / "data"
 MAT_DIR = DATA_DIR / "matrices"
+
+SOURCE_PARAM_N17 = Path(
+    os.environ.get("LQR_SOURCE_PARAM_N17", str(MAT_DIR / "lambda17_star_parametric.npy"))
+)
+SOURCE_PARAM_SWEEP = Path(
+    os.environ.get("LQR_SOURCE_PARAM_SWEEP", str(DATA_DIR / "parametric_n17_sweep.json"))
+)
 
 # Literature baselines (verified against primary IEEE TIT / TCOMM / arXiv sources):
 # - Agrell & Allen (2023), IEEE TIT 69(12):7650-7658 (arXiv:2202.09605v2, Table 1)
