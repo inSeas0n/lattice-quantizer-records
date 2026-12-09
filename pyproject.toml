@@ -1,0 +1,27 @@
+[project]
+name = "lattice-quantizer-records"
+version = "1.0.0"
+description = "Improved lattice vector quantizers in dimensions 17 through 23 (Parametric Lambda_17*(s*) and rigid dual laminated lattices Lambda_18*..Lambda_23*) with standalone exact CPU/GPU Schnorr-Euchner CVP verification."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+dependencies = [
+  "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

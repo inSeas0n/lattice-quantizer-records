@@ -1,0 +1,34 @@
+{
+  "title": "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Parametric Lambda_17*(s*) and Dual Laminated Lattices Lambda_18*..Lambda_23*)",
+  "description": "Archival v1.0.0 public-domain (CC0-1.0) generator matrices (.npy, .csv, .txt) and reconciled high-sample FP64 Monte Carlo normalized second moment (NSM) evaluations for seven improved lattice quantizers in dimensions n = 17..23: the 1-parameter anisotropic stretch family Parametric Lambda_17*(s* = 1.067834931) and the exact algebraic dual laminated Leech cross-sections Rigid Lambda_18* through Rigid Lambda_23*. Every lattice strictly surpasses both the 2022-2023 published baselines (Lyu-Wang-Ling-Chen 2022, Agrell-Allen 2023) and the 2025 gradient-fusion baselines (Zhang-Cao-Li-Yu, arXiv:2502.06887) using 8.39M to 33.55M exact unbounded FP64 Schnorr-Euchner CVP samples per dimension, with bit-exact paired CPU/GPU parity, exact Conway-Sloane SPLAG Table 6.1 primal Gram determinant verification, and a standalone NumPy/Python CPU verifier. Generator matrices and result tables are CC0-1.0; verification and CUDA scripts are MIT-licensed.",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "CC0-1.0",
+  "creators": [
+    {
+      "name": "Endres, Jordan D."
+    }
+  ],
+  "keywords": [
+    "lattice quantizers",
+    "normalized second moment",
+    "laminated lattices",
+    "Leech lattice",
+    "Schnorr-Euchner sphere decoder",
+    "closest vector problem",
+    "Zador bound",
+    "vector quantization"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/lattice-quantizer-records",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
