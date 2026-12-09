@@ -61,7 +61,7 @@ This archival repository provides unit-covolume lower-triangular row-generator m
 - S. Lyu, Z. Wang, C. Ling, and H. Chen, *"Better lattice quantizers constructed from complex integers,"* IEEE Trans. Commun., vol. 70, no. 12, pp. 7932–7940, 2022 (`arXiv:2204.01105`).
 - Y. Zhang, Z. Cao, J. Li, and Y. Yu, *"Gradient based method for the fusion of lattice quantizers,"* Feb. 2025 (`arXiv:2502.06887`).
 - E. Agrell, D. Pook-Kolb, and B. Allen, *"Optimization and identification of lattice quantizers,"* IEEE Trans. Inf. Theory, Aug. 2025 (`arXiv:2401.01799`).
-- P. Graham, *"Local optimality of the laminated lattice $\Lambda_{23}$,"* Dec. 2026 (`doi:10.5281/zenodo.24989652`).
+- P. Graham, *"Local optimality of the laminated lattice $`\Lambda_{23}`$,"* Dec. 2026 (`doi:10.5281/zenodo.24989652`).
 - J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups* (SPLAG), 3rd ed., Springer, 1999.
 
 ## Quick Verification (CPU-Only, Zero GPU Required)
