@@ -1,14 +1,11 @@
 cff-version: 1.2.0
-message: "If you use these lattice quantizer generator matrices or verification scripts, please cite this dataset. Matrices and tables are CC0-1.0; code is MIT."
-title: "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Parametric Lambda_17*(s*) and Dual Laminated Lattices Lambda_18*..Lambda_23*)"
+message: "If you use these lattice quantizer generator matrices, formal certificates, or verification scripts, please cite this dataset. Matrices, tables, and proof witnesses are CC0-1.0; code is MIT."
+title: "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Steiner Parametric Lambda_17*..Lambda_19* and Dual Laminated Lattices Lambda_20*..Lambda_23*)"
 type: dataset
-version: "1.0.1"
-date-released: "2026-12-09"
-doi: "10.5281/zenodo.25025976"
+version: "1.1.0"
+date-released: "2026-12-10"
+doi: "10.5281/zenodo.25025975"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25025976"
-    description: "Zenodo archival DOI for v1.0.1"
   - type: doi
     value: "10.5281/zenodo.25025975"
     description: "Zenodo concept DOI representing all versions (latest release)"
@@ -26,6 +23,8 @@ keywords:
   - normalized-second-moment
   - laminated-lattices
   - leech-lattice
+  - steiner-system
   - schnorr-euchner
   - closest-vector-problem
   - vector-quantization
+  - lean4

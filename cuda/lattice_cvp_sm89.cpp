@@ -1,5 +1,6 @@
-// Native C++20 Host Driver & Shared DLL (`lattice_cvp_sm89.dll`) for Exact FP64 GPU Lattice CVP.
-// Uses runtime NVRTC compilation and the CUDA Driver API (`nvcuda.dll`) so no static CUDA SDK link is required.
+// Native C++20 Host Driver & Shared DLL (`lattice_cvp_sm89.dll` + CLI) for Exact FP64 GPU Lattice CVP.
+// Exposes a clean C ABI so Python (`ctypes`) keeps the CUDA context & compiled CUBIN resident in VRAM
+// with ZERO subprocess / NVRTC recompilation overhead across thousands of Zamir-Feder MM iterations!
 //
 // Exports:
 //   int lcvp_init(const char* cu_path);
@@ -32,38 +33,6 @@ using CUevent = void*;
 using CUdeviceptr = uint64_t;
 using nvrtcProgram = void*;
 
-std::string get_env_str(const char* name) {
-    char buf[MAX_PATH] = {};
-    DWORD n = GetEnvironmentVariableA(name, buf, MAX_PATH);
-    if (n > 0 && n < MAX_PATH) return std::string(buf, n);
-    return {};
-}
-
-bool try_load_nvrtc_from_dir(const std::string& dir, HMODULE& h_builtins, HMODULE& h_nvrtc) {
-    static const char* kPairs[][2] = {
-        {"nvrtc-builtins64_130.dll", "nvrtc64_130_0.dll"},
-        {"nvrtc-builtins64_129.dll", "nvrtc64_120_0.dll"},
-        {"nvrtc-builtins64_128.dll", "nvrtc64_120_0.dll"},
-        {"nvrtc-builtins64_126.dll", "nvrtc64_120_0.dll"},
-        {"nvrtc-builtins64_124.dll", "nvrtc64_120_0.dll"},
-    };
-    if (!dir.empty()) SetDllDirectoryA(dir.c_str());
-    for (const auto& pair : kPairs) {
-        std::string b_path = dir.empty() ? std::string(pair[0]) : (dir + "\\" + pair[0]);
-        std::string n_path = dir.empty() ? std::string(pair[1]) : (dir + "\\" + pair[1]);
-        HMODULE hb = LoadLibraryA(b_path.c_str());
-        HMODULE hn = LoadLibraryA(n_path.c_str());
-        if (hb && hn) {
-            h_builtins = hb;
-            h_nvrtc = hn;
-            return true;
-        }
-        if (hn) FreeLibrary(hn);
-        if (hb) FreeLibrary(hb);
-    }
-    return false;
-}
-
 struct CudaRuntime {
     bool initialized = false;
     HMODULE h_builtins = nullptr;
@@ -74,6 +43,8 @@ struct CudaRuntime {
     CUmodule mod = nullptr;
     CUfunction fn_batch_cov = nullptr;
     CUfunction fn_nsm_only = nullptr;
+    CUfunction fn_nsm_cv = nullptr;
+    CUfunction fn_paired_crn = nullptr;
 
     int (*nvrtcCreateProgram)(nvrtcProgram*, const char*, const char*, int, const char* const*, const char* const*) = nullptr;
     int (*nvrtcCompileProgram)(nvrtcProgram, int, const char* const*) = nullptr;
@@ -104,8 +75,13 @@ struct CudaRuntime {
     int (*cuEventSynchronize)(CUevent) = nullptr;
     int (*cuEventElapsedTime)(float*, CUevent, CUevent) = nullptr;
 
+    // Reusable device buffers to avoid repeated cuMemAlloc/Free overhead
     CUdeviceptr d_L = 0;
     size_t cap_L = 0;
+    CUdeviceptr d_L0 = 0;
+    size_t cap_L0 = 0;
+    CUdeviceptr d_V = 0;
+    size_t cap_V = 0;
     CUdeviceptr d_cov = 0;
     size_t cap_cov = 0;
     CUdeviceptr d_stats = 0;
@@ -128,25 +104,18 @@ struct CudaRuntime {
 
     int init(const char* cu_path) {
         if (initialized) return 0;
-        std::vector<std::string> candidate_dirs;
-        if (auto d = get_env_str("NVRTC_DLL_DIR"); !d.empty()) candidate_dirs.push_back(d);
-        if (auto c = get_env_str("CUDA_PATH"); !c.empty()) candidate_dirs.push_back(c + "\\bin");
-        if (auto la = get_env_str("LOCALAPPDATA"); !la.empty()) {
-            candidate_dirs.push_back(la + "\\Programs\\Ollama\\lib\\ollama\\cuda_v13");
-            candidate_dirs.push_back(la + "\\Programs\\Ollama\\lib\\ollama\\cuda_v12");
+        std::string nvrtc_dir = "C:\\Users\\jdend\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13";
+        char env_buf[MAX_PATH] = {};
+        DWORD n = GetEnvironmentVariableA("LOCALAPPDATA", env_buf, MAX_PATH);
+        if (n > 0 && n < MAX_PATH) {
+            nvrtc_dir = std::string(env_buf) + "\\Programs\\Ollama\\lib\\ollama\\cuda_v13";
         }
-        candidate_dirs.emplace_back("");
-
-        bool loaded_nvrtc = false;
-        for (const auto& dir : candidate_dirs) {
-            if (try_load_nvrtc_from_dir(dir, h_builtins, h_nvrtc)) {
-                loaded_nvrtc = true;
-                break;
-            }
-        }
-        h_cuda = LoadLibraryA("nvcuda.dll");
-        if (!loaded_nvrtc || !h_cuda) {
-            std::fprintf(stderr, "[lcvp] failed loading NVRTC/nvcuda DLLs (set NVRTC_DLL_DIR or CUDA_PATH)\n");
+        SetDllDirectoryA(nvrtc_dir.c_str());
+        h_builtins = LoadLibraryA((nvrtc_dir + "\\nvrtc-builtins64_130.dll").c_str());
+        h_nvrtc = LoadLibraryA((nvrtc_dir + "\\nvrtc64_130_0.dll").c_str());
+        h_cuda = LoadLibraryA("C:\\Windows\\System32\\nvcuda.dll");
+        if (!h_builtins || !h_nvrtc || !h_cuda) {
+            std::fprintf(stderr, "[lcvp] failed loading NVRTC/nvcuda DLLs\n");
             return -1;
         }
         if (!load_sym(h_nvrtc, "nvrtcCreateProgram", nvrtcCreateProgram)) return -2;
@@ -187,10 +156,7 @@ struct CudaRuntime {
         nvrtcProgram prog = nullptr;
         int rc = nvrtcCreateProgram(&prog, src.c_str(), "lattice_cvp_kernels.cu", 0, nullptr, nullptr);
         if (rc != 0) { std::fprintf(stderr, "[lcvp] nvrtcCreateProgram rc=%d\n", rc); return -5; }
-        std::string arch = get_env_str("LCVP_GPU_ARCH");
-        if (arch.empty()) arch = "sm_89";
-        std::string arch_opt = "--gpu-architecture=" + arch;
-        const char* opts[] = {arch_opt.c_str()};
+        const char* opts[] = {"--gpu-architecture=sm_89"};
         rc = nvrtcCompileProgram(prog, 1, opts);
         size_t log_sz = 0;
         nvrtcGetProgramLogSize(prog, &log_sz);
@@ -213,6 +179,8 @@ struct CudaRuntime {
         if ((rc = cuModuleLoadData(&mod, cubin.data())) != 0) return -10;
         if ((rc = cuModuleGetFunction(&fn_batch_cov, mod, "lattice_batch_eval_cov_fp64")) != 0) return -11;
         if ((rc = cuModuleGetFunction(&fn_nsm_only, mod, "lattice_eval_nsm_only_fp64")) != 0) return -12;
+        if ((rc = cuModuleGetFunction(&fn_nsm_cv, mod, "lattice_eval_nsm_cv_fp64")) != 0) return -13;
+        if ((rc = cuModuleGetFunction(&fn_paired_crn, mod, "lattice_paired_crn_fp64")) != 0) return -14;
 
         initialized = true;
         return 0;
@@ -222,10 +190,12 @@ struct CudaRuntime {
         if (!initialized) return;
         cuCtxSetCurrent(ctx);
         if (d_L) cuMemFree_v2(d_L);
+        if (d_L0) cuMemFree_v2(d_L0);
+        if (d_V) cuMemFree_v2(d_V);
         if (d_cov) cuMemFree_v2(d_cov);
         if (d_stats) cuMemFree_v2(d_stats);
-        d_L = d_cov = d_stats = 0;
-        cap_L = cap_cov = cap_stats = 0;
+        d_L = d_L0 = d_V = d_cov = d_stats = 0;
+        cap_L = cap_L0 = cap_V = cap_cov = cap_stats = 0;
         if (ctx) cuCtxDestroy_v2(ctx);
         ctx = nullptr;
         initialized = false;
@@ -349,6 +319,129 @@ __declspec(dllexport) int lcvp_eval_nsm_fp64(
     rc = g_rt.cuLaunchKernel(
         g_rt.fn_nsm_only,
         (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        shmem, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(stats_out, g_rt.d_stats, sz_stats)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int lcvp_eval_nsm_cv_fp64(
+    int n,
+    int num_blocks,
+    int threads_per_block,
+    int samples_per_thread,
+    uint64_t base_seed,
+    const double* L_in,
+    double* stats_out,
+    double* out_ms
+) {
+    if (!g_rt.initialized) return -100;
+    if (n < 1 || n > 24) return -101;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t nn = (size_t)n * (size_t)n;
+    size_t sz_L = nn * sizeof(double);
+    size_t sz_stats = 8 * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_L, g_rt.cap_L, sz_L)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_stats, g_rt.cap_stats, sz_stats)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_L, L_in, sz_L)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_stats)) != 0) return rc;
+
+    unsigned shmem = (unsigned)((nn + (size_t)n + 7) * sizeof(double));
+    void* args[] = {
+        &n, &samples_per_thread, &base_seed,
+        &g_rt.d_L, &g_rt.d_stats
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_nsm_cv,
+        (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        shmem, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(stats_out, g_rt.d_stats, sz_stats)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int lcvp_paired_crn_fp64(
+    int n,
+    int num_replicas,
+    int blocks_per_rep,
+    int threads_per_block,
+    int samples_per_thread,
+    uint64_t base_seed,
+    const double* L0_in,
+    const double* L1_batch_in,
+    const int64_t* V_batch_in,
+    double* stats_out,
+    double* out_ms
+) {
+    if (!g_rt.initialized) return -100;
+    if (n < 1 || n > 24 || num_replicas < 1) return -101;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t nn = (size_t)n * (size_t)n;
+    size_t sz_L0 = nn * sizeof(double);
+    size_t sz_L1 = (size_t)num_replicas * nn * sizeof(double);
+    size_t sz_V = (size_t)num_replicas * nn * sizeof(int64_t);
+    size_t sz_stats = (size_t)num_replicas * 11 * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_L0, g_rt.cap_L0, sz_L0)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_L, g_rt.cap_L, sz_L1)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_V, g_rt.cap_V, sz_V)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_stats, g_rt.cap_stats, sz_stats)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_L0, L0_in, sz_L0)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_L, L1_batch_in, sz_L1)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_V, V_batch_in, sz_V)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_stats)) != 0) return rc;
+
+    unsigned shmem = (unsigned)((3 * nn + 2 * (size_t)n + 10) * sizeof(double));
+    void* args[] = {
+        &n, &samples_per_thread, &base_seed,
+        &g_rt.d_L0, &g_rt.d_L, &g_rt.d_V, &g_rt.d_stats
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_paired_crn,
+        (unsigned)blocks_per_rep, (unsigned)num_replicas, 1,
         (unsigned)threads_per_block, 1, 1,
         shmem, nullptr, args, nullptr
     );

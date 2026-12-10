@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="lq-chart-dark-t lq-chart-dark-d">
-  <title id="lq-chart-dark-t">Lattice Quantizer Records NSM Frontier &amp; Parametric Sweep</title>
-  <desc id="lq-chart-dark-d">Normalized second moment G_hat frontier across dimensions 17 to 23 versus 2022-23 and 2025 SOTA and Zador bounds, plus the parametric Lambda_17*(s) stretch curve and reconciled 33.55M +8.38 sigma canonical marker.</desc>
+  <title id="lq-chart-dark-t">Lattice Quantizer Records NSM Frontier &amp; Steiner Parametric Sweep</title>
+  <desc id="lq-chart-dark-d">Normalized second moment G_hat frontier across dimensions 17 to 23 versus 2022-23 and 2025 SOTA and Zador bounds, plus the exact octad-projector Lambda_17*(s) Paired-CRN stretch curve and reconciled 67.11M canonical marker.</desc>
   <defs>
     <linearGradient id="lq-chart-dark-crown" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#4C96FF"/>
@@ -32,7 +32,7 @@
     <path d="M -6.2 0 A 6.2 6.2 0 0 1 0 -6.2" fill="none" stroke="#34A853" stroke-width="2.6"/>
     <circle cx="0" cy="0" r="2.9" fill="#141619"/>
   </g>
-  <text x="53" y="40.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#FFE074">RECONCILED FP64 MONTE CARLO NSM FRONTIER &amp; PARAMETRIC Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*(s) SWEEP</text>
+  <text x="53" y="40.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#FFE074">RECONCILED FP64 MONTE CARLO NSM FRONTIER &amp; STEINER Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*(s) CRN SWEEP</text>
   <text x="1172" y="40.5" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" fill="#8F97A6">Source: canonical_records_n17_23.json · parametric_n17_sweep.json</text>
   <rect x="28" y="66" width="594" height="286" rx="14" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
   <text x="44" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F2F5">Normalized Second Moment Frontier (n = 17..23, Lower is Better)</text>
@@ -65,19 +65,19 @@
     <polyline points="92.0,236.7 175.7,248.1 259.3,258.7 343.0,268.5 426.7,277.7 510.3,286.2 594.0,294.2" fill="none" stroke="#1CD173" stroke-width="1.6" stroke-dasharray="4 3"/>
     <polyline points="92.0,165.1 175.7,182.3 259.3,154.9 343.0,220.3 426.7,194.0 510.3,187.4 594.0,164.3" fill="none" stroke="#FF595E" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.85"/>
     <polyline points="92.0,199.1 175.7,208.1 259.3,214.2 343.0,220.3 426.7,217.1 510.3,240.3 594.0,164.3" fill="none" stroke="#FFD22E" stroke-width="2.1"/>
-    <polyline points="92.0,203.5 175.7,213.5 259.3,224.2 343.0,237.3 426.7,248.7 510.3,262.9 594.0,277.5" fill="none" stroke="#4C96FF" stroke-width="3"/>
+    <polyline points="92.0,203.5 175.7,213.7 259.3,224.2 343.0,237.5 426.7,248.9 510.3,263.0 594.0,277.5" fill="none" stroke="#4C96FF" stroke-width="3"/>
     <circle cx="92.0" cy="199.1" r="3.4" fill="#FFD22E"/>
     <circle cx="92.0" cy="203.5" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
     <circle cx="175.7" cy="208.1" r="3.4" fill="#FFD22E"/>
-    <circle cx="175.7" cy="213.5" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
+    <circle cx="175.7" cy="213.7" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
     <circle cx="259.3" cy="214.2" r="3.4" fill="#FFD22E"/>
     <circle cx="259.3" cy="224.2" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
     <circle cx="343.0" cy="220.3" r="3.4" fill="#FFD22E"/>
-    <circle cx="343.0" cy="237.3" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
+    <circle cx="343.0" cy="237.5" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
     <circle cx="426.7" cy="217.1" r="3.4" fill="#FFD22E"/>
-    <circle cx="426.7" cy="248.7" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
+    <circle cx="426.7" cy="248.9" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
     <circle cx="510.3" cy="240.3" r="3.4" fill="#FFD22E"/>
-    <circle cx="510.3" cy="262.9" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
+    <circle cx="510.3" cy="263.0" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
     <circle cx="594.0" cy="164.3" r="3.4" fill="#FFD22E"/>
     <circle cx="594.0" cy="277.5" r="5.2" fill="#4C96FF" stroke="#141619" stroke-width="1.8"/>
     <text x="100.0" y="219.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#8EBCFF">0.068119</text>
@@ -85,8 +85,8 @@
     <rect x="438.0" y="223.5" width="146" height="20" rx="6" fill="#17243B" stroke="#2E4E80" stroke-width="0.9"/>
     <text x="511.0" y="237.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="700" fill="#8EBCFF">0.066227 (-2.89e-03)</text>
   <rect x="642" y="66" width="530" height="286" rx="14" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
-  <text x="658" y="87" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F2F5">Parametric Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*(s) Stretch: 16.78M Sweep vs 33.55M Canonical</text>
-  <text x="658" y="110" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#BCB9FF">● 10-pt 16.78M sweep (±2σ)    ◆ 33.55M canonical (+8.38σ over rigid)</text>
+  <text x="658" y="87" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F2F5">Steiner Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*(s) Stretch: 8.39M Paired-CRN vs 67.11M Canonical</text>
+  <text x="658" y="110" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#BCB9FF">● 10-pt 8.39M Paired-CRN (±2σ)   ◆ 67.11M canonical (+140.6σ CRN)</text>
     <line x1="718" y1="306.0" x2="1146" y2="306.0" stroke="#262B36" stroke-width="1" stroke-dasharray="3 3"/>
     <text x="710" y="309.5" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" fill="#8F97A6">0.06811</text>
     <line x1="718" y1="276.0" x2="1146" y2="276.0" stroke="#262B36" stroke-width="1" stroke-dasharray="3 3"/>
@@ -106,33 +106,33 @@
     <text x="932.0" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#C7CDD6">s=1.04</text>
     <text x="1027.1" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#C7CDD6">s=1.08</text>
     <text x="1122.2" y="324.0" text-anchor="middle" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#C7CDD6">s=1.12</text>
-    <line x1="718" y1="225.3" x2="1146" y2="225.3" stroke="#FF595E" stroke-width="1.5" stroke-dasharray="5 3"/>
-    <text x="1142.0" y="219.3" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#FF94B2">Rigid Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>* (33.55M): 0.068137</text>
-    <polyline points="741.8,149.6 836.9,213.1 884.4,245.7 932.0,261.8 955.8,267.8 979.6,277.6 1003.3,280.1 1027.1,273.8 1074.7,259.9 1122.2,273.6" fill="none" stroke="#8D8BFF" stroke-width="2.2"/>
-    <line x1="741.8" y1="137.0" x2="741.8" y2="162.3" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="741.8" cy="149.6" r="3.6" fill="#8D8BFF"/>
-    <line x1="836.9" y1="200.5" x2="836.9" y2="225.7" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="836.9" cy="213.1" r="3.6" fill="#8D8BFF"/>
-    <line x1="884.4" y1="233.1" x2="884.4" y2="258.4" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="884.4" cy="245.7" r="3.6" fill="#8D8BFF"/>
-    <line x1="932.0" y1="249.1" x2="932.0" y2="274.4" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="932.0" cy="261.8" r="3.6" fill="#8D8BFF"/>
-    <line x1="955.8" y1="255.1" x2="955.8" y2="280.4" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="955.8" cy="267.8" r="3.6" fill="#8D8BFF"/>
-    <line x1="979.6" y1="265.0" x2="979.6" y2="290.2" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="979.6" cy="277.6" r="3.6" fill="#8D8BFF"/>
-    <line x1="1003.3" y1="267.4" x2="1003.3" y2="292.7" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="1003.3" cy="280.1" r="3.6" fill="#8D8BFF"/>
-    <line x1="1027.1" y1="261.2" x2="1027.1" y2="286.4" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="1027.1" cy="273.8" r="3.6" fill="#8D8BFF"/>
-    <line x1="1074.7" y1="247.2" x2="1074.7" y2="272.5" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="1074.7" cy="259.9" r="3.6" fill="#8D8BFF"/>
-    <line x1="1122.2" y1="261.0" x2="1122.2" y2="286.3" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
-    <circle cx="1122.2" cy="273.6" r="3.6" fill="#8D8BFF"/>
-    <line x1="998.2" y1="228.3" x2="998.2" y2="268.2" stroke="#1CD173" stroke-width="2" stroke-dasharray="3 2"/>
-    <line x1="998.2" y1="269.3" x2="998.2" y2="287.2" stroke="#1CD173" stroke-width="2.4"/>
-    <polygon points="998.2,270.2 1006.2,278.2 998.2,286.2 990.2,278.2" fill="#1CD173" stroke="#141619" stroke-width="2"/>
-    <rect x="856" y="132" width="256" height="44" rx="9" fill="#112920" stroke="#245E46" stroke-width="1.1"/>
-    <text x="866" y="149" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#6FE8B0">Reconciled 33.55M Canonical s*</text>
-    <text x="866" y="166" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.0" fill="#F0F2F5">s*=1.067835 · 0.06811925 (+8.38σ)</text>
+    <line x1="718" y1="220.3" x2="1146" y2="220.3" stroke="#FF595E" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="1142.0" y="214.3" text-anchor="end" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="600" fill="#FF94B2">Rigid Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>* (33.55M): 0.068139</text>
+    <polyline points="741.8,149.5 836.9,220.3 884.4,244.0 932.0,260.7 979.6,270.9 1003.3,273.7 1027.1,275.1 1043.5,275.2 1074.7,273.6 1122.2,267.0" fill="none" stroke="#8D8BFF" stroke-width="2.2"/>
+    <line x1="741.8" y1="148.8" x2="741.8" y2="150.3" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="741.8" cy="149.5" r="3.6" fill="#8D8BFF"/>
+    <line x1="836.9" y1="202.4" x2="836.9" y2="238.2" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="836.9" cy="220.3" r="3.6" fill="#8D8BFF"/>
+    <line x1="884.4" y1="243.6" x2="884.4" y2="244.4" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="884.4" cy="244.0" r="3.6" fill="#8D8BFF"/>
+    <line x1="932.0" y1="259.9" x2="932.0" y2="261.4" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="932.0" cy="260.7" r="3.6" fill="#8D8BFF"/>
+    <line x1="979.6" y1="269.8" x2="979.6" y2="272.0" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="979.6" cy="270.9" r="3.6" fill="#8D8BFF"/>
+    <line x1="1003.3" y1="272.4" x2="1003.3" y2="275.0" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1003.3" cy="273.7" r="3.6" fill="#8D8BFF"/>
+    <line x1="1027.1" y1="273.6" x2="1027.1" y2="276.5" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1027.1" cy="275.1" r="3.6" fill="#8D8BFF"/>
+    <line x1="1043.5" y1="273.6" x2="1043.5" y2="276.8" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1043.5" cy="275.2" r="3.6" fill="#8D8BFF"/>
+    <line x1="1074.7" y1="271.8" x2="1074.7" y2="275.4" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1074.7" cy="273.6" r="3.6" fill="#8D8BFF"/>
+    <line x1="1122.2" y1="264.8" x2="1122.2" y2="269.1" stroke="#8D8BFF" stroke-width="1.4" opacity="0.75"/>
+    <circle cx="1122.2" cy="267.0" r="3.6" fill="#8D8BFF"/>
+    <line x1="1043.5" y1="223.3" x2="1043.5" y2="268.3" stroke="#1CD173" stroke-width="2" stroke-dasharray="3 2"/>
+    <line x1="1043.5" y1="272.1" x2="1043.5" y2="284.4" stroke="#1CD173" stroke-width="2.4"/>
+    <polygon points="1043.5,270.3 1051.5,278.3 1043.5,286.3 1035.5,278.3" fill="#1CD173" stroke="#141619" stroke-width="2"/>
+    <rect x="850" y="132" width="268" height="44" rx="9" fill="#112920" stroke="#245E46" stroke-width="1.1"/>
+    <text x="860" y="149" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#6FE8B0">Reconciled 67.11M Canonical s*</text>
+    <text x="860" y="166" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#F0F2F5">s*=1.08691 · 0.06811925 (+140.6σ CRN)</text>
 </svg>

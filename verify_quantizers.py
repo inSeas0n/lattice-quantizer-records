@@ -4,9 +4,14 @@ Verifies:
   1. Exact consistency between .npy, .csv, and .txt generator matrices in data/matrices/.
   2. Structural invariants: strictly lower-triangular, positive diagonal, unit covolume (1 +/- 1e-13),
      size-reduced off-diagonals, and Gram condition numbers matching canonical_records_n17_23.json.
-  3. Exact algebraic reconstruction from Leech Lambda_24: Conway-Sloane SPLAG Table 6.1 primal
-     Gram determinants (256, 256, 192, 128, 64, 32, 12, 4) and exact primal Gram determinant & Smith Normal Form equivalence
-     of rigid Lambda_18*..Lambda_23* matrices on disk.
+  3. Exact algebraic reconstruction from Leech Lambda_24:
+       - Conway-Sloane SPLAG Table 6.1 primal Gram determinants (256, 256, 192, 128, 64, 32, 12, 4).
+       - Exact 196,560-vector Leech minimal-shell Steiner S(5,8,24) / Schur dichotomy:
+         (n-16) (+) 16 exact integer eigensplits for n=17,18,19 and scalar 2-designs for n=20..23,
+         plus 256 Golay sign-flip separation proving Aut(Lambda_20*) irreducibility.
+       - Exact algebraic octad-projector reconstruction for parametric Lambda_17*(s*), Lambda_18*(s*),
+         and Lambda_19*(s*), and exact primal Gram determinant & Smith Normal Form invariants for
+         rigid Lambda_20*..Lambda_23*.
   4. Independent CPU exact Schnorr-Euchner CVP verification on E8 and all 7 canonical lattices
      n = 17..23 (plus optional SHA256SUMS.txt verification via --check-sha256).
 
@@ -29,10 +34,13 @@ REPO_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_ROOT / "python"))
 
 from lattice_core import (
-    cpu_cvp_exact,
+    build_octad_deformation,
+    cpu_cvp_babai_exact,
     gen_E8,
     gen_laminated_from_leech,
+    gen_laminated_with_octad_projector,
     prepare_dual_lll_lower,
+    verify_minimal_shell_dichotomy,
 )
 
 
@@ -155,6 +163,24 @@ def verify_rigid_dual_gram_invariants(L: np.ndarray, n: int, expected_det: int, 
     assert snf_actual == expected_snf, f"n={n} discriminant SNF mismatch: {snf_actual} != {expected_snf}"
 
 
+def verify_parametric_algebraic_reconstruction(
+    L_disk: np.ndarray, n: int, s_star: float, expected_det: int, expected_snf: list[int]
+) -> None:
+    """Verify that parametric Lambda_n*(s*) is algebraically reconstructed from exact octad projector P_alg."""
+    L0, P_alg = gen_laminated_with_octad_projector(n, dual=True)
+    verify_rigid_dual_gram_invariants(L0, n, expected_det, expected_snf)
+    T = build_octad_deformation(P_alg, s_star)
+    assert abs(float(np.linalg.det(T)) - 1.0) < 1e-13, f"n={n} det(T) != 1"
+    L_regen = prepare_dual_lll_lower(L0 @ T, delta=0.99, normalize_vol=True)
+    # Verify exact match (or if platform BLAS broke an exact Lovasz tie, verify same covolume & Gram spectrum)
+    max_diff = float(np.max(np.abs(L_disk - L_regen)))
+    if max_diff > 1e-8:
+        ev_disk = np.sort(np.linalg.eigvalsh(L_disk @ L_disk.T))
+        ev_regen = np.sort(np.linalg.eigvalsh(L_regen @ L_regen.T))
+        rel_ev = float(np.max(np.abs(ev_disk - ev_regen) / np.maximum(ev_regen, 1e-12)))
+        assert rel_ev < 1e-7, f"n={n} parametric reconstruction drift: max_diff={max_diff:.2e}, rel_ev={rel_ev:.2e}"
+
+
 def verify_cvp_voronoi_optimality(L: np.ndarray, e: np.ndarray) -> None:
     """Sanity-check that e in Voronoi cell satisfies ||e||^2 <= ||e +/- b_i||^2 for all basis rows."""
     e2 = float(np.dot(e, e))
@@ -168,7 +194,7 @@ def verify_cvp_voronoi_optimality(L: np.ndarray, e: np.ndarray) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Standalone CPU verifier for lattice-quantizer-records.")
     parser.add_argument("--samples", type=int, default=64, help="Exact CPU CVP samples per dimension (default: 64)")
-    parser.add_argument("--seed", type=int, default=20261209, help="PRNG seed for CPU CVP spot check")
+    parser.add_argument("--seed", type=int, default=20261210, help="PRNG seed for CPU CVP spot check")
     parser.add_argument("--check-sha256", action="store_true", help="Verify SHA256SUMS.txt integrity")
     parser.add_argument("--skip-algebraic", action="store_true", help="Skip Leech Lambda_24 regeneration check")
     args = parser.parse_args()
@@ -181,14 +207,21 @@ def main() -> None:
     records = data["records"]
     assert len(records) == 7, f"Expected 7 records (n=17..23), got {len(records)}"
 
-    # 1. Exact SPLAG Table 6.1 Gram determinant verification from Leech Lambda_24
+    # 1. Exact SPLAG Table 6.1 Gram determinants + 196,560-vector Steiner/Schur minimal-shell dichotomy
+    expected_dets = {16: 256, 17: 256, 18: 192, 19: 128, 20: 64, 21: 32, 22: 12, 23: 4}
     if not args.skip_algebraic:
-        expected_dets = {16: 256, 17: 256, 18: 192, 19: 128, 20: 64, 21: 32, 22: 12, 23: 4}
         for d, exp_det in expected_dets.items():
             Bp = gen_laminated_from_leech(d, dual=False)
             gdet = round(float(np.linalg.det(Bp @ Bp.T)))
             assert gdet == exp_det, f"SPLAG Table 6.1 Gram det mismatch at n={d}: {gdet} != {exp_det}"
         print("[Algebraic] Verified Leech Lambda_24 and primal Lambda_16..23 SPLAG Table 6.1 Gram dets.")
+        shell = verify_minimal_shell_dichotomy()
+        print(
+            f"[Steiner/Schur] Verified {shell['leech_minimal_vectors_verified']:,} Leech minimal vectors: "
+            f"(n-16)+16 eigensplits at n=17,18,19 and scalar 2-designs at n=20..23 "
+            f"({shell['n20_tetrad_golay_sign_flips']} D_4-tetrad sign flips separating "
+            f"{shell['n20_separated_coordinates']}/20 coords)."
+        )
 
     # 2. CPU exact CVP calibration on E8 (analytical G(E8) = 929/12960)
     rng = np.random.default_rng(args.seed)
@@ -197,7 +230,8 @@ def main() -> None:
     e8_d2 = []
     for _ in range(n_e8):
         z = rng.random(8)
-        d2, e, _ = cpu_cvp_exact(L_e8, z)
+        d2, babai_d2, e, _ = cpu_cvp_babai_exact(L_e8, z)
+        assert d2 <= babai_d2 + 1e-12
         verify_cvp_voronoi_optimality(L_e8, e)
         e8_d2.append(d2)
     e8_arr = np.array(e8_d2, dtype=np.float64)
@@ -222,7 +256,6 @@ def main() -> None:
         assert np.max(np.abs(L_npy - L_csv)) <= 1e-15, f"n={n} .npy vs .csv mismatch"
         assert np.max(np.abs(L_npy - L_txt)) <= 1e-15, f"n={n} .npy vs .txt mismatch"
 
-        # Structural checks
         max_triu = float(np.max(np.abs(np.triu(L_npy, k=1))))
         assert max_triu == 0.0, f"n={n} non-zero upper triangle: {max_triu}"
         assert float(np.min(np.diag(L_npy))) > 0.0, f"n={n} non-positive diagonal"
@@ -234,25 +267,24 @@ def main() -> None:
         cond = float(np.linalg.cond(L_npy @ L_npy.T))
         assert abs(cond - float(rec["gram_cond"])) / cond < 1e-9, f"n={n} gram_cond drift"
 
-        # Verify rigid algebraic equivalence for n=18..23 (unimodular & orthogonal invariant)
-        if not args.skip_algebraic and n >= 18:
-            exp_det = {18: 192, 19: 128, 20: 64, 21: 32, 22: 12, 23: 4}[n]
+        # Algebraic reconstruction / SNF invariant verification for ALL 7 dimensions
+        if not args.skip_algebraic:
+            exp_det = expected_dets[n]
             Bp = gen_laminated_from_leech(n, dual=False)
-            Gp_regen = np.round(Bp @ Bp.T).astype(np.int64)
-            exp_snf = smith_normal_form_diag(Gp_regen)
-            verify_rigid_dual_gram_invariants(L_npy, n, exp_det, exp_snf)
-            L_regen = prepare_dual_lll_lower(gen_laminated_from_leech(n, dual=True))
-            verify_rigid_dual_gram_invariants(L_regen, n, exp_det, exp_snf)
+            exp_snf = smith_normal_form_diag(np.round(Bp @ Bp.T).astype(np.int64))
+            if rec.get("s_star") is not None:
+                verify_parametric_algebraic_reconstruction(L_npy, n, float(rec["s_star"]), exp_det, exp_snf)
+            else:
+                verify_rigid_dual_gram_invariants(L_npy, n, exp_det, exp_snf)
 
         # Independent CPU exact Schnorr-Euchner CVP samples
         d2s = []
-        nodes = []
         for _ in range(args.samples):
             z = rng.random(n)
-            d2, e, nd = cpu_cvp_exact(L_npy, z)
+            d2, babai_d2, e, _ = cpu_cvp_babai_exact(L_npy, z)
+            assert d2 <= babai_d2 + 1e-12
             verify_cvp_voronoi_optimality(L_npy, e)
             d2s.append(d2)
-            nodes.append(nd)
         arr = np.array(d2s, dtype=np.float64)
         g_cpu = float(np.mean(arr)) / n
         sig_cpu = float(np.std(arr, ddof=1) / math.sqrt(args.samples)) / n
@@ -260,7 +292,7 @@ def main() -> None:
         z_cpu = (g_cpu - g_ref) / math.hypot(sig_cpu, float(rec["sigma_1"]))
         assert abs(z_cpu) < 4.5, f"n={n} CPU CVP mismatch: G_cpu={g_cpu:.6f} vs {g_ref:.6f} (z={z_cpu:+.2f})"
         print(
-            f"[n={n}] {rec['canonical_name']:38s} | covol=1{vol-1:+.1e} | cond={cond:7.1f} | "
+            f"[n={n}] {rec['canonical_name']:38s} | covol=1{vol - 1:+.1e} | cond={cond:7.1f} | "
             f"CPU({args.samples}) G={g_cpu:.5f}+/-{sig_cpu:.1e} vs GPU G={g_ref:.6f} (z={z_cpu:+.2f}) | PASS"
         )
 

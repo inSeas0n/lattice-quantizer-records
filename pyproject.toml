@@ -1,7 +1,7 @@
 [project]
 name = "lattice-quantizer-records"
-version = "1.0.0"
-description = "Improved lattice vector quantizers in dimensions 17 through 23 (Parametric Lambda_17*(s*) and rigid dual laminated lattices Lambda_18*..Lambda_23*) with standalone exact CPU/GPU Schnorr-Euchner CVP verification."
+version = "1.1.0"
+description = "Improved lattice vector quantizers in dimensions 17 through 23 (Steiner S(5,8,24) parametric Lambda_17*(s*), Lambda_18*(s*), Lambda_19*(s*) and rigid dual laminated lattices Lambda_20*..Lambda_23*) with standalone exact CPU/GPU Schnorr-Euchner CVP verification and Lean 4 formal certificates."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

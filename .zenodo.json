@@ -1,6 +1,6 @@
 {
-  "title": "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Parametric Lambda_17*(s*) and Dual Laminated Lattices Lambda_18*..Lambda_23*)",
-  "description": "Archival v1.0.0 public-domain (CC0-1.0) generator matrices (.npy, .csv, .txt) and reconciled high-sample FP64 Monte Carlo normalized second moment (NSM) evaluations for seven improved lattice quantizers in dimensions n = 17..23: the 1-parameter anisotropic stretch family Parametric Lambda_17*(s* = 1.067834931) and the exact algebraic dual laminated Leech cross-sections Rigid Lambda_18* through Rigid Lambda_23*. Every lattice strictly surpasses both the 2022-2023 published baselines (Lyu-Wang-Ling-Chen 2022, Agrell-Allen 2023) and the 2025 gradient-fusion baselines (Zhang-Cao-Li-Yu, arXiv:2502.06887) using 8.39M to 33.55M exact unbounded FP64 Schnorr-Euchner CVP samples per dimension, with bit-exact paired CPU/GPU parity, exact Conway-Sloane SPLAG Table 6.1 primal Gram determinant verification, and a standalone NumPy/Python CPU verifier. Generator matrices and result tables are CC0-1.0; verification and CUDA scripts are MIT-licensed.",
+  "title": "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Steiner Parametric Lambda_17*..Lambda_19* and Dual Laminated Lattices Lambda_20*..Lambda_23*)",
+  "description": "Archival v1.1.0 public-domain (CC0-1.0) generator matrices (.npy, .csv, .txt) and reconciled high-sample FP64 Monte Carlo normalized second moment (NSM) evaluations for seven improved lattice quantizers in dimensions n = 17..23: the exact algebraic 1-parameter Steiner S(5,8,24) octad-complement stretch families Parametric Lambda_17*(s* = 1.08691), Parametric Lambda_18*(s* = 1.03420), and Parametric Lambda_19*(s* = 1.01870) (each projecting orthogonally onto Barnes-Wall BW_16) and the exact algebraic rigid dual laminated Leech cross-sections Rigid Lambda_20* through Rigid Lambda_23* (provably first-order stationary by irreducible Aut(Lambda_n*) action / Schur's Lemma). Includes 16.78M-67.11M exact unbounded FP64 Schnorr-Euchner Babai control-variate samples per dimension, 33.55M Unimodular-Torus Paired-CRN head-to-head certifications (+141sigma at n=17, +60sigma at n=18, +27sigma at n=19), 8.39M symmetric stationarity verification at n=20, bit-exact paired CPU/GPU parity, 196,560-vector minimal-shell dichotomy verification, standalone NumPy/Python CPU verifier, CUDA FP64 kernels, and pure Init-only Lean 4.36.0 formal certificates for Paired-CRN coupling, Babai control variates, and Zamir-Feder descent. Generator matrices, tables, and proof witnesses are CC0-1.0; code and CUDA kernels are MIT-licensed.",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "CC0-1.0",
@@ -15,10 +15,14 @@
     "normalized second moment",
     "laminated lattices",
     "Leech lattice",
+    "Steiner system",
+    "Barnes-Wall lattice",
     "Schnorr-Euchner sphere decoder",
     "closest vector problem",
+    "common random numbers",
     "Zador bound",
-    "vector quantization"
+    "vector quantization",
+    "Lean 4"
   ],
   "related_identifiers": [
     {
