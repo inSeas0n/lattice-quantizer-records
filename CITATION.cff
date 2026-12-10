@@ -4,8 +4,11 @@ title: "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Steiner 
 type: dataset
 version: "1.1.0"
 date-released: "2026-12-10"
-doi: "10.5281/zenodo.25025975"
+doi: "10.5281/zenodo.25057862"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25057862"
+    description: "Zenodo archival DOI for v1.1.0"
   - type: doi
     value: "10.5281/zenodo.25025975"
     description: "Zenodo concept DOI representing all versions (latest release)"

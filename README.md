@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.1.0"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.1.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25057862"><img src="https://img.shields.io/badge/v1.1.0_DOI-10.5281%2Fzenodo.25057862-e5a000?style=flat-square" alt="v1.1.0 DOI"></a>
   <a href="https://doi.org/10.5281/zenodo.25025975"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025975-5c6370?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/lattice-quantizer-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/lattice-quantizer-records/verify.yml?branch=main&style=flat-square&label=CI" alt="Verify Lattice Quantizer Records"></a>
   <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Matrices_%26_Data-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
@@ -18,7 +19,7 @@
 
 # Lattice Quantizer Records (`n = 17..23`, `v1.1.0`)
 
-**Concept DOI (all versions):** [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975) *(prior `v1.0.1`: [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976))* · **Showcase:** [jordanendres.com/records#lattice-quantizers](https://jordanendres.com/records#lattice-quantizers)
+**Version `v1.1.0` DOI:** [`10.5281/zenodo.25057862`](https://doi.org/10.5281/zenodo.25057862) *(Concept: [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975); prior `v1.0.1`: [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976))* · **Showcase:** [jordanendres.com/records#lattice-quantizers](https://jordanendres.com/records#lattice-quantizers)
 
 > **Improved lattice vector quantizers in dimensions 17 through 23 via the Steiner $S(5,8,24)$ / Schur's Lemma anisotropy dichotomy: exact algebraic 1-parameter octad-stretched families $\Lambda_{17}^{\ast}(s^{\ast}=1.08691)$, $\Lambda_{18}^{\ast}(s^{\ast}=1.03420)$, and $\Lambda_{19}^{\ast}(s^{\ast}=1.01870)$ (each projecting orthogonally onto Barnes–Wall $BW_{16}$) and exact algebraic rigid dual laminated Leech cross-sections $\Lambda_{20}^{\ast} \dots \Lambda_{23}^{\ast}$, backed by 16.78M–67.11M FP64 Babai control-variate samples, 33.55M Unimodular-Torus Paired-CRN certifications, standalone CPU verification, and pure `Init`-only Lean 4.36.0 formal certificates.**
 
