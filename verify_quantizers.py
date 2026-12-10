@@ -164,21 +164,29 @@ def verify_rigid_dual_gram_invariants(L: np.ndarray, n: int, expected_det: int, 
 
 
 def verify_parametric_algebraic_reconstruction(
-    L_disk: np.ndarray, n: int, s_star: float, expected_det: int, expected_snf: list[int]
+    L_disk: np.ndarray,
+    n: int,
+    s_star: float,
+    octad_subspace_basis: list[list[float]],
+    expected_det: int,
+    expected_snf: list[int],
 ) -> None:
-    """Verify that parametric Lambda_n*(s*) is algebraically reconstructed from exact octad projector P_alg."""
+    """Verify basis- and rotation-invariantly that un-stretching L_disk by 1/s* along its
+    exact rank-(n-16) octad subspace recovers rigid Lambda_n* (exact integral primal Gram,
+    SPLAG Table 6.1 determinant, evenness, min norm^2 >= 4, and Smith Normal Form).
+    """
+    Q_oct = np.array(octad_subspace_basis, dtype=np.float64)
+    assert Q_oct.shape == (n - 16, n), f"n={n} bad octad_subspace_basis shape {Q_oct.shape}"
+    orth_err = float(np.max(np.abs(Q_oct @ Q_oct.T - np.eye(n - 16))))
+    assert orth_err < 1e-12, f"n={n} octad_subspace_basis not orthonormal (err={orth_err:.2e})"
+    P_disk = Q_oct.T @ Q_oct
+    T_inv = build_octad_deformation(P_disk, 1.0 / s_star)
+    assert abs(float(np.linalg.det(T_inv)) - 1.0) < 1e-13, f"n={n} det(T_inv) != 1"
+    verify_rigid_dual_gram_invariants(L_disk @ T_inv, n, expected_det, expected_snf)
+    # Also verify algebraic octad projector construction from Leech Lambda_24 directly
     L0, P_alg = gen_laminated_with_octad_projector(n, dual=True)
     verify_rigid_dual_gram_invariants(L0, n, expected_det, expected_snf)
-    T = build_octad_deformation(P_alg, s_star)
-    assert abs(float(np.linalg.det(T)) - 1.0) < 1e-13, f"n={n} det(T) != 1"
-    L_regen = prepare_dual_lll_lower(L0 @ T, delta=0.99, normalize_vol=True)
-    # Verify exact match (or if platform BLAS broke an exact Lovasz tie, verify same covolume & Gram spectrum)
-    max_diff = float(np.max(np.abs(L_disk - L_regen)))
-    if max_diff > 1e-8:
-        ev_disk = np.sort(np.linalg.eigvalsh(L_disk @ L_disk.T))
-        ev_regen = np.sort(np.linalg.eigvalsh(L_regen @ L_regen.T))
-        rel_ev = float(np.max(np.abs(ev_disk - ev_regen) / np.maximum(ev_regen, 1e-12)))
-        assert rel_ev < 1e-7, f"n={n} parametric reconstruction drift: max_diff={max_diff:.2e}, rel_ev={rel_ev:.2e}"
+    assert abs(float(np.linalg.det(build_octad_deformation(P_alg, s_star))) - 1.0) < 1e-13
 
 
 def verify_cvp_voronoi_optimality(L: np.ndarray, e: np.ndarray) -> None:
@@ -273,7 +281,9 @@ def main() -> None:
             Bp = gen_laminated_from_leech(n, dual=False)
             exp_snf = smith_normal_form_diag(np.round(Bp @ Bp.T).astype(np.int64))
             if rec.get("s_star") is not None:
-                verify_parametric_algebraic_reconstruction(L_npy, n, float(rec["s_star"]), exp_det, exp_snf)
+                verify_parametric_algebraic_reconstruction(
+                    L_npy, n, float(rec["s_star"]), rec["octad_subspace_basis"], exp_det, exp_snf
+                )
             else:
                 verify_rigid_dual_gram_invariants(L_npy, n, exp_det, exp_snf)
 

@@ -284,7 +284,11 @@ def main() -> None:
                 L0, P_alg = gen_laminated_with_octad_projector(n, dual=True)
                 T_star = build_octad_deformation(P_alg, s_star)
                 assert abs(float(np.linalg.det(T_star)) - 1.0) < 1e-13
-                L, _, V_star, _ = prepare_dual_lll_lower_with_transform(L0 @ T_star)
+                L, _, V_star, Q_r = prepare_dual_lll_lower_with_transform(L0 @ T_star)
+                P_disk = 0.5 * (Q_r @ P_alg @ Q_r.T + (Q_r @ P_alg @ Q_r.T).T)
+                ev_d, vecs_d = np.linalg.eigh(P_disk)
+                Q_oct = vecs_d[:, ev_d > 0.5].T
+                octad_subspace_basis: list[list[float]] | None = [[float(x) for x in r] for r in Q_oct]
                 stem = f"lambda{n}_star_parametric"
                 name = f"Parametric Lambda_{n}*(s* = {s_star:.5f})"
                 construction = "exact_algebraic_octad_projector_parametric_stretch"
@@ -294,6 +298,7 @@ def main() -> None:
                 L0 = L
                 V_star = None
                 s_star = None
+                octad_subspace_basis = None
                 stem = f"lambda{n}_star_rigid"
                 name = f"Rigid Lambda_{n}*"
                 construction = "exact_algebraic_dual_leech_cross_section"
@@ -333,6 +338,7 @@ def main() -> None:
                 "leech_section": meta["leech_section"],
                 "parametric_split": [n - 16, 16] if n in STEINER_S_STAR else None,
                 "s_star": s_star,
+                "octad_subspace_basis": octad_subspace_basis,
                 "files": files,
                 "primal_splag_gram_det": meta["splag_primal_gram_det"],
                 "verified_covolume": vol,

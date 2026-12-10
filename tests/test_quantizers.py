@@ -112,7 +112,9 @@ def test_canonical_matrices_and_json_consistency() -> None:
             assert rec["parametric_split"] == [n - 16, 16]
             assert rec["paired_crn_vs_rigid"]["delta_G"] < 0.0
             assert rec["paired_crn_vs_rigid"]["z_crn"] >= 20.0
-            verify_parametric_algebraic_reconstruction(L_npy, n, float(rec["s_star"]), exp_det, exp_snf)
+            verify_parametric_algebraic_reconstruction(
+                L_npy, n, float(rec["s_star"]), rec["octad_subspace_basis"], exp_det, exp_snf
+            )
         else:
             verify_rigid_dual_gram_invariants(L_npy, n, exp_det, exp_snf)
 
