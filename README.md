@@ -7,7 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Latest Release"></a>
+  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.2.0"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.2.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25079969"><img src="https://img.shields.io/badge/v1.2.0_DOI-10.5281%2Fzenodo.25079969-e5a000?style=flat-square" alt="v1.2.0 DOI"></a>
   <a href="https://doi.org/10.5281/zenodo.25025975"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025975-5c6370?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/lattice-quantizer-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/lattice-quantizer-records/verify.yml?branch=main&style=flat-square&label=CI" alt="Verify Lattice Quantizer Records"></a>
   <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
@@ -23,7 +24,7 @@
 
 # Lattice and Periodic Vector Quantizer Records (`v1.2.0`)
 
-**Concept DOI (all versions):** [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975) *(prior archived `v1.1.0`: [`10.5281/zenodo.25057862`](https://doi.org/10.5281/zenodo.25057862); `v1.0.1`: [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976))* · **Preprint Source:** [`paper/main.tex`](paper/main.tex) · **Showcase:** [jordanendres.com/records#lattice-quantizers](https://jordanendres.com/records#lattice-quantizers)
+**Version `v1.2.0` DOI:** [`10.5281/zenodo.25079969`](https://doi.org/10.5281/zenodo.25079969) *(Concept: [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975); prior `v1.1.0`: [`10.5281/zenodo.25057862`](https://doi.org/10.5281/zenodo.25057862); `v1.0.1`: [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976))* · **Preprint Source:** [`paper/main.tex`](paper/main.tex) · **Showcase:** [jordanendres.com/records#lattice-quantizers](https://jordanendres.com/records#lattice-quantizers)
 
 > **Three complementary advances in high-dimensional Euclidean vector quantization, maintaining strict epistemic separation between zero-Monte-Carlo mathematical proofs and unbiased FP64 Monte Carlo empirical records:**
 > 1. **Single-Lattice Frontier (`n = 17..23`):** Exact Steiner $S(5,8,24)$ / Schur's Lemma anisotropy dichotomy yielding parametric $\Lambda_{17}^{\ast}(s^{\ast}) \dots \Lambda_{19}^{\ast}(s^{\ast})$ and rigid $\Lambda_{20}^{\ast} \dots \Lambda_{23}^{\ast}$ (with `268.4M`-sample $n = 17$ certification agreeing with Erik Agrell at $z = -0.88$, Paired-CRN $s^{\ast}$ brackets, non-Leech runner-up audits, $\mathrm{Aut}$-irrep curvature audits, and pure `Init`-only Lean 4.36.0 estimator certificates).

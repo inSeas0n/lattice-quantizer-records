@@ -4,8 +4,11 @@ title: "High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section A
 type: dataset
 version: "1.2.0"
 date-released: "2026-12-11"
-doi: "10.5281/zenodo.25025975"
+doi: "10.5281/zenodo.25079969"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25079969"
+    description: "Zenodo archival DOI for v1.2.0 release"
   - type: doi
     value: "10.5281/zenodo.25025975"
     description: "Zenodo concept DOI representing all versions (latest release)"
