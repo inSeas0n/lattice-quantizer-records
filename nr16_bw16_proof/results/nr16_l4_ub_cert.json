@@ -1,0 +1,63 @@
+{
+  "schema": "nr16_l4_ub_cert_v1",
+  "quantizer": "NR_16 = (2 Z^16 + N_16) / sqrt(2)",
+  "L": 4,
+  "K_max": 14,
+  "num_q": 9,
+  "scale_bits": 50,
+  "boxes_per_orbit": 4294967296,
+  "total_canonical_orbits": 27534026,
+  "t_total_l4": "4189564438551679774863802104",
+  "g_nr16_ub_num": "32375733944221123722977393896",
+  "g_nr16_ub_den": "475368975085586025561263702016",
+  "g_nr16_ub_float": 0.0681065354304878,
+  "elapsed_sec": 4.143,
+  "l2_bruteforce_crosscheck": {
+    "verified_bit_exact": true,
+    "g_nr16_l2_ub_num": "248070657308315996141540",
+    "g_nr16_l2_ub_den": "3626777458843887524118528",
+    "g_nr16_l2_ub_float": 0.068399746089575
+  },
+  "orbits": [
+    {
+      "orbit_id": 1,
+      "num_vectors_of_65536": 4096,
+      "stab_size": 2520,
+      "canonical_orbits": 1756608,
+      "total_boxes": 4294967296,
+      "sum_ub_scaled": "9550666325653750227691316",
+      "m_orbit_ub_float": 0.493757876346490,
+      "elapsed_sec": 0.306
+    },
+    {
+      "orbit_id": 2,
+      "num_vectors_of_65536": 30720,
+      "stab_size": 336,
+      "canonical_orbits": 12925936,
+      "total_boxes": 4294967296,
+      "sum_ub_scaled": "16239651770136442244500238",
+      "m_orbit_ub_float": 0.839570318679333,
+      "elapsed_sec": 1.250
+    },
+    {
+      "orbit_id": 3,
+      "num_vectors_of_65536": 28672,
+      "stab_size": 360,
+      "canonical_orbits": 12070176,
+      "total_boxes": 4294967296,
+      "sum_ub_scaled": "17384124294145189250965542",
+      "m_orbit_ub_float": 0.898738161395562,
+      "elapsed_sec": 1.220
+    },
+    {
+      "orbit_id": 4,
+      "num_vectors_of_65536": 1792,
+      "stab_size": 5760,
+      "canonical_orbits": 781306,
+      "total_boxes": 4294967296,
+      "sum_ub_scaled": "20139091997226500824653112",
+      "m_orbit_ub_float": 1.041166653407975,
+      "elapsed_sec": 0.479
+    }
+  ]
+}

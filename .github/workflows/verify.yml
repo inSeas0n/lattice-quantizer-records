@@ -19,7 +19,7 @@ jobs:
       - name: Check LF line endings and whitespace
         run: git diff --check
       - name: Lint with ruff
-        run: ruff check verify_quantizers.py python/ tests/ multishell_deeb/checks/build_certificates.py multishell_deeb/checks/check_facet_arb.py
+        run: ruff check verify_quantizers.py python/ tests/ multishell_deeb/checks/build_certificates.py multishell_deeb/checks/check_facet_arb.py nr16_bw16_proof/certify_bw16_lb_arb.py nr16_bw16_proof/build_nr16_exact_tables.py nr16_bw16_proof/assemble_and_audit_certificate.py
       - name: Run standalone CPU verifier (lattices, Track 1A certs, Track 1B periodic, SHA256)
         run: python verify_quantizers.py --samples 32 --periodic-samples 4 --check-sha256
       - name: Run pytest suite

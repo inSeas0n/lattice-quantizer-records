@@ -19,3 +19,4 @@ import LatticeQuantizer.TheoremB
 import LatticeQuantizer.Gram
 import LatticeQuantizer.Certificate
 import LatticeQuantizer.MultiShell
+import LatticeQuantizer.NR16VsBW16

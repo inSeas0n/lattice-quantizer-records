@@ -1,0 +1,75 @@
+{
+  "schema": "nr16_exact_tables_meta_v1",
+  "bin_file": "nr16_exact_tables.bin",
+  "bin_bytes": 171516,
+  "bin_sha256": "7a9494079f9367b3853e6e026ba225c5c593cb21fc7be4c83e79ed3e6a9831cd",
+  "scale_bits": 50,
+  "num_q": 9,
+  "u_edges_rational": [
+    "0/1",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1/1",
+    "3/2",
+    "2/1",
+    "3/1",
+    "4/1",
+    "8/1"
+  ],
+  "num_single_keys": 20,
+  "num_pair_keys": 303,
+  "trans_aut_size_agl42": 322560,
+  "strict_aut_size_agl42": 40320,
+  "orbits": [
+    {
+      "orbit_id": 0,
+      "min_wt": 0,
+      "num_cosets_of_rm14": 8,
+      "num_vectors_of_65536": 256,
+      "b_rep_hex": "0x0000",
+      "stab_size_agl42": 40320
+    },
+    {
+      "orbit_id": 1,
+      "min_wt": 1,
+      "num_cosets_of_rm14": 128,
+      "num_vectors_of_65536": 4096,
+      "b_rep_hex": "0x0001",
+      "stab_size_agl42": 2520
+    },
+    {
+      "orbit_id": 2,
+      "min_wt": 2,
+      "num_cosets_of_rm14": 960,
+      "num_vectors_of_65536": 30720,
+      "b_rep_hex": "0x0003",
+      "stab_size_agl42": 336
+    },
+    {
+      "orbit_id": 3,
+      "min_wt": 3,
+      "num_cosets_of_rm14": 896,
+      "num_vectors_of_65536": 28672,
+      "b_rep_hex": "0x0007",
+      "stab_size_agl42": 360
+    },
+    {
+      "orbit_id": 4,
+      "min_wt": 4,
+      "num_cosets_of_rm14": 56,
+      "num_vectors_of_65536": 1792,
+      "b_rep_hex": "0x000f",
+      "stab_size_agl42": 5760
+    }
+  ],
+  "crosscheck_2d_midpoint": {
+    "num_integrals_checked": 63,
+    "max_abs_err": 3.631334198132743e-06
+  },
+  "sample_exact_rationals": {
+    "I1(6,3)[0]": "4457969/41287680",
+    "I1(6,3)[1]": "3128207/41287680",
+    "I2(6,6,2,3,3)[0]": "125864925289/2092789923840"
+  }
+}

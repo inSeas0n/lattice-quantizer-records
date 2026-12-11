@@ -28,10 +28,10 @@
 > **Three complementary advances in high-dimensional Euclidean vector quantization, maintaining strict epistemic separation between zero-Monte-Carlo mathematical proofs and unbiased FP64 Monte Carlo empirical records:**
 > 1. **Single-Lattice Frontier (`n = 17..23`):** Exact Steiner $S(5,8,24)$ / Schur's Lemma anisotropy dichotomy yielding parametric $\Lambda_{17}^{\ast}(s^{\ast}) \dots \Lambda_{19}^{\ast}(s^{\ast})$ and rigid $\Lambda_{20}^{\ast} \dots \Lambda_{23}^{\ast}$ (with `268.4M`-sample $n = 17$ certification agreeing with Erik Agrell at $z = -0.88$, Paired-CRN $s^{\ast}$ brackets, non-Leech runner-up audits, $\mathrm{Aut}$-irrep curvature audits, and pure `Init`-only Lean 4.36.0 estimator certificates).
 > 2. **Track 1A — Zero-MC Formal Local Optimality Proofs (`multishell_deeb/`):** Formalized **Multi-Shell Deeb Theorem** in Lean 4.36.0 (`0 sorry`, standard axioms only) + 400-bit/160-bit Arb Reverse Facet Stratification certifying strict local optimality with **zero Monte Carlo** and **zero external covering-radius hypotheses** for primal $\Lambda_{22}$ (`>= +3.1356%`) and world-record duals $\Lambda_{23}^{\ast}$ (`>= +1.5370%`) and $\Lambda_{22}^{\ast}$ (`>= +0.7339%`).
-> 3. **Track 1B — Multi-Coset Periodic Non-Lattice Quantizers (`n = 7, 9..20`):** Exact FP64 GPU/CPU $K$-coset Schnorr–Euchner CVP codebooks beating single-lattice SOTA in **ten** dimensions $n = 7, 9..17$ (eight new dimensions $n = 10..17$), including stabilizer-compressed Nordstrom–Robinson `NR16` (`K = 8` over $\mathrm{RM}(1,4)$) beating $BW_{16}$ by `-144.7σ` (independently confirmed with zero CUDA and zero CVP) and two-/three-layer `NR17` stackings beating our own $\Lambda_{17}^{\ast}(s^{\ast})$ by `-17.4σ` / `-18.9σ`.
+> 3. **Track 1B — Multi-Coset Periodic Non-Lattice Quantizers (`n = 7, 9..20`) & Zero-MC Proof $G(\mathrm{NR}_{16}) < G(BW_{16})$ (`nr16_bw16_proof/`):** Exact FP64 GPU/CPU $K$-coset Schnorr–Euchner CVP codebooks beating single-lattice SOTA in **ten** dimensions $n = 7, 9..17$ (eight new dimensions $n = 10..17$), including stabilizer-compressed Nordstrom–Robinson `NR16` (`K = 8` over $\mathrm{RM}(1,4)$) beating $BW_{16}$ by `-144.7σ` (independently confirmed with zero CUDA and zero CVP) and two-/three-layer `NR17` stackings beating our own $\Lambda_{17}^{\ast}(s^{\ast})$ by `-17.4σ` / `-18.9σ`, crowned by a **zero-Monte-Carlo, zero-quadrature computer-assisted proof** certifying $G(\mathrm{NR}_{16}) \le 0.068106535 < 0.068124209 \le G(BW_{16})$ (margin $> 1.767 \times 10^{-5}$; 400-bit Arb + exhaustive `__int128` over `17.18B` boxes + Lean 4.36.0).
 
 > **Strict Epistemic Boundary:**
-> - **Zero-MC Mathematical Proofs (Track 1A & `lean/`):** `multishell_deeb/` combines kernel-checked **Lean 4.36.0** theorems (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) with unmodified `6/clank-lab@e3934ac3` checkers (`check_local.py`, `check_pair.py`, `count_norms.c`) and 400-bit/160-bit `python-flint` Arb ball arithmetic (`check_facet_arb.py`, `enumerate_shells.c`). `lean/LatticeQuantizerCRN.lean` proves 11 pure `Init`-only theorems certifying our Paired-CRN, Babai-CV, and $\mathfrak{sl}(n)$ descent identities.
+> - **Zero-MC Mathematical Proofs (Track 1A, `nr16_bw16_proof/`, & `lean/`):** `multishell_deeb/` combines kernel-checked **Lean 4.36.0** theorems (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) with unmodified `6/clank-lab@e3934ac3` checkers (`check_local.py`, `check_pair.py`, `count_norms.c`) and 400-bit/160-bit `python-flint` Arb ball arithmetic (`check_facet_arb.py`, `enumerate_shells.c`). `nr16_bw16_proof/` proves $G(\mathrm{NR}_{16}) < G(BW_{16})$ with zero Monte Carlo and zero numerical quadrature via closed-form 400-bit Arb caps, exact `AGL(4,2)` rational Box-DS tables, exhaustive `__int128` verification over `17,179,869,184` boxes, Mathlib Lean 4.36.0 (`NR16VsBW16.lean`), and standalone pure `Init`-only Lean 4.36.0 (`lean/NR16SeparationCert.lean`, 13 theorems); note that global 16D *lattice* optimality of $BW_{16}$ remains open. `lean/LatticeQuantizerCRN.lean` proves 11 pure `Init`-only theorems certifying our Paired-CRN, Babai-CV, and $\mathfrak{sl}(n)$ descent identities.
 > - **Unbiased FP64 Monte Carlo Numerical Frontier (Single-Lattice `n = 17..23` & Track 1B):** All absolute normalized second moments $\hat{G}$ reported below are **unbiased IEEE-754 FP64 Monte Carlo estimates** via exact unbounded Schnorr–Euchner sphere decoding (NOT closed-form analytic Voronoi polytope integrals), cross-checked via paired CPU/GPU exact parity, zero-CUDA brute-force NumPy verification (`NR16`), and Unimodular-Torus Paired Common Random Numbers (CRN). Global optimality remains open in $n \ge 5$.
 
 <p align="center">
@@ -110,7 +110,8 @@ Using an exact FP64 GPU/CPU $K$-coset Schnorr–Euchner CVP engine (`cuda/period
 
 Key structural findings from Track 1B:
 - **Zero-CUDA, Zero-CVP Independent Verification of `NR16` vs. $BW_{16}$:** Because the Nordstrom–Robinson $(16, 256, 6)$ code $N_{16}$ has translation stabilizer $\mathrm{RM}(1,4)$ of order 32, $(2\mathbb{Z}^{16} + N_{16})/\sqrt{2}$ compresses **identically** from $K = 256$ over $2\mathbb{Z}^{16}$ to $K = 8$ over $L_{\mathrm{RM}(1,4)}$ (verified point-by-point to `< 1e-12` in `verify_quantizers.py` and `pytest`). A brute-force pure-NumPy torus Monte Carlo over all 256 codewords (`120,000` samples, zero CUDA, zero CVP) gives `0.0680712 ± 2.54e-5` (`-0.26σ` vs. GPU, `-8.9σ` below $BW_{16}$).
-- **Local Periodic Stability Fails to Imply Global Lattice Optimality:** Probing 32 random sublattice coset-buckling directions at $K \in \{2, 3\}$ across $n = 16..20$ via Paired-CRN (`median VRF = 99x–200x`) finds **`0/32`** unstable directions ($z < -2$) everywhere. Thus $BW_{16}$ is formally locally optimal among lattices (Deeb / Graham 2026) and empirically locally stable against continuous periodic buckling, yet is strictly beaten globally by the disconnected nonlinear codebook `NR16`.
+- **Zero-MC, Zero-Quadrature Proof that $G(\mathrm{NR}_{16}) < G(BW_{16})$ (`nr16_bw16_proof/`):** Elevating the `-144.7σ` empirical gap to a rigorous mathematical theorem, Half A (`certify_bw16_lb_arb.py`, `3.9 s`) constructs $BW_{16}$ explicitly (`det = 4096`), verifies the uniform inner-product histogram across all `4,320` minimal vectors (`9,329,040` pairs), and applies closed-form 400-bit Arb spherical-cap Dawson–Sankoff bounds across `M = 16,000` monotone subintervals to prove $G(BW_{16}) \ge 68{,}124{,}209{,}041{,}980 / 10^{15} = 0.068124209042$ (zero quadrature, no covering-radius hypothesis). Half B (`build_nr16_exact_tables.py` + `verify_nr16_l4_exact.cpp`, `16 s` total) verifies the exact `AGL(4,2)` 5-orbit syndrome partition (`256 + 4096 + 30720 + 28672 + 1792 = 65536`), computes exact rational 1D $w = u + v$ Box-DS tables (`fractions.Fraction`), and exhaustively certifies all `27,534,026` canonical orbit representatives covering `17,179,869,184` 16D boxes in pure `__int128` arithmetic (zero floating-point operations) to prove $G(\mathrm{NR}_{16}) \le 32375733944221123722977393896 / 475368975085586025561263702016 = 0.068106535430$, clearing $BW_{16}$ by $> 1.76736 \times 10^{-5}$ (machine-checked in Lean 4.36.0 via `lean/NR16SeparationCert.lean` and `multishell_deeb/lean/LatticeQuantizer/NR16VsBW16.lean`; see [`nr16_bw16_proof/README.md`](nr16_bw16_proof/README.md)).
+- **Local Periodic Stability Fails to Imply Global Lattice Optimality:** Probing 32 random sublattice coset-buckling directions at $K \in \{2, 3\}$ across $n = 16..20$ via Paired-CRN (`median VRF = 99x–200x`) finds **`0/32`** unstable directions ($z < -2$) everywhere. Thus $BW_{16}$ is formally locally optimal among lattices (Deeb / Graham 2026) and empirically locally stable against continuous periodic buckling, yet is rigorously beaten globally by the disconnected nonlinear codebook `NR16`.
 
 ---
 
@@ -118,20 +119,23 @@ Key structural findings from Track 1B:
 
 ```bash
 # 1. Standalone CPU verifier: n = 17..23 single-lattice + 196,560-vector Steiner dichotomy
-#    + Track 1A receipts + Track 1B 13 periodic codebooks (incl. exact K=256 vs K=8 NR16) + SHA-256
+#    + Track 1A receipts + Track 1B 13 periodic codebooks (incl. exact K=256 vs K=8 NR16)
+#    + Zero-MC G(NR_16) < G(BW_16) proof receipt + SHA-256
 python verify_quantizers.py --samples 64 --periodic-samples 4 --check-sha256
 
 # 2. Full lint + pytest suite (includes Lean lexical hygiene across lean/ and multishell_deeb/lean/)
 uv sync --dev
-uv run ruff check verify_quantizers.py python/ tests/ multishell_deeb/checks/build_certificates.py multishell_deeb/checks/check_facet_arb.py
+uv run ruff check verify_quantizers.py python/ tests/ multishell_deeb/checks/build_certificates.py multishell_deeb/checks/check_facet_arb.py nr16_bw16_proof/certify_bw16_lb_arb.py nr16_bw16_proof/build_nr16_exact_tables.py nr16_bw16_proof/assemble_and_audit_certificate.py
 uv run pytest tests/ -v
 
-# 3. (Optional) Verify pure Init-only Lean 4.36.0 estimator certificates
+# 3. (Optional) Verify pure Init-only Lean 4.36.0 certificates (< 1 s each, zero Mathlib)
 lean lean/LatticeQuantizerCRN.lean
 ! lean lean/LatticeQuantizerCRN_Neg.lean   # negative soundness control (must fail)
+lean lean/NR16SeparationCert.lean
+! lean lean/NR16SeparationCert_Neg.lean    # L=2 negative control (must fail)
 
-# 4. (Optional) Full Track 1A Lean 4.36.0 + Mathlib & 400-bit/160-bit Arb recomputation
-#    See multishell_deeb/README.md for exact lake build and check_pair.py / check_facet_arb.py commands.
+# 4. (Optional) Full Lean 4.36.0 + Mathlib, Arb & __int128 recomputation
+#    See multishell_deeb/README.md and nr16_bw16_proof/README.md for exact commands.
 ```
 
 ### Matrix & Periodic Codebook Conventions
@@ -148,7 +152,9 @@ lean lean/LatticeQuantizerCRN.lean
 - `data/n17_268m_and_frontier_audit.json`, `data/s_star_precision_bracket_n17_19.json`, `data/aut_irrep_curvature_n20_23.json` — `v1.2.0` `268.4M` $n = 17$ certification, Paired-CRN $s^{\ast}$ brackets, non-Leech runner-up audit, and $\mathrm{Aut}$-irrep curvature audit (`CC0-1.0`).
 - `data/periodic/periodic_quantizer_frontier_n7_20.json`, `data/periodic/candidates/*.npz` — Track 1B certified multi-coset periodic frontier (`n = 7, 9..20`) and all 13 champion codebooks (`CC0-1.0`).
 - `lean/LatticeQuantizerCRN.lean`, `lean/LatticeQuantizerCRN_Neg.lean` — Pure `Init`-only Lean 4.36.0 estimator certificates and failing negative control (`CC0-1.0`).
-- `multishell_deeb/` — Track 1A Lean 4.36.0 Multi-Shell Deeb formalization (`MultiShell.lean`, `MultiShellAxioms.lean`, `MultiShellNeg.lean`), unmodified `6/clank-lab@e3934ac3` checkers (`Apache-2.0`), 160-bit Arb facet certifier (`check_facet_arb.py`), and proof receipts (`results/`, `CC0-1.0`).
+- `lean/NR16SeparationCert.lean`, `lean/NR16SeparationCert_Neg.lean` — Pure `Init`-only Lean 4.36.0 exact separation certificates for $G(\mathrm{NR}_{16}) < G(BW_{16})$ (13 theorems) and failing `L = 2` negative control (`CC0-1.0`).
+- `multishell_deeb/` — Track 1A Lean 4.36.0 Multi-Shell Deeb formalization (`MultiShell.lean`, `MultiShellAxioms.lean`, `MultiShellNeg.lean`) + Mathlib measure-theoretic `NR16VsBW16.lean` (`NR16VsBW16Axioms.lean`, `NR16VsBW16Neg.lean`), unmodified `6/clank-lab@e3934ac3` checkers (`Apache-2.0`), 160-bit Arb facet certifier (`check_facet_arb.py`), and proof receipts (`results/`, `CC0-1.0`).
+- `nr16_bw16_proof/` — Zero-MC, zero-quadrature computer-assisted proof that $G(\mathrm{NR}_{16}) < G(BW_{16})$: 400-bit Arb lower bound (`certify_bw16_lb_arb.py`), exact `AGL(4,2)` rational table builder (`build_nr16_exact_tables.py`), exhaustive `__int128` C++20 certifier (`verify_nr16_l4_exact.cpp`), independent audit assembler (`assemble_and_audit_certificate.py`, `MIT`), and JSON proof certificates (`results/`, `CC0-1.0`).
 - `paper/` — arXiv-ready LaTeX preprint (`main.tex`, `references.bib`, `README.md`, `CC-BY-4.0`).
 - `python/`, `cuda/`, `verify_quantizers.py`, `tests/` — Exact CPU/GPU single-lattice and multi-coset periodic CVP engines, periodic zoo constructors, standalone CPU verifier, and regression test suite (`MIT`).
 - `SHA256SUMS.txt` — LF-normalized SHA-256 manifest of all tracked repository files (`CC0-1.0`).
@@ -167,6 +173,7 @@ lean lean/LatticeQuantizerCRN.lean
 - T. Liu, *"The optimal four-dimensional lattice quantizer and bounds from Voronoi facets,"* Nov. 2026 (`arXiv:2611.00100`).
 - M. Deeb, *"Locally optimal lattice quantizers and curvature of the quantizer constant,"* Dec. 2026 (`github.com/mikewolfd/fast-silicon`).
 - P. Graham, *"E6, E7, their duals and $\Lambda_{23}$ are locally optimal lattice quantizers,"* Dec. 2026 (`doi:10.5281/zenodo.24989653`, `github.com/6/clank-lab`).
+- D. A. Dawson and D. Sankoff, *"An inequality for probabilities,"* Proc. Amer. Math. Soc., vol. 18, no. 3, pp. 504–507, 1967.
 - A. R. Hammons, P. V. Kumar, A. R. Calderbank, N. J. A. Sloane, and P. Solé, *"The $\mathbb{Z}_4$-linearity of Kerdock, Preparata, Goethals, and related codes,"* IEEE Trans. Inf. Theory, vol. 40, no. 2, pp. 301–319, 1994.
 - J. H. Conway and N. J. A. Sloane, *"A lower bound on the average error of vector quantizers,"* IEEE Trans. Inf. Theory, vol. 31, no. 1, pp. 106–109, 1985; *Sphere Packings, Lattices and Groups* (SPLAG), 3rd ed., Springer, 1999.
 
@@ -176,11 +183,11 @@ lean lean/LatticeQuantizerCRN.lean
 
 **Jordan D. Endres** — Independent Researcher ([https://jordanendres.com](https://jordanendres.com), [jdendres93@gmail.com](mailto:jdendres93@gmail.com), ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X)).
 
-*AI Assistance Disclosure:* This work made use of **Gemini 4 Neon xHigh** AI assistance for CUDA/Python/C tooling, Lean 4 proof structuring, Arb verification scaffolding, and manuscript preparation. Every formal theorem was machine-checked in the Lean 4.36.0 kernel (`0 sorry`, standard axioms only), every Track 1A bound was verified via 400-bit/160-bit Arb ball arithmetic and unmodified upstream checkers, and every numerical record was independently verified by the author via paired CPU/GPU parity and zero-CUDA NumPy cross-checks.
+*AI Assistance Disclosure:* This work made use of **Gemini 4 Neon xHigh** AI assistance for CUDA/Python/C/C++ tooling, Lean 4 proof structuring, Arb verification scaffolding, and manuscript preparation. Every formal theorem was machine-checked in the Lean 4.36.0 kernel (`0 sorry`, standard axioms only), every zero-MC bound was verified via 400-bit/160-bit Arb ball arithmetic, exact rational/`__int128` certification, and unmodified upstream checkers, and every numerical record was independently verified by the author via paired CPU/GPU parity and zero-CUDA NumPy cross-checks.
 
 ## Licensing
 
-- **Data, generator matrices, periodic codebooks, tables, and proof witnesses** (`data/`, `lean/`, `multishell_deeb/results/`, `SHA256SUMS.txt`): **CC0 1.0 Universal (Public Domain)** — see [`LICENSE-DATA-CC0`](LICENSE-DATA-CC0).
-- **Original software, CPU verifier, CUDA/C++ kernels, and tests** (`verify_quantizers.py`, `python/`, `cuda/`, `tests/`, `multishell_deeb/checks/build_certificates.py`, `multishell_deeb/checks/check_facet_arb.py`, `multishell_deeb/checks/enumerate_shells.c`): **MIT License** — see [`LICENSE`](LICENSE).
+- **Data, generator matrices, periodic codebooks, tables, and proof witnesses** (`data/`, `lean/`, `multishell_deeb/results/`, `nr16_bw16_proof/results/`, `SHA256SUMS.txt`): **CC0 1.0 Universal (Public Domain)** — see [`LICENSE-DATA-CC0`](LICENSE-DATA-CC0).
+- **Original software, CPU verifier, CUDA/C++ kernels, and tests** (`verify_quantizers.py`, `python/`, `cuda/`, `tests/`, `nr16_bw16_proof/*.py`, `nr16_bw16_proof/*.cpp`, `multishell_deeb/checks/build_certificates.py`, `multishell_deeb/checks/check_facet_arb.py`, `multishell_deeb/checks/enumerate_shells.c`): **MIT License** — see [`LICENSE`](LICENSE).
 - **Vendored `6/clank-lab` Lean and checker files** (`multishell_deeb/` upstream components): **Apache License 2.0** — see [`multishell_deeb/LICENSE_CLANK_LAB`](multishell_deeb/LICENSE_CLANK_LAB).
 - **Preprint manuscript** (`paper/`): **Creative Commons Attribution 4.0 International (CC-BY-4.0)** — see [`LICENSE-DOCS-CC-BY-4.0`](LICENSE-DOCS-CC-BY-4.0).

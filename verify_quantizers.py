@@ -23,6 +23,10 @@ Verifies:
        - Unit covolume per point (|det(L)/K - 1| < 1e-13), macroscopic non-lattice closure defect,
          exact coset separation, zero-CVP NR16 uncompressed-vs-compressed equivalence, and
          independent CPU exact K-coset Schnorr-Euchner CVP + Voronoi optimality checks.
+  7. Zero-MC Computer-Assisted Separation Proof G(NR_16) < G(BW_16) (nr16_bw16_proof/):
+       - Exact SHA-256 verification of JSON proof witnesses, exact big-integer cross-multiplication
+         G_NR16_ub < G_BW16_lb, exact AGL(4,2) 5-orbit partition and 17.18B box conservation,
+         BW_16 minimal-shell pair-count identity, L=2 & BW_16 negative controls, and MC audit.
 
 Usage:
   python verify_quantizers.py --samples 64 --check-sha256
@@ -349,6 +353,70 @@ def verify_periodic_quantizers(repo_root: Path, periodic_samples: int = 4, seed:
         )
 
 
+def verify_nr16_bw16_proof(repo_root: Path) -> None:
+    """Verify Zero-MC computer-assisted proof receipts that G(NR_16) < G(BW_16)."""
+    pdir = repo_root / "nr16_bw16_proof" / "results"
+    sep = json.loads((pdir / "nr16_bw16_separation_certificate.json").read_text(encoding="utf-8"))
+    bw = json.loads((pdir / "bw16_lb_arb_cert.json").read_text(encoding="utf-8"))
+    nr = json.loads((pdir / "nr16_l4_ub_cert.json").read_text(encoding="utf-8"))
+
+    # 1. Exact SHA-256 integrity of JSON sub-certificates
+    for fname in ("bw16_lb_arb_cert.json", "nr16_l4_ub_cert.json", "nr16_exact_tables_meta.json"):
+        actual = hashlib.sha256((pdir / fname).read_bytes()).hexdigest()
+        expected = sep["artifact_sha256"][fname]
+        assert actual == expected, f"nr16_bw16_proof SHA-256 mismatch on {fname}: {actual} != {expected}"
+
+    # 2. Half A (BW_16 400-bit zero-quadrature Arb LB) invariants & negative control
+    assert int(bw["det_int"]) == 4096
+    assert int(bw["min_norm_sq_int"]) == 8
+    assert int(bw["kissing_number"]) == 4320
+    assert int(bw["unordered_pairs_total"]) == 4320 * 4319 // 2 == 9_329_040
+    assert bw["negative_control"]["passed_degradation_check"] is True
+    bw_num = int(bw["certificate"]["g_bw16_lb_num"])
+    bw_den = int(bw["certificate"]["g_bw16_lb_den"])
+    assert bw_num == int(sep["exact_rationals"]["g_bw16_lb_num"])
+    assert bw_den == int(sep["exact_rationals"]["g_bw16_lb_den"])
+
+    # 3. Half B (NR_16 exact AGL(4,2) 5-orbit + exhaustive __int128 L=4 UB) conservation & aggregation
+    assert sep["nr16_half_b_summary"]["syndrome_orbit_partition"] == [256, 4096, 30720, 28672, 1792]
+    assert sum(sep["nr16_half_b_summary"]["syndrome_orbit_partition"]) == 65536
+    assert int(nr["L"]) == 4
+    assert nr["l2_bruteforce_crosscheck"]["verified_bit_exact"] is True
+    orbits = nr["orbits"]
+    assert len(orbits) == 4
+    s_vals: dict[int, int] = {}
+    for orb in orbits:
+        oid = int(orb["orbit_id"])
+        assert int(orb["total_boxes"]) == 4**16
+        s_vals[oid] = int(orb["sum_ub_scaled"])
+    t_total = 16 * s_vals[1] + 120 * s_vals[2] + 112 * s_vals[3] + 7 * s_vals[4]
+    assert t_total == int(nr["t_total_l4"])
+    nr_num = 4 * (2**92) + 3 * t_total
+    nr_den = 3 * (2**97)
+    assert nr_num == int(nr["g_nr16_ub_num"]) == int(sep["exact_rationals"]["g_nr16_ub_num"])
+    assert nr_den == int(nr["g_nr16_ub_den"]) == int(sep["exact_rationals"]["g_nr16_ub_den"])
+
+    # 4. Exact arbitrary-precision strict separation G(NR_16) < G(BW_16) and margin > 1.76736e-5
+    diff = bw_num * nr_den - nr_num * bw_den
+    assert diff > 0, "Exact rational separation G_NR16_ub < G_BW16_lb failed!"
+    assert diff == int(sep["exact_rationals"]["cross_mult_diff"])
+    assert nr_num * bw_den * 10**10 + 176736 * nr_den * bw_den < bw_num * nr_den * 10**10
+
+    # 5. L=2 negative control MUST fail separation (L2 UB > BW16 LB)
+    l2_num = int(nr["l2_bruteforce_crosscheck"]["g_nr16_l2_ub_num"])
+    l2_den = int(nr["l2_bruteforce_crosscheck"]["g_nr16_l2_ub_den"])
+    assert bw_num * l2_den < l2_num * bw_den, "L=2 negative control should exceed BW_16 LB"
+
+    # 6. Independent raw Construction-A MC sanity audit strictly bracketed
+    mc = sep["independent_mc_sanity_audit"]
+    assert float(mc["raw_construction_a_g_mc"]) < (nr_num / nr_den) < (bw_num / bw_den)
+    print(
+        f"[Zero-MC NR16<BW16] PASS | G(NR16) <= {nr_num / nr_den:.12f} < "
+        f"{bw_num / bw_den:.12f} <= G(BW16) (margin={diff / (nr_den * bw_den):.3e}, "
+        f"17,179,869,184 boxes certified)"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Standalone CPU verifier for lattice-quantizer-records.")
     parser.add_argument("--samples", type=int, default=64, help="Exact CPU CVP samples per dimension (default: 64)")
@@ -363,6 +431,9 @@ def main() -> None:
     parser.add_argument("--skip-algebraic", action="store_true", help="Skip Leech Lambda_24 regeneration check")
     parser.add_argument("--skip-multishell", action="store_true", help="Skip Track 1A Multi-Shell Deeb checks")
     parser.add_argument("--skip-periodic", action="store_true", help="Skip Track 1B periodic quantizer checks")
+    parser.add_argument(
+        "--skip-nr16-proof", action="store_true", help="Skip Zero-MC G(NR_16) < G(BW_16) proof checks"
+    )
     args = parser.parse_args()
 
     if args.check_sha256:
@@ -470,9 +541,13 @@ def main() -> None:
     if not args.skip_periodic:
         verify_periodic_quantizers(REPO_ROOT, periodic_samples=args.periodic_samples, seed=args.seed + 1)
 
+    if not args.skip_nr16_proof:
+        verify_nr16_bw16_proof(REPO_ROOT)
+
     print(
         "\nALL CHECKS PASSED: 7/7 canonical n=17..23 lattices, 3/3 Track 1A Multi-Shell Deeb "
-        "local-optimality certificates, and 13/13 Track 1B periodic quantizers verified."
+        "local-optimality certificates, 13/13 Track 1B periodic quantizers, and Zero-MC "
+        "G(NR_16) < G(BW_16) separation proof verified."
     )
 
 

@@ -28,7 +28,7 @@ from periodic_zoo import (
     get_nordstrom_robinson_pack,
 )
 
-from verify_quantizers import verify_cvp_voronoi_optimality
+from verify_quantizers import verify_cvp_voronoi_optimality, verify_nr16_bw16_proof
 
 
 def test_track1a_multishell_certs_and_check_local() -> None:
@@ -132,7 +132,9 @@ def test_lean_lexical_hygiene_all_modules() -> None:
     lean_files = list((REPO_ROOT / "lean").rglob("*.lean")) + list(
         (REPO_ROOT / "multishell_deeb" / "lean").rglob("*.lean")
     )
-    assert len(lean_files) >= 20
+    assert len(lean_files) >= 25
+    assert (REPO_ROOT / "lean" / "NR16SeparationCert.lean").exists()
+    assert (REPO_ROOT / "multishell_deeb" / "lean" / "LatticeQuantizer" / "NR16VsBW16.lean").exists()
     for lf in lean_files:
         if lf.name.endswith("_Neg.lean") or lf.name.endswith("Neg.lean"):
             continue
@@ -231,3 +233,7 @@ def test_track1b_zoo_constructors_and_v12_precision_audits() -> None:
     curv = json.loads((REPO_ROOT / "data" / "aut_irrep_curvature_n20_23.json").read_text(encoding="utf-8"))
     for dim_s in ("20", "21", "22", "23"):
         assert curv["dimensions"][dim_s]["all_irreps_strictly_pd_5sigma"] is True
+
+
+def test_nr16_bw16_zero_mc_separation_proof() -> None:
+    verify_nr16_bw16_proof(REPO_ROOT)

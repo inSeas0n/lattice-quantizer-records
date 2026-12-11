@@ -1,0 +1,104 @@
+{
+  "schema": "nr16_bw16_separation_certificate_v1",
+  "theorem": "G(NR_16) < G(BW_16) (zero Monte Carlo, zero numerical quadrature)",
+  "epistemic_scope": "Rigorously proves G(NR_16) < G(BW_16) where NR_16 = (2 Z^16 + N_16)/sqrt(2) is the unit-covolume 16D Nordstrom-Robinson periodic non-lattice quantizer and BW_16 is the unit-covolume 16D Barnes-Wall lattice (conjectured optimal 16D lattice; proving G(NR_16) < inf_{L in L_16} G(L) additionally depends on BW_16 lattice optimality).",
+  "exact_rationals": {
+    "g_nr16_ub_num": "32375733944221123722977393896",
+    "g_nr16_ub_den": "475368975085586025561263702016",
+    "g_nr16_ub_float": 0.06810653543048777,
+    "g_bw16_lb_num": "68124209041980",
+    "g_bw16_lb_den": "1000000000000000",
+    "g_bw16_lb_float": 0.06812420904198,
+    "strict_separation_verified": true,
+    "margin_float": 1.767361149222776e-05,
+    "cross_mult_diff": "8401486581121143930378197313555554631680"
+  },
+  "bw16_half_a_summary": {
+    "det_int": 4096,
+    "min_norm_sq_int": 8,
+    "kissing_number": 4320,
+    "unordered_pairs_total": 9329040,
+    "arb_dps": 120,
+    "num_subintervals": 16000,
+    "arb_ball_rad": "1.202e-117",
+    "negative_control_passed": true
+  },
+  "nr16_half_b_summary": {
+    "L": 4,
+    "K_max": 14,
+    "num_q": 9,
+    "scale_bits": 50,
+    "syndrome_orbit_partition": [
+      256,
+      4096,
+      30720,
+      28672,
+      1792
+    ],
+    "total_canonical_orbits": 27534026,
+    "boxes_per_orbit": 4294967296,
+    "total_16d_boxes_certified": 17179869184,
+    "l2_bruteforce_bit_exact_checksums": true,
+    "l2_negative_control_g_ub": 0.06839974608957501,
+    "orbits": [
+      {
+        "orbit_id": 1,
+        "num_vectors_of_65536": 4096,
+        "stab_size": 2520,
+        "canonical_orbits": 1756608,
+        "total_boxes": 4294967296,
+        "sum_ub_scaled": "9550666325653750227691316",
+        "m_orbit_ub_float": 0.49375787634649,
+        "elapsed_sec": 0.306
+      },
+      {
+        "orbit_id": 2,
+        "num_vectors_of_65536": 30720,
+        "stab_size": 336,
+        "canonical_orbits": 12925936,
+        "total_boxes": 4294967296,
+        "sum_ub_scaled": "16239651770136442244500238",
+        "m_orbit_ub_float": 0.839570318679333,
+        "elapsed_sec": 1.25
+      },
+      {
+        "orbit_id": 3,
+        "num_vectors_of_65536": 28672,
+        "stab_size": 360,
+        "canonical_orbits": 12070176,
+        "total_boxes": 4294967296,
+        "sum_ub_scaled": "17384124294145189250965542",
+        "m_orbit_ub_float": 0.898738161395562,
+        "elapsed_sec": 1.22
+      },
+      {
+        "orbit_id": 4,
+        "num_vectors_of_65536": 1792,
+        "stab_size": 5760,
+        "canonical_orbits": 781306,
+        "total_boxes": 4294967296,
+        "sum_ub_scaled": "20139091997226500824653112",
+        "m_orbit_ub_float": 1.041166653407975,
+        "elapsed_sec": 0.479
+      }
+    ]
+  },
+  "independent_mc_sanity_audit": {
+    "raw_construction_a_g_mc": 0.06807800643094931,
+    "raw_construction_a_g_se": 8.807705612193883e-06,
+    "orbit_1_mc_mean": 0.49361717833408897,
+    "orbit_1_mc_se": 0.0002833220158349325,
+    "orbit_2_mc_mean": 0.8384830535450092,
+    "orbit_2_mc_se": 0.0003205024480230053,
+    "orbit_3_mc_mean": 0.8978895516483746,
+    "orbit_3_mc_se": 0.0003105620924957492,
+    "orbit_4_mc_mean": 1.0391850241128062,
+    "orbit_4_mc_se": 0.00033636713225110624
+  },
+  "artifact_sha256": {
+    "bw16_lb_arb_cert.json": "ba04253c7763b1f753e8cacc0799add6e087c20abfcb83267cca4548ea280957",
+    "nr16_l4_ub_cert.json": "3a9a45d2ee48e3da6fd60e9413174e50e548fdcd6cda5f0996e7b8d16c101113",
+    "nr16_exact_tables_meta.json": "dfb5f44d479cafc97e1adf86c6284e80e52eaa0de62cef3892ee7d18bce8ab2e",
+    "nr16_exact_tables.bin": "7a9494079f9367b3853e6e026ba225c5c593cb21fc7be4c83e79ed3e6a9831cd"
+  }
+}

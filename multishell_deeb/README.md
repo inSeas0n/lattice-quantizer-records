@@ -40,14 +40,17 @@ Deterministic OS/BLAS-independent Pure-DeepLLL SHA-256 prefixes (`sha256(A)` / `
 - Vendored from `6/clank-lab@e3934ac3f21b2e4b8594bb6deeb8a4532352e809` (`results/locally-optimal-lattice-quantizers/`); upstream Apache-2.0 license preserved in `LICENSE_CLANK_LAB` and upstream README in `UPSTREAM_README.md`.
 - **Unmodified upstream checkers** in `checks/`: `check_local.py`, `check_pair.py`, `count_norms.c`, `corrupt.py`, `identify.py`, `run.sh`.
 - **Lean 4.36.0 compatibility shims** in `lean/`: updated `lean-toolchain` (`v4.34.0` -> `v4.36.0`), `lakefile.toml`, `lake-manifest.json`, and 4 minor upstream Mathlib v4.36 API adjustments (`Whiteness.lean`, `CdIdentity.lean`, `ConeDecomp.lean`, plus `set_option synthInstance.maxHeartbeats 80000 in` on `exists_isometries` in `Certificate.lean`).
-- **New Lean 4 formalization** in `lean/LatticeQuantizer/MultiShell.lean` (exported from `LatticeQuantizer.lean`): proves `sum_hJ_le_multishell`, `faceArea_eq_of_word`, `coneVol_sum_eq_of_transitive`, `mem_Z0_of_faceArea_pos`, `sum_coneVol_filter_Z0`, `c_lt_of_eq3_multishell`, `five_of_seven_eff`, and `certificate_endpoint_int_multishell` with **0 `sorry`** and **only** `[propext, Classical.choice, Quot.sound]` (audited by `MultiShellAxioms.lean`; invalid overlapping-shell negative control rejected by `MultiShellNeg.lean`).
+- **New Lean 4 formalizations** exported from `LatticeQuantizer.lean`:
+  - `lean/LatticeQuantizer/MultiShell.lean`: proves `sum_hJ_le_multishell`, `faceArea_eq_of_word`, `coneVol_sum_eq_of_transitive`, `mem_Z0_of_faceArea_pos`, `sum_coneVol_filter_Z0`, `c_lt_of_eq3_multishell`, `five_of_seven_eff`, and `certificate_endpoint_int_multishell` with **0 `sorry`** and **only** `[propext, Classical.choice, Quot.sound]` (audited by `MultiShellAxioms.lean`; invalid overlapping-shell negative control rejected by `MultiShellNeg.lean`).
+  - `lean/LatticeQuantizer/NR16VsBW16.lean`: proves measure-theoretic Dawson–Sankoff (`dawson_sankoff_measure`), exact Construction-A sign-flip and `1/12` base integration, simultaneous same-sign reduction (`binary_diff_simultaneous_same_sign`), exact-$r^{16}$ monotone subinterval integration (`radial_monotone_subinterval_lb`), and the strict endpoint `nr16_lt_bw16_certified_endpoint` with **0 `sorry`** and **only** `[propext, Classical.choice, Quot.sound]` (audited by `NR16VsBW16Axioms.lean`; insufficient `L = 2` negative control rejected by `NR16VsBW16Neg.lean`).
 
 ## Reproduction Commands
 
 ```bash
-# 1. Lean 4 build, axiom audit, and failing negative control
-(cd multishell_deeb/lean && lake build LatticeQuantizer Challenge && lake env lean MultiShellAxioms.lean)
+# 1. Lean 4 build, axiom audits, and failing negative controls
+(cd multishell_deeb/lean && lake build LatticeQuantizer Challenge && lake env lean MultiShellAxioms.lean && lake env lean NR16VsBW16Axioms.lean)
 (cd multishell_deeb/lean && ! lake env lean MultiShellNeg.lean)   # MUST exit non-zero (unsolved goals: False)
+(cd multishell_deeb/lean && ! lake env lean NR16VsBW16Neg.lean)   # MUST exit non-zero (unsolved goals: False)
 
 # 2. Build C shell enumerators (for full Arb recomputation) and install optional Arb dependencies
 cc -O3 -fopenmp -o multishell_deeb/checks/count_norms multishell_deeb/checks/count_norms.c -lm

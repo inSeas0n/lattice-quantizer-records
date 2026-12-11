@@ -1,4 +1,4 @@
-# Release Notes: `v1.2.0` — Formal Multi-Shell Local Optimality Proofs (Track 1A), Multi-Coset Periodic Non-Lattice Quantizers (Track 1B), and arXiv Preprint
+# Release Notes: `v1.2.0` — Zero-MC Proof $G(\mathrm{NR}_{16}) < G(BW_{16})$, Formal Multi-Shell Local Optimality Proofs (Track 1A), Multi-Coset Periodic Quantizers (Track 1B), and arXiv Preprint
 
 **Concept DOI:** [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975) *(prior archived `v1.1.0`: [`10.5281/zenodo.25057862`](https://doi.org/10.5281/zenodo.25057862))*
 
@@ -12,8 +12,15 @@
   - **Primal $\Lambda_{22}$** (unmodified single-shell `check_local.py` ACCEPT): $\overline{G}_{\mathrm{ub}} \le 0.0690322 < 0.0711967$ (**`>= +3.1356%`** margin).
   - **World-Record Dual $\Lambda_{23}^{\ast}$** (`scale = 4`): $\theta(15/4) \ge 0.4314205$, $\theta(4) \ge 0.1301125$, $\lambda_{\mathrm{eff}} \ge 3.4536779$, $\overline{G}_{\mathrm{ub}} \le 0.0692437 < 0.0703080$ (**`>= +1.5370%`** margin).
   - **World-Record Dual $\Lambda_{22}^{\ast}$** (`scale = 6`): $\theta(3) \ge 0.3104760$, $\theta(11/3) \ge 0.3120564$, $\theta(4) \ge 0.0168270$, $\lambda_{\mathrm{eff}} \ge 3.1046512$, $\overline{G}_{\mathrm{ub}} \le 0.0687614 < 0.0692660$ (**`>= +0.7339%`** margin).
+- **Documented Multi-Irrep $\mathrm{Stab}(z)$-Anisotropy Obstruction (`paper/main.tex`):** Exact operator falsification on multi-irrep $\Lambda_{21}, \Lambda_{21}^{\ast}$ (`210 ⊕ 20`) and $\Lambda_{20}, \Lambda_{20}^{\ast}$ (`160 ⊕ 45 ⊕ 4`) shows naive scalar $\kappa_a$ bounds collapse $d_{\mathrm{eff}}/D$ to `0.0870` on $W_{20}$ and `0.0766` on $W_4$, proving that extending formal proofs beyond $\mathrm{commutant} \le 2$ requires directional facet-inertia tensor bounds.
 
-### 2. Track 1B — Multi-Coset Periodic Non-Lattice Quantizers (`n = 7, 9..20`)
+### 2. Zero-MC, Zero-Quadrature Computer-Assisted Proof that $G(\mathrm{NR}_{16}) < G(BW_{16})$ (`nr16_bw16_proof/`)
+- **Strict Certified Rational Separation (Margin $> 1.76736 \times 10^{-5}$):**
+  - **Half A (`certify_bw16_lb_arb.py`, 400-bit Arb, `3.9 s`):** Explicitly constructs $BW_{16}$ (`det = 4096`), verifies uniform inner-product histogram across all `4,320` minimal vectors (`9,329,040` pairs), and applies closed-form spherical-cap Dawson–Sankoff bounds across `M = 16,000` monotone subintervals (zero numerical quadrature, zero covering-radius hypothesis, verified negative control) to prove $G(BW_{16}) \ge 68{,}124{,}209{,}041{,}980 / 10^{15} = 0.068124209042$ (ball radius `1.202e-117`).
+  - **Half B (`build_nr16_exact_tables.py` + `verify_nr16_l4_exact.cpp`, `16 s`):** Verifies the exact `AGL(4,2)` 5-orbit syndrome partition (`256 + 4096 + 30720 + 28672 + 1792 = 65536`), computes exact rational 1D $w = u + v$ Irwin–Hall Box-DS tables (`fractions.Fraction`), and exhaustively certifies all `27,534,026` canonical orbit representatives covering **`17,179,869,184`** 16D boxes in pure `__int128` arithmetic (zero floating-point operations; verified `L = 2` bit-exact checksums + failing `L = 2` negative control) to prove $G(\mathrm{NR}_{16}) \le 32375733944221123722977393896 / 475368975085586025561263702016 = 0.068106535430 < 0.068124209042$.
+  - **Lean 4.36.0 Formalizations (`0 sorry`, standard axioms only):** Standalone pure `Init`-only `lean/NR16SeparationCert.lean` (13 theorems + failing `NR16SeparationCert_Neg.lean`) and Mathlib measure-theoretic `multishell_deeb/lean/LatticeQuantizer/NR16VsBW16.lean` (10 theorems audited by `NR16VsBW16Axioms.lean` + failing `NR16VsBW16Neg.lean`). *Epistemic scope:* proves $G(\mathrm{NR}_{16}) < G(BW_{16})$ unconditionally without Monte Carlo; global 16D lattice optimality of $BW_{16}$ remains open.
+
+### 3. Track 1B — Multi-Coset Periodic Non-Lattice Quantizers (`n = 7, 9..20`)
 - **Exact FP64 GPU/CPU $K$-Coset Schnorr–Euchner CVP Engine** (`cuda/periodic_cvp_kernels.cu`, `python/periodic_quantizer_core.py`, `python/periodic_zoo.py`) with exact unit average covolume $\det(L)/K = 1$ ($\le 2.5 \times 10^{-15}$), algebraic non-lattice certification ($\delta_{\mathrm{lat}} > 0.9999$), and Paired-CRN across arbitrary $K_0, K_1$ (VRF up to `3.14e6x`).
 - **Ten Certified SOTA-Beating Non-Lattice Dimensions (`n = 7, 9..17`, 8 New in `n = 10..17`):**
   - Classical sphere-packing non-lattices fail as quantizers (`P10c` `+91.8σ`, `P11a` `+116.5σ`, `P12a` `+100.2σ`, `P13a` `+65.2σ`).
@@ -21,13 +28,13 @@
   - Stabilizer-compressed Nordstrom–Robinson Construction A (`K = 8` over $L_{\mathrm{RM}(1,4)}$): `NR14_ps128_d5_opt` (`-122.3σ`), `NR15_short128_d6` (`-186.4σ`), **`NR16_256_d6` (`0.0680779 ± 1.52e-6`, `-144.7σ` below $BW_{16}$, independently confirmed with zero CUDA and zero CVP via brute-force NumPy torus sampling `0.0680712 ± 2.54e-5`)**, and two-/three-layer **`NR17_2L_h110` (`0.0680924`, `-17.4σ`) / `NR17_3L_h110` (`0.0680899`, `-18.9σ`)** beating our own `Parametric Lambda_17*(s*)`.
 - **Local Periodic Stability Audit (`n = 16..20`):** `0/32` locally unstable coset-buckling directions at $K \in \{2, 3\}$ everywhere, establishing that local lattice optimality + local periodic stability fail to imply global lattice optimality by $n = 16$.
 
-### 3. Single-Lattice `v1.2.0` Precision & Curvature Audits (`data/`)
+### 4. Single-Lattice `v1.2.0` Precision & Curvature Audits (`data/`)
 - **`n = 17` 268.4M-Sample Certification:** `0.06811969 ± 5.10e-7` ($\chi^2/\mathrm{dof} = 0.593$), agreeing with Erik Agrell's independent optimization (`0.06812020 ± 5.5e-7 [2σ]`, $z = -0.88$).
 - **Re-Centered Paired-CRN $s^{\ast}$ Brackets (`n = 17..19`):** `1.08512 ± 0.00042`, `1.03393 ± 0.00040`, `1.01798 ± 0.00068` (`2σ`); canonical archived $s^{\ast}$ matrices lie within $|\Delta G| \le 7.4 \times 10^{-9}$ of the exact curve minima.
 - **Non-Leech Runner-Up Audit (`n = 18..20`):** Best non-Leech candidates remain `+8.4σ` to `+37.4σ` worse than our Leech-derived records.
 - **$\mathrm{Aut}$-Irrep Riemannian Hessian Audit (`n = 20..23`):** All irreducible $\mathrm{Sym}_0^2$ blocks strictly positive definite (`0` alerts, $\min z \in [5.65\sigma, 7.75\sigma]$).
 
-### 4. Preprint, Verification Suite & Hybrid Licensing
+### 5. Preprint, Verification Suite & Hybrid Licensing
 - Added arXiv-ready LaTeX preprint (`paper/main.tex`, `paper/references.bib`, `CC-BY-4.0`).
-- Upgraded `verify_quantizers.py`, `tests/test_v12_breakthroughs.py`, and `.github/workflows/verify.yml` to verify all 7 single-lattice records, all 3 Track 1A receipts, all 13 Track 1B periodic codebooks (including exact point-by-point `K = 256` vs. `K = 8` `NR16` equivalence), Lean lexical hygiene across all `.lean` files, and LF-normalized `SHA256SUMS.txt`.
+- Upgraded `verify_quantizers.py`, `tests/test_v12_breakthroughs.py`, and `.github/workflows/verify.yml` to verify all 7 single-lattice records, all 3 Track 1A receipts, all 13 Track 1B periodic codebooks (including exact point-by-point `K = 256` vs. `K = 8` `NR16` equivalence), the Zero-MC $G(\mathrm{NR}_{16}) < G(BW_{16})$ exact rational separation proof, Lean lexical hygiene across all `.lean` files, and LF-normalized `SHA256SUMS.txt`.
 - Hybrid SPDX licensing: `CC0-1.0` (data/matrices/proof witnesses), `MIT` (original code), `Apache-2.0` (vendored `6/clank-lab` components in `multishell_deeb/`), and `CC-BY-4.0` (`paper/` manuscript).
