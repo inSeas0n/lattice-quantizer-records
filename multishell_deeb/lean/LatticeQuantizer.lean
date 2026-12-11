@@ -20,3 +20,4 @@ import LatticeQuantizer.Gram
 import LatticeQuantizer.Certificate
 import LatticeQuantizer.MultiShell
 import LatticeQuantizer.NR16VsBW16
+import LatticeQuantizer.D7PlusVsE7Dual

@@ -1,10 +1,11 @@
-"""CPU-only CI verification tests for v1.2.0 breakthroughs (Track 1A + Track 1B + precision audits)."""
+"""CPU-only CI verification tests for v1.2.x breakthroughs (Track 1A + Track 1B + pure-Lean D7+ < E7* + precision audits)."""
 
 from __future__ import annotations
 
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -129,12 +130,21 @@ def _strip_lean_comments(src: str) -> str:
 def test_lean_lexical_hygiene_all_modules() -> None:
     forbidden = re.compile(r"\b(sorry|admit|native_decide)\b")
     custom_axiom = re.compile(r"^\s*axiom\b", re.MULTILINE)
-    lean_files = list((REPO_ROOT / "lean").rglob("*.lean")) + list(
-        (REPO_ROOT / "multishell_deeb" / "lean").rglob("*.lean")
-    )
-    assert len(lean_files) >= 25
+    lean_files: list[Path] = []
+    for base in (REPO_ROOT / "lean", REPO_ROOT / "multishell_deeb" / "lean"):
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = [d for d in dirnames if d != ".lake"]
+            for fname in filenames:
+                if fname.endswith(".lean"):
+                    lean_files.append(Path(dirpath) / fname)
+    assert len(lean_files) >= 39
     assert (REPO_ROOT / "lean" / "NR16SeparationCert.lean").exists()
+    assert (REPO_ROOT / "lean" / "D7PlusSeparationCert.lean").exists()
+    assert (REPO_ROOT / "lean" / "D7PlusSeparationCert_Neg.lean").exists()
     assert (REPO_ROOT / "multishell_deeb" / "lean" / "LatticeQuantizer" / "NR16VsBW16.lean").exists()
+    assert (REPO_ROOT / "multishell_deeb" / "lean" / "LatticeQuantizer" / "D7PlusVsE7Dual.lean").exists()
+    assert (REPO_ROOT / "multishell_deeb" / "lean" / "D7PlusVsE7DualAxioms.lean").exists()
+    assert (REPO_ROOT / "multishell_deeb" / "lean" / "D7PlusVsE7DualNeg.lean").exists()
     for lf in lean_files:
         if lf.name.endswith("_Neg.lean") or lf.name.endswith("Neg.lean"):
             continue
@@ -237,3 +247,68 @@ def test_track1b_zoo_constructors_and_v12_precision_audits() -> None:
 
 def test_nr16_bw16_zero_mc_separation_proof() -> None:
     verify_nr16_bw16_proof(REPO_ROOT)
+
+
+def _parse_lean_int_matrix(src: str, def_name: str, style: str) -> list[list[int]]:
+    if style == "mathlib":
+        m = re.search(rf"def\s+{def_name}\b.*?!!\[(.*?)\]", src, re.DOTALL)
+        assert m is not None, f"Missing Mathlib matrix {def_name}"
+        rows = [r.strip() for r in m.group(1).split(";") if r.strip()]
+        return [[int(x.strip()) for x in row.split(",")] for row in rows]
+    m = re.search(rf"def\s+{def_name}\b.*?:=\s*\[\s*(\[.*?\])\s*\]", src, re.DOTALL)
+    assert m is not None, f"Missing Init matrix {def_name}"
+    rows = re.findall(r"\[([^\[\]]+)\]", m.group(1))
+    return [[int(x.strip()) for x in row.split(",")] for row in rows]
+
+
+def test_d7plus_vs_e7dual_proof_consistency() -> None:
+    e7_cert = json.loads(
+        (REPO_ROOT / "multishell_deeb" / "checks" / "certs" / "E7dual.json").read_text(encoding="utf-8")
+    )
+    a_cert = np.asarray(e7_cert["gram"], dtype=np.int64)
+    assert a_cert.shape == (7, 7)
+
+    mathlib_src = (
+        REPO_ROOT / "multishell_deeb" / "lean" / "LatticeQuantizer" / "D7PlusVsE7Dual.lean"
+    ).read_text(encoding="utf-8")
+    init_src = (REPO_ROOT / "lean" / "D7PlusSeparationCert.lean").read_text(encoding="utf-8")
+    axioms_src = (
+        REPO_ROOT / "multishell_deeb" / "lean" / "D7PlusVsE7DualAxioms.lean"
+    ).read_text(encoding="utf-8")
+
+    a_mathlib = np.asarray(_parse_lean_int_matrix(mathlib_src, "e7DualGram", "mathlib"), dtype=np.int64)
+    r_mathlib = np.asarray(_parse_lean_int_matrix(mathlib_src, "e7RootGram", "mathlib"), dtype=np.int64)
+    a_init = np.asarray(_parse_lean_int_matrix(init_src, "e7DualGram", "init"), dtype=np.int64)
+    r_init = np.asarray(_parse_lean_int_matrix(init_src, "e7RootGram", "init"), dtype=np.int64)
+
+    assert np.array_equal(a_mathlib, a_cert)
+    assert np.array_equal(a_init, a_cert)
+    assert np.array_equal(r_mathlib, r_init)
+    assert np.array_equal(r_mathlib, r_mathlib.T)
+    assert np.array_equal(a_cert @ r_mathlib, 2 * np.eye(7, dtype=np.int64))
+    assert list(np.diag(r_mathlib)) == [2] * 7
+    assert round(float(np.linalg.det(a_cert))) == 64
+    assert round(float(np.linalg.det(r_mathlib))) == 2
+
+    # Ensure Init-only certificate stays BEq-free (avoiding Classical.choice in Lean 4.36 Init)
+    assert "==" not in _strip_lean_comments(init_src)
+
+    # Every audited theorem in D7PlusVsE7DualAxioms.lean must be declared in D7PlusVsE7Dual.lean
+    audited = re.findall(r"#print axioms LatticeQuantizer\.(\w+)", axioms_src)
+    assert len(audited) == 19
+    code_only = _strip_lean_comments(mathlib_src)
+    for thm in audited:
+        assert re.search(rf"\btheorem\s+{thm}\b", code_only), f"Missing audited theorem {thm}"
+
+    # Exact rational bounds match empirical 7D champion in periodic_quantizer_frontier_n7_20.json
+    pdata = json.loads(
+        (REPO_ROOT / "data" / "periodic" / "periodic_quantizer_frontier_n7_20.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    d7_rec = pdata["champions"]["7"]
+    g_d7_exact = 178751 / 2457600
+    g_e7_lb = 72747945969 / 1_000_000_000_000
+    assert g_e7_lb - g_d7_exact > 1.3977e-5
+    z_d7 = (float(d7_rec["G_hat"]) - g_d7_exact) / float(d7_rec["sigma_hat"])
+    assert abs(z_d7) < 2.0

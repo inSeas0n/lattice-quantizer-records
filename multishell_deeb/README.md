@@ -42,15 +42,17 @@ Deterministic OS/BLAS-independent Pure-DeepLLL SHA-256 prefixes (`sha256(A)` / `
 - **Lean 4.36.0 compatibility shims** in `lean/`: updated `lean-toolchain` (`v4.34.0` -> `v4.36.0`), `lakefile.toml`, `lake-manifest.json`, and 4 minor upstream Mathlib v4.36 API adjustments (`Whiteness.lean`, `CdIdentity.lean`, `ConeDecomp.lean`, plus `set_option synthInstance.maxHeartbeats 80000 in` on `exists_isometries` in `Certificate.lean`).
 - **New Lean 4 formalizations** exported from `LatticeQuantizer.lean`:
   - `lean/LatticeQuantizer/MultiShell.lean`: proves `sum_hJ_le_multishell`, `faceArea_eq_of_word`, `coneVol_sum_eq_of_transitive`, `mem_Z0_of_faceArea_pos`, `sum_coneVol_filter_Z0`, `c_lt_of_eq3_multishell`, `five_of_seven_eff`, and `certificate_endpoint_int_multishell` with **0 `sorry`** and **only** `[propext, Classical.choice, Quot.sound]` (audited by `MultiShellAxioms.lean`; invalid overlapping-shell negative control rejected by `MultiShellNeg.lean`).
-  - `lean/LatticeQuantizer/NR16VsBW16.lean`: proves measure-theoretic Dawson–Sankoff (`dawson_sankoff_measure`), exact Construction-A sign-flip and `1/12` base integration, simultaneous same-sign reduction (`binary_diff_simultaneous_same_sign`), exact-$r^{16}$ monotone subinterval integration (`radial_monotone_subinterval_lb`), and the strict endpoint `nr16_lt_bw16_certified_endpoint` with **0 `sorry`** and **only** `[propext, Classical.choice, Quot.sound]` (audited by `NR16VsBW16Axioms.lean`; insufficient `L = 2` negative control rejected by `NR16VsBW16Neg.lean`).
+  - `lean/LatticeQuantizer/NR16VsBW16.lean`: proves measure-theoretic Dawson–Sankoff (`dawson_sankoff_measure`), exact Construction-A sign-flip and `1/12` base integration, simultaneous same-sign reduction (`binary_diff_simultaneous_same_sign`), exact $`r^{16}`$ monotone subinterval integration (`radial_monotone_subinterval_lb`), and the strict endpoint `nr16_lt_bw16_certified_endpoint` with **0 `sorry`** and **only** `[propext, Classical.choice, Quot.sound]` (audited by `NR16VsBW16Axioms.lean`; insufficient `L = 2` negative control rejected by `NR16VsBW16Neg.lean`).
+  - `lean/LatticeQuantizer/D7PlusVsE7Dual.lean`: 100% pure-Lean 4.36.0 + Mathlib closed-form zero-MC proof of $G(D_7^+) = \frac{178{,}751}{2{,}457{,}600} < \frac{72{,}747{,}945{,}969}{10^{12}} < G(E_7^{\ast})$ across 19 exported theorems (`e7DualGram_det`, `e7DualGram_dual_even_E7`, `gram_e7DualBasis`, `exists_e7Dual_basis`, `e7Dual_shell56_inner_products`, `cap_empty_of_one_le`, `cap_inter_subset_mid_cap`, `cap_disjoint_of_neg_inner`, `s6_cap_fraction_poly`, `bathtub_radial_lb`, `e7Dual_G_lb`, `d7PlusSet_not_lattice`, `d7Plus_exact_volume`, `d7Plus_exact_G`, `G_d7Plus_eq_periodic_nsm`, `d7Plus_lt_e7Dual_zero_mc`, `d7Plus_periodic_nsm_lt_e7Dual`, `d7Plus_lt_e7Dual_strict`, `d7Plus_lt_e7Dual_concrete`) with zero Arb, zero C++, zero discretization, **0 `sorry`**, **0 warnings** under `-D warningAsError=true`, and **only** `[propext, Classical.choice, Quot.sound]` (audited by `D7PlusVsE7DualAxioms.lean`; overclaimed `1.5e-5` margin negative control rejected by `D7PlusVsE7DualNeg.lean`).
 
 ## Reproduction Commands
 
 ```bash
 # 1. Lean 4 build, axiom audits, and failing negative controls
-(cd multishell_deeb/lean && lake build LatticeQuantizer Challenge && lake env lean MultiShellAxioms.lean && lake env lean NR16VsBW16Axioms.lean)
-(cd multishell_deeb/lean && ! lake env lean MultiShellNeg.lean)   # MUST exit non-zero (unsolved goals: False)
-(cd multishell_deeb/lean && ! lake env lean NR16VsBW16Neg.lean)   # MUST exit non-zero (unsolved goals: False)
+(cd multishell_deeb/lean && lake build LatticeQuantizer Challenge && lake env lean MultiShellAxioms.lean && lake env lean NR16VsBW16Axioms.lean && lake env lean D7PlusVsE7DualAxioms.lean)
+(cd multishell_deeb/lean && ! lake env lean MultiShellNeg.lean)      # MUST exit non-zero (unsolved goals: False)
+(cd multishell_deeb/lean && ! lake env lean NR16VsBW16Neg.lean)      # MUST exit non-zero (unsolved goals: False)
+(cd multishell_deeb/lean && ! lake env lean D7PlusVsE7DualNeg.lean)  # MUST exit non-zero (unsolved goals: False)
 
 # 2. Build C shell enumerators (for full Arb recomputation) and install optional Arb dependencies
 cc -O3 -fopenmp -o multishell_deeb/checks/count_norms multishell_deeb/checks/count_norms.c -lm

@@ -1,17 +1,17 @@
 cff-version: 1.2.0
-message: "If you use these lattice or periodic quantizer generator matrices, formal Lean 4 + Arb local-optimality or NR16 < BW16 separation proofs, preprint manuscript, or verification scripts, please cite this dataset. Matrices, tables, and proof witnesses are CC0-1.0; original code is MIT; vendored 6/clank-lab files in multishell_deeb/ are Apache-2.0; the manuscript in paper/ is CC-BY-4.0."
-title: "High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section Anisotropy (n = 17..23), Formal Multi-Shell Deeb Local Optimality Proofs, and Zero-MC Proof that G(NR_16) < G(BW_16)"
+message: "If you use these lattice or periodic quantizer generator matrices, formal Lean 4 + Arb local-optimality or NR16 < BW16 / D7+ < E7* separation proofs, preprint manuscript, or verification scripts, please cite this dataset. Matrices, tables, and proof witnesses are CC0-1.0; original code is MIT; vendored 6/clank-lab files in multishell_deeb/ are Apache-2.0; the manuscript in paper/ is CC-BY-4.0."
+title: "High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section Anisotropy (n = 17..23), Formal Multi-Shell Deeb Proofs, and Zero-MC Proofs G(NR_16) < G(BW_16) and G(D_7^+) < G(E_7^*)"
 type: dataset
-version: "1.2.0"
+version: "1.2.1"
 date-released: "2026-12-11"
-doi: "10.5281/zenodo.25079969"
+doi: "10.5281/zenodo.25025975"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25079969"
-    description: "Zenodo archival DOI for v1.2.0 release"
   - type: doi
     value: "10.5281/zenodo.25025975"
     description: "Zenodo concept DOI representing all versions (latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25079969"
+    description: "Zenodo archival DOI for prior v1.2.0 release"
   - type: doi
     value: "10.5281/zenodo.25057862"
     description: "Zenodo archival DOI for prior v1.1.0 release"

@@ -2,8 +2,8 @@
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
   "name": "lattice-quantizer-records",
-  "description": "High-dimensional lattice and multi-coset periodic vector quantizers (v1.2.0): Steiner S(5,8,24) parametric dual laminated lattices Lambda_17*(s*)..Lambda_19*(s*) and rigid dual Leech cross-sections Lambda_20*..Lambda_23* (with 268.4M-sample n=17 certification, Paired-CRN s* brackets, Aut-irrep curvature audits, and Init-only Lean 4.36.0 estimator certs); Track 1A zero-MC Multi-Shell Deeb local-optimality proofs in Lean 4.36.0 + 400-bit/160-bit Arb for Lambda_22, Lambda_23*, and Lambda_22*; Track 1B exact FP64 GPU/CPU multi-coset periodic non-lattice quantizers beating single-lattice SOTA in n = 7, 9..17 plus a zero-MC, zero-quadrature computer-assisted proof (400-bit Arb + exhaustive __int128 over 17.18B boxes + Lean 4.36.0) certifying G(NR_16) < G(BW_16); and arXiv-ready LaTeX preprint.",
-  "version": "1.2.0",
+  "description": "High-dimensional lattice and multi-coset periodic vector quantizers (v1.2.1): Steiner S(5,8,24) parametric dual laminated lattices Lambda_17*(s*)..Lambda_19*(s*) and rigid dual Leech cross-sections Lambda_20*..Lambda_23* (with 268.4M-sample n=17 certification, Paired-CRN s* brackets, Aut-irrep curvature audits, and Init-only Lean 4.36.0 estimator certs); Track 1A zero-MC Multi-Shell Deeb local-optimality proofs in Lean 4.36.0 + 400-bit/160-bit Arb for Lambda_22, Lambda_23*, and Lambda_22*; Track 1B exact FP64 GPU/CPU multi-coset periodic non-lattice quantizers beating single-lattice SOTA in n = 7, 9..17, a zero-MC zero-quadrature proof (400-bit Arb + exhaustive __int128 over 17.18B boxes + Lean 4.36.0) certifying G(NR_16) < G(BW_16) plus exact covering thickness Theta(NR_16) = 2*pi^8/315, and a 100% pure-Lean 4.36.0 + Mathlib closed-form zero-MC proof (D7PlusVsE7Dual.lean + Init-only D7PlusSeparationCert.lean, zero Arb/C++/discretization) certifying G(D_7^+) < G(E_7^*); and arXiv-ready LaTeX preprint.",
+  "version": "1.2.1",
   "datePublished": "2026-12-11",
   "license": [
     "https://spdx.org/licenses/CC0-1.0",
