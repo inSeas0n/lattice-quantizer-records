@@ -10,6 +10,9 @@
   <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.2.1"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.2.1"></a>
   <a href="https://doi.org/10.5281/zenodo.25100226"><img src="https://img.shields.io/badge/v1.2.1_DOI-10.5281%2Fzenodo.25100226-e5a000?style=flat-square" alt="v1.2.1 DOI"></a>
   <a href="https://doi.org/10.5281/zenodo.25025975"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025975-5c6370?style=flat-square" alt="Concept DOI"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/inSeas0n/lattice-quantizer-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/lattice-quantizer-records/verify.yml?branch=main&style=flat-square&label=CI" alt="Verify Lattice Quantizer Records"></a>
   <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
   <a href="https://jordanendres.com/records#lattice-quantizers"><img src="https://img.shields.io/badge/Interactive_Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
@@ -73,7 +76,7 @@
 
 Single-shell Deeb local optimality ($G(L) < \frac{n \lambda_1(L)}{2(n+1)(n+2)\,\mathrm{vol}(L)^{2/n}}$ for $\mathrm{commutant} \le 2$) certifies primal $\Lambda_{22}$ directly, but fails structurally on duals $\Lambda_{23}^{\ast}$ ($\lambda_1 = 3$, RHS `0.06107`) and $\Lambda_{22}^{\ast}$ ($\lambda_1 = 8/3$, RHS `0.05950`) because their minimal shells carry only a small share of Voronoi cone volume.
 
-We formalized the **Multi-Shell Deeb Theorem** (`multishell_deeb/lean/LatticeQuantizer/MultiShell.lean`, atop `6/clank-lab@e3934ac3`, Lean 4.36.0, `18,299` Lake build jobs, `0 sorry`, audited via `MultiShellAxioms.lean` to use strictly `[propext, Classical.choice, Quot.sound]`, paired with failing negative control `MultiShellNeg.lean`): for pairwise-disjoint transitive higher shells $S_k$ of squared norm $r_k > \lambda_0$ with certified Voronoi cone-volume fractions $\theta_k > 0$, positive facet area automatically implies Voronoi relevance ($S_k \subset Z_0(L)$, **zero external covering-radius theorem required**) and upgrades $\lambda_1$ to $\lambda_{\mathrm{eff}} = \lambda_0 + \sum_k \theta_k (r_k - \lambda_0)$.
+We formalized the **Multi-Shell Deeb Theorem** (`multishell_deeb/lean/LatticeQuantizer/MultiShell.lean`, atop `6/clank-lab@e3934ac3`, Lean 4.36.0, `18,303` Lake build jobs, `0 sorry`, audited via `MultiShellAxioms.lean` to use strictly `[propext, Classical.choice, Quot.sound]`, paired with failing negative control `MultiShellNeg.lean`): for pairwise-disjoint transitive higher shells $S_k$ of squared norm $r_k > \lambda_0$ with certified Voronoi cone-volume fractions $\theta_k > 0$, positive facet area automatically implies Voronoi relevance ($S_k \subset Z_0(L)$, **zero external covering-radius theorem required**) and upgrades $\lambda_1$ to $\lambda_{\mathrm{eff}} = \lambda_0 + \sum_k \theta_k (r_k - \lambda_0)$.
 
 | Lattice | Mode | Cutoff $B$ | Enumerated Vecs | Pure-DS $\overline{G}_{\mathrm{ub}}$ (400-bit Arb) | Certified $\lambda_{\mathrm{eff}}$ (160-bit Arb) | Deeb $\mathrm{RHS}_{\mathrm{lb}}$ | Certified Margin LB |
 |---|---|---:|---:|---:|---:|---:|---:|

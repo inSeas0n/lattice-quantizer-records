@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="lq-hero-light-t lq-hero-light-d">
-  <title id="lq-hero-light-t">Lattice Quantizer Records (n = 17..23)</title>
-  <desc id="lq-hero-light-d">Steiner S(5,8,24) Parametric Λ17*..Λ19* (BW16 Projection) &amp; Rigid Duals Λ20*..Λ23*</desc>
+  <title id="lq-hero-light-t">Lattice &amp; Periodic Vector Quantizers</title>
+  <desc id="lq-hero-light-d">n = 17..23 Duals · Multi-Shell Deeb Proofs · Zero-MC G(NR16) &lt; G(BW16) &amp; Pure-Lean G(D7+) &lt; G(E7*)</desc>
   <defs>
     <linearGradient id="lq-hero-light-crown" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#3085FF"/>
@@ -61,39 +61,39 @@
     <path d="M -6.5 0 A 6.5 6.5 0 0 1 0 -6.5" fill="none" stroke="#34A853" stroke-width="2.7"/>
     <circle cx="0" cy="0" r="3.0" fill="#FFFFFF"/>
   </g>
-  <text x="230" y="46.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.95" fill="#945200">NUMERICAL FRONTIER · EXACT FP64 SCHNORR–EUCHNER CVP · v1.1.0</text>
-  <text x="204" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5" fill="#181A1D">Lattice Quantizer Records (n = 17..23)</text>
-  <text x="204" y="116" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#3B4048">Steiner S(5,8,24) Parametric Λ<tspan baseline-shift="sub" font-size="72%">17</tspan>*..Λ<tspan baseline-shift="sub" font-size="72%">19</tspan>* (BW<tspan baseline-shift="sub" font-size="72%">16</tspan> Projection) &amp; Rigid Duals Λ<tspan baseline-shift="sub" font-size="72%">20</tspan>*..Λ<tspan baseline-shift="sub" font-size="72%">23</tspan>*</text>
+  <text x="230" y="46.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.95" fill="#945200">ZERO-MC LEAN 4 PROOFS + FP64 CVP FRONTIER · v1.2.1</text>
+  <text x="204" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5" fill="#181A1D">Lattice &amp; Periodic Vector Quantizers</text>
+  <text x="204" y="116" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#3B4048">n = 17..23 Duals · Multi-Shell Deeb Proofs · Zero-MC G(NR<tspan baseline-shift="sub" font-size="72%">16</tspan>) &lt; G(BW<tspan baseline-shift="sub" font-size="72%">16</tspan>) &amp; Pure-Lean G(D<tspan baseline-shift="sub" font-size="72%">7</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>) &lt; G(E<tspan baseline-shift="sub" font-size="72%">7</tspan>*)</text>
   <g transform="translate(204.0,152.0)">
     <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#E5A000" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#E5A000"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">7/7 Dimensions</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#945200">Beat 2022–23 &amp; 2025 SOTA</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#FCDFA0" stroke-width="0.6" opacity="0.55"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#7472FE" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#7472FE"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">5 Zero-MC Proofs</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#4D48D6">D<tspan baseline-shift="sub" font-size="72%">7</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>&lt;E<tspan baseline-shift="sub" font-size="72%">7</tspan>* · NR<tspan baseline-shift="sub" font-size="72%">16</tspan>&lt;BW<tspan baseline-shift="sub" font-size="72%">16</tspan> · 3 Deeb</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#C7C6FF" stroke-width="0.6" opacity="0.55"/>
   </g>
   <g transform="translate(450.0,152.0)">
     <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
     <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#3085FF" opacity="0.9"/>
     <circle cx="17" cy="19" r="4" fill="#3085FF"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">16.78M–67.11M</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#1557C9">FP64 Babai-CV samples/dim</text>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">83 Lean 4 Proofs</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#1557C9">0 sorry · Mathlib + Init + Arb</text>
     <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#B8D4FF" stroke-width="0.6" opacity="0.55"/>
   </g>
   <g transform="translate(696.0,152.0)">
     <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#01AD57" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#01AD57"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">+141σ / +59σ / +27σ</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#0A7740">33.55M CRN n=17, 18, 19</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#9CE3C8" stroke-width="0.6" opacity="0.55"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#E5A000" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#E5A000"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">7 Lattice Records</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#945200">n=17..23 FP64 · 268.4M n=17</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#FCDFA0" stroke-width="0.6" opacity="0.55"/>
   </g>
   <g transform="translate(942.0,152.0)">
     <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#F3F5F8" stroke="#E3E7EE" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#7472FE" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#7472FE"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">11 Lean 4 Certs</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#4D48D6">196,560-vec Schur cutoff n=20</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#C7C6FF" stroke-width="0.6" opacity="0.55"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#01AD57" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#01AD57"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#181A1D">10 Periodic Beats</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#0A7740">n=7, 9..17 FP64 · NR<tspan baseline-shift="sub" font-size="72%">16</tspan> -144.7σ</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#9CE3C8" stroke-width="0.6" opacity="0.55"/>
   </g>
 </svg>

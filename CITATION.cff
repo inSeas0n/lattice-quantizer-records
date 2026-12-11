@@ -18,6 +18,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25057862"
     description: "Zenodo archival DOI for prior v1.1.0 release"
+  - type: doi
+    value: "10.5281/zenodo.25025976"
+    description: "Zenodo archival DOI for prior v1.0.1 release"
 license:
   - CC0-1.0
   - MIT
