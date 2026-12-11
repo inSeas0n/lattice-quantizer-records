@@ -1,0 +1,182 @@
+{
+  "Lambda22": {
+    "name": "Lambda22 (22D laminated lattice)",
+    "n": 22,
+    "scale": 1,
+    "det": 12,
+    "norm_max": 11,
+    "sha256_A": "56b94834f70c39b7",
+    "sha256_A_gens": "b41edf7f759e776c",
+    "max_abs_U": 6,
+    "r2_babai_unscaled": "242283/32032",
+    "r2_babai_unscaled_float": 7.56377997002997,
+    "enum_sec": 28.644,
+    "theta_check": {
+      "even_lattice": true,
+      "kissing_4": 49896,
+      "total_vectors": 520800918
+    },
+    "counts": {
+      "4": 49896,
+      "6": 2821632,
+      "8": 50332590,
+      "10": 467596800
+    },
+    "pair_bound": {
+      "bound_mid": 0.06903210187581785,
+      "bound_upper_str": "[0.0690321018758178 +/- 4.15e-17]",
+      "bound_str": "[0.0690321018758 +/- 1.79e-14]",
+      "claimed_upper_bound": "0.069034",
+      "eps_str": "[0.00127470 +/- 2.48e-9]",
+      "r2_scaled_str": "[7.338859037 +/- 4.43e-10]"
+    },
+    "bfs_transitivity": null,
+    "secondary_B": {
+      "B=10": {
+        "total_vectors": 520800918,
+        "bound_mid": 0.06947103850175583,
+        "bound_upper_str": "[0.0694710385017558 +/- 2.36e-17]",
+        "bound_str": "[0.0694710385018 +/- 4.42e-14]",
+        "claimed_upper_bound": "0.069473",
+        "eps_str": "[0.00351287 +/- 3.28e-9]",
+        "r2_scaled_str": "[7.563779970 +/- 3.00e-11]"
+      }
+    }
+  },
+  "Lambda23dual": {
+    "name": "Lambda23* (23D dual laminated lattice, scaled x4)",
+    "n": 23,
+    "scale": 4,
+    "det": 17592186044416,
+    "norm_max": 35,
+    "sha256_A": "ebfa245240d7be10",
+    "sha256_A_gens": "2d8a562e207ae33d",
+    "max_abs_U": 4,
+    "r2_babai_unscaled": "481/72",
+    "r2_babai_unscaled_float": 6.680555555555555,
+    "enum_sec": 16.821,
+    "theta_check": {
+      "first_three_shells_match_leech": true,
+      "residue_mod8_valid": true,
+      "total_vectors": 372681514
+    },
+    "counts": {
+      "12": 4600,
+      "15": 94208,
+      "16": 93150,
+      "20": 953856,
+      "23": 8294400,
+      "24": 6476800,
+      "28": 32788800,
+      "31": 190771200,
+      "32": 133204500
+    },
+    "pair_bound": {
+      "bound_mid": 0.06924369476117309,
+      "bound_upper_str": "[0.0692436947611731 +/- 3.84e-18]",
+      "bound_str": "[0.0692436947612 +/- 2.70e-14]",
+      "claimed_upper_bound": "0.069245",
+      "eps_str": "[0.00658333 +/- 5.01e-10]",
+      "r2_scaled_str": "[26.72222222 +/- 2.23e-9]"
+    },
+    "bfs_transitivity": {
+      "12": {
+        "count": 4600,
+        "transitive": true,
+        "bfs_diameter_from_seed": 9,
+        "elapsed_sec": 0.02
+      },
+      "15": {
+        "count": 94208,
+        "transitive": true,
+        "bfs_diameter_from_seed": 13,
+        "elapsed_sec": 0.448
+      },
+      "16": {
+        "count": 93150,
+        "transitive": true,
+        "bfs_diameter_from_seed": 13,
+        "elapsed_sec": 0.444
+      }
+    },
+    "secondary_B": {}
+  },
+  "Lambda22dual": {
+    "name": "Lambda22* (22D dual laminated lattice, scaled x6)",
+    "n": 22,
+    "scale": 6,
+    "det": 10968475320188928,
+    "norm_max": 53,
+    "sha256_A": "6649e44865d7222e",
+    "sha256_A_gens": "a8e6c8a9161a3c70",
+    "max_abs_U": 4,
+    "r2_babai_unscaled": "189/32",
+    "r2_babai_unscaled_float": 5.90625,
+    "enum_sec": 10.985,
+    "theta_check": {
+      "first_four_shells_match_leech": true,
+      "residue_mod6_valid": true,
+      "total_vectors": 541307388
+    },
+    "counts": {
+      "16": 1782,
+      "18": 8448,
+      "22": 124416,
+      "24": 49896,
+      "28": 456192,
+      "30": 1368576,
+      "34": 9580032,
+      "36": 2821632,
+      "40": 16266096,
+      "42": 39688704,
+      "46": 197074944,
+      "48": 50332590,
+      "52": 223534080
+    },
+    "pair_bound": {
+      "bound_mid": 0.06876134570245472,
+      "bound_upper_str": "[0.0687613457024547 +/- 2.69e-17]",
+      "bound_str": "[0.0687613457025 +/- 4.53e-14]",
+      "claimed_upper_bound": "0.068763",
+      "eps_str": "[0.00172609 +/- 3.29e-10]",
+      "r2_scaled_str": "35.43750000"
+    },
+    "bfs_transitivity": {
+      "16": {
+        "count": 1782,
+        "transitive": true,
+        "bfs_diameter_from_seed": 9,
+        "elapsed_sec": 0.007
+      },
+      "18": {
+        "count": 8448,
+        "transitive": true,
+        "bfs_diameter_from_seed": 10,
+        "elapsed_sec": 0.034
+      },
+      "22": {
+        "count": 124416,
+        "transitive": true,
+        "bfs_diameter_from_seed": 13,
+        "elapsed_sec": 0.533
+      },
+      "24": {
+        "count": 49896,
+        "transitive": true,
+        "bfs_diameter_from_seed": 12,
+        "elapsed_sec": 0.239
+      }
+    },
+    "secondary_B": {
+      "B=51": {
+        "total_vectors": 317773308,
+        "bound_mid": 0.06915137208528585,
+        "bound_upper_str": "[0.0691513720852859 +/- 4.45e-17]",
+        "bound_str": "[0.0691513720853 +/- 1.42e-14]",
+        "claimed_upper_bound": "0.069153",
+        "eps_str": "[0.00379672 +/- 4.59e-9]",
+        "r2_scaled_str": "35.43750000"
+      }
+    }
+  }
+}

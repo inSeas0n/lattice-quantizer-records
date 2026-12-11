@@ -19,8 +19,8 @@ jobs:
       - name: Check LF line endings and whitespace
         run: git diff --check
       - name: Lint with ruff
-        run: ruff check verify_quantizers.py python/ tests/
-      - name: Run standalone CPU Schnorr-Euchner verifier and SHA256 check
-        run: python verify_quantizers.py --samples 32 --check-sha256
+        run: ruff check verify_quantizers.py python/ tests/ multishell_deeb/checks/build_certificates.py multishell_deeb/checks/check_facet_arb.py
+      - name: Run standalone CPU verifier (lattices, Track 1A certs, Track 1B periodic, SHA256)
+        run: python verify_quantizers.py --samples 32 --periodic-samples 4 --check-sha256
       - name: Run pytest suite
         run: pytest tests/ -q

@@ -2,12 +2,14 @@
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
   "name": "lattice-quantizer-records",
-  "description": "Improved lattice vector quantizers in dimensions 17 through 23: exact algebraic Steiner S(5,8,24) 1-parameter octad-complement stretch families Parametric Lambda_17*(s* = 1.08691), Lambda_18*(s* = 1.03420), and Lambda_19*(s* = 1.01870) (each projecting orthogonally onto BW_16) and rigid dual laminated Leech cross-sections Lambda_20*..Lambda_23*, with reconciled 16.78M-67.11M sample FP64 Schnorr-Euchner Babai-CV and 33.55M Paired-CRN tables, unit-covolume lower-triangular generator matrices (.npy/.csv/.txt), standalone CPU verifier, CUDA FP64 kernels, and pure Init-only Lean 4.36.0 formal certificates.",
-  "version": "1.1.0",
-  "datePublished": "2026-12-10",
+  "description": "High-dimensional lattice and multi-coset periodic vector quantizers (v1.2.0): Steiner S(5,8,24) parametric dual laminated lattices Lambda_17*(s*)..Lambda_19*(s*) and rigid dual Leech cross-sections Lambda_20*..Lambda_23* (with 268.4M-sample n=17 certification, Paired-CRN s* brackets, Aut-irrep curvature audits, and Init-only Lean 4.36.0 estimator certs); Track 1A zero-MC Multi-Shell Deeb local-optimality proofs in Lean 4.36.0 + 400-bit/160-bit Arb for Lambda_22, Lambda_23*, and Lambda_22*; Track 1B exact FP64 GPU/CPU multi-coset periodic non-lattice quantizers beating single-lattice SOTA in n = 7, 9..17 (including stabilizer-compressed Nordstrom-Robinson NR16 vs BW_16 and NR17 vs Lambda_17*(s*)); and arXiv-ready LaTeX preprint.",
+  "version": "1.2.0",
+  "datePublished": "2026-12-11",
   "license": [
     "https://spdx.org/licenses/CC0-1.0",
-    "https://spdx.org/licenses/MIT"
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/Apache-2.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
   ],
   "codeRepository": "https://github.com/inSeas0n/lattice-quantizer-records",
   "url": "https://jordanendres.com/records#lattice-quantizers",
@@ -25,13 +27,19 @@
     "Python",
     "CUDA",
     "C++20",
-    "Lean 4"
+    "C",
+    "Lean 4",
+    "LaTeX"
   ],
   "keywords": [
     "lattice-quantizers",
+    "periodic-quantizers",
     "normalized-second-moment",
     "laminated-lattices",
     "leech-lattice",
+    "nordstrom-robinson-code",
+    "multi-shell-deeb",
+    "arb-ball-arithmetic",
     "steiner-system",
     "schnorr-euchner",
     "vector-quantization",

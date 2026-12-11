@@ -1,0 +1,1 @@
+{"format":"lq-local-min-1","name":"A2 (hexagonal lattice)","n":2,"gram":[[2,-1],[-1,2]],"generators":[[[-1,-1],[0,1]],[[1,1],[-1,0]],[[-1,0],[0,-1]]],"prime":1000003,"pair_bound":"../pair/A2.json"}

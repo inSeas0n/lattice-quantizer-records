@@ -1,0 +1,36 @@
+{
+  "name": "Lambda22",
+  "mode": "single_shell_deeb",
+  "check_local_unmodified_accept": "ACCEPT Lambda22 (22D laminated lattice): n=22 det=12 lam=4 g=0.069034 threshold~0.071197 margin~3.1328% generators=3 commutant<=2 (p=1000003, pairs=1)",
+  "n": 22,
+  "scale": 1,
+  "det_scaled": 12,
+  "norm_max": 11,
+  "sha256_A": "56b94834f70c39b7",
+  "sha256_A_gens": "b41edf7f759e776c",
+  "symmetry_check": {
+    "n": 22,
+    "det": 12,
+    "num_generators": 3,
+    "prime": 1000003,
+    "commutant_pairs_used": 1,
+    "commutant_bound": 2
+  },
+  "pair_bound": {
+    "prec_bits": 400,
+    "G_ub_str": "[0.069032101875818 +/- 1.59e-16]",
+    "G_ub_trunc7_up": "0.0690322",
+    "claimed_upper_bound": "34517/500000",
+    "eps_str": "[0.0012746975 +/- 2.41e-11]",
+    "R2_scaled_str": "[7.338859037 +/- 4.43e-10]",
+    "babai_R2_unscaled": "242283/32032"
+  },
+  "lam0_unscaled": "4",
+  "lam_eff_unscaled_lb_trunc7": "4.0000000",
+  "deeb_rhs_lb_str": "[0.071196706787253 +/- 2.85e-16]",
+  "deeb_rhs_lb_trunc7": "0.0711967",
+  "exact_arb_comparison": "G_ub.upper() < RHS_lb.lower()",
+  "certified": true,
+  "margin_pct_lb_trunc4": "3.1356",
+  "elapsed_sec": 5.0
+}

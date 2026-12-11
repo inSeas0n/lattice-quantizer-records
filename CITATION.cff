@@ -1,18 +1,22 @@
 cff-version: 1.2.0
-message: "If you use these lattice quantizer generator matrices, formal certificates, or verification scripts, please cite this dataset. Matrices, tables, and proof witnesses are CC0-1.0; code is MIT."
-title: "Improved Lattice Vector Quantizers in Dimensions 17 through 23 (Steiner Parametric Lambda_17*..Lambda_19* and Dual Laminated Lattices Lambda_20*..Lambda_23*)"
+message: "If you use these lattice or periodic quantizer generator matrices, formal Lean 4 + Arb local-optimality proofs, preprint manuscript, or verification scripts, please cite this dataset. Matrices, tables, and proof witnesses are CC0-1.0; original code is MIT; vendored 6/clank-lab files in multishell_deeb/ are Apache-2.0; the manuscript in paper/ is CC-BY-4.0."
+title: "High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section Anisotropy (n = 17..23), Formal Multi-Shell Deeb Local Optimality Proofs, and Nordstrom-Robinson Periodic Codebooks"
 type: dataset
-version: "1.1.0"
-date-released: "2026-12-10"
-doi: "10.5281/zenodo.25057862"
+version: "1.2.0"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25025975"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25057862"
-    description: "Zenodo archival DOI for v1.1.0"
   - type: doi
     value: "10.5281/zenodo.25025975"
     description: "Zenodo concept DOI representing all versions (latest release)"
-license: "CC0-1.0"
+  - type: doi
+    value: "10.5281/zenodo.25057862"
+    description: "Zenodo archival DOI for prior v1.1.0 release"
+license:
+  - CC0-1.0
+  - MIT
+  - Apache-2.0
+  - CC-BY-4.0
 repository-code: "https://github.com/inSeas0n/lattice-quantizer-records"
 url: "https://jordanendres.com/records#lattice-quantizers"
 authors:
@@ -23,10 +27,14 @@ authors:
     orcid: "https://orcid.org/0009-0007-1081-324X"
 keywords:
   - lattice-quantizers
+  - periodic-quantizers
   - normalized-second-moment
   - laminated-lattices
   - leech-lattice
+  - nordstrom-robinson-code
   - steiner-system
+  - multi-shell-deeb
+  - arb-ball-arithmetic
   - schnorr-euchner
   - closest-vector-problem
   - vector-quantization

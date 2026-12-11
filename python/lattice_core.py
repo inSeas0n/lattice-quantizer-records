@@ -721,6 +721,58 @@ def gen_A_n_dual(n: int) -> np.ndarray:
     return np.linalg.cholesky(G)
 
 
+def gen_K12() -> np.ndarray:
+    """Coxeter-Todd lattice K_12 (det = 27, Gram det = 729, min norm^2 = 4, kissing = 756)."""
+    w = complex(-0.5, math.sqrt(3.0) / 2.0)
+    hex_basis = [
+        [1, 0, 0, 1, w, w],
+        [0, 1, 0, w, 1, w],
+        [0, 0, 1, w, w, 1],
+    ]
+
+    def cvec_to_r12(cv: list[complex]) -> np.ndarray:
+        out = np.zeros(12, dtype=np.float64)
+        for j, z in enumerate(cv):
+            out[2 * j] = z.real
+            out[2 * j + 1] = z.imag
+        return out
+
+    rows = []
+    for hb in hex_basis:
+        cv = [complex(x) for x in hb]
+        rows.append(cvec_to_r12(cv))
+        rows.append(cvec_to_r12([w * z for z in cv]))
+    for j in range(3, 6):
+        cv1 = [0j] * 6
+        cv1[j] = 2.0 + 0j
+        cv2 = [0j] * 6
+        cv2[j] = 2.0 * w
+        rows.append(cvec_to_r12(cv1))
+        rows.append(cvec_to_r12(cv2))
+    B = np.array(rows, dtype=np.float64)
+    assert abs(abs(np.linalg.det(B)) - 27.0) < 1e-10, f"K12 det mismatch: {np.linalg.det(B)}"
+    return B
+
+
+def gen_BW16() -> np.ndarray:
+    """Barnes-Wall lattice Lambda_16 (det = 16, Gram det = 256, min norm^2 = 4, kissing = 4320)."""
+    rm = np.zeros((5, 16), dtype=np.int64)
+    rm[0, :] = 1
+    for j in range(16):
+        for bit in range(4):
+            rm[bit + 1, j] = (j >> bit) & 1
+    D16 = np.zeros((16, 16), dtype=np.int64)
+    D16[0, 0] = 2
+    for i in range(1, 16):
+        D16[i, 0] = 1
+        D16[i, i] = 1
+    gens = np.vstack([rm, 2 * D16])
+    B_int = _integer_row_basis(gens)
+    B = B_int.astype(np.float64) / math.sqrt(2.0)
+    assert abs(abs(np.linalg.det(B)) - 16.0) < 1e-8, f"BW16 det mismatch: {np.linalg.det(B)}"
+    return B
+
+
 def _integer_row_basis(M: np.ndarray) -> np.ndarray:
     """Exact Hermite Normal Form row-basis extraction for an integer matrix M."""
     A = [[int(x) for x in row] for row in M]
@@ -957,6 +1009,48 @@ def build_octad_deformation(P_alg: np.ndarray, s: float) -> np.ndarray:
     d_oct = round(float(np.trace(P_alg)))
     alpha = float(s) ** (-float(d_oct) / float(n))
     return alpha * (np.eye(n, dtype=np.float64) + (float(s) - 1.0) * P_alg)
+
+
+def enumerate_leech_minimal_vectors() -> np.ndarray:
+    """Return all 196,560 exact integer vectors of sqrt(8) * Min(Lambda_24) (shape [196560, 24], norm^2 = 32)."""
+    G24 = gen_Golay24_basis()
+    idx = np.arange(4096, dtype=np.int64)
+    bits = (idx[:, None] >> np.arange(12)) & 1
+    cw = (bits @ G24) % 2
+    wts = cw.sum(axis=1)
+    octads = cw[wts == 8]
+    assert len(octads) == 759
+
+    s1 = np.zeros((276 * 4, 24), dtype=np.int8)
+    row = 0
+    for i in range(24):
+        for j in range(i + 1, 24):
+            for a in (4, -4):
+                for b in (4, -4):
+                    s1[row, i] = a
+                    s1[row, j] = b
+                    row += 1
+    assert row == 1104
+
+    pat_idx = np.arange(256, dtype=np.int64)
+    pat_bits = (pat_idx[:, None] >> np.arange(8)) & 1
+    even_bits = pat_bits[pat_bits.sum(axis=1) % 2 == 0]
+    even_signs = (2 - 4 * even_bits).astype(np.int8)
+    s2 = np.zeros((759 * 128, 24), dtype=np.int8)
+    for oi in range(759):
+        cols = np.flatnonzero(octads[oi])
+        s2[oi * 128 : (oi + 1) * 128, cols] = even_signs
+
+    base = (1 - 2 * cw).astype(np.int8)
+    s3 = np.repeat(base, 24, axis=0)
+    j_idx = np.tile(np.arange(24), 4096)
+    r_idx = np.arange(4096 * 24)
+    s3[r_idx, j_idx] -= 4 * s3[r_idx, j_idx]
+
+    all_min = np.vstack([s1, s2, s3])
+    assert all_min.shape == (196_560, 24)
+    assert bool(np.all(np.sum(all_min.astype(np.int32) ** 2, axis=1) == 32))
+    return all_min
 
 
 def verify_minimal_shell_dichotomy() -> dict[str, Any]:

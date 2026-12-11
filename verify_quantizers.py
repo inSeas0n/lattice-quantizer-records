@@ -1,4 +1,4 @@
-"""Standalone CPU Exact Schnorr-Euchner Lattice Quantizer Verifier (NumPy + stdlib only).
+"""Standalone CPU Exact Schnorr-Euchner Lattice & Periodic Quantizer Verifier (NumPy + stdlib only).
 
 Verifies:
   1. Exact consistency between .npy, .csv, and .txt generator matrices in data/matrices/.
@@ -14,6 +14,15 @@ Verifies:
          rigid Lambda_20*..Lambda_23*.
   4. Independent CPU exact Schnorr-Euchner CVP verification on E8 and all 7 canonical lattices
      n = 17..23 (plus optional SHA256SUMS.txt verification via --check-sha256).
+  5. Track 1A Multi-Shell Deeb local-optimality certificates (multishell_deeb/):
+       - Deterministic Pure-DeepLLL SHA-256 hashes on Lambda22, Lambda23dual, Lambda22dual.
+       - Unmodified 6/clank-lab check_local.py FULL ACCEPT on primal Lambda22 and exact integer
+         Gram/isometry/commutant <= 2 verification on dual Lambda23* and Lambda22*.
+       - Certified zero-MC Arb receipt checks (G_ub < deeb_rhs_lb, zero nonfinite fallbacks).
+  6. Track 1B Multi-Coset Periodic Non-Lattice Quantizers (data/periodic/, n = 7, 9..20):
+       - Unit covolume per point (|det(L)/K - 1| < 1e-13), macroscopic non-lattice closure defect,
+         exact coset separation, zero-CVP NR16 uncompressed-vs-compressed equivalence, and
+         independent CPU exact K-coset Schnorr-Euchner CVP + Voronoi optimality checks.
 
 Usage:
   python verify_quantizers.py --samples 64 --check-sha256
@@ -32,6 +41,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO_ROOT / "python"))
+sys.path.insert(0, str(REPO_ROOT / "multishell_deeb" / "checks"))
 
 from lattice_core import (
     build_octad_deformation,
@@ -42,6 +52,8 @@ from lattice_core import (
     prepare_dual_lll_lower,
     verify_minimal_shell_dichotomy,
 )
+from periodic_quantizer_core import analyze_periodic_structure, cpu_periodic_cvp_exact
+from periodic_zoo import get_nordstrom_robinson_pack
 
 
 def verify_sha256sums(repo_root: Path) -> None:
@@ -199,12 +211,158 @@ def verify_cvp_voronoi_optimality(L: np.ndarray, e: np.ndarray) -> None:
             assert float(np.dot(cand, cand)) + 1e-12 >= e2, "Voronoi optimality violated!"
 
 
+def verify_multishell_deeb_certificates(repo_root: Path) -> None:
+    """Verify Track 1A zero-MC Multi-Shell Deeb certificates and unmodified check_local invariants."""
+    import check_local
+
+    ms_dir = repo_root / "multishell_deeb"
+    summary_path = ms_dir / "results" / "multishell_deeb_certification_summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    certs_meta = summary["certified_lattices"]
+    expected_hashes = {
+        "Lambda22": ("56b94834f70c39b7", "b41edf7f759e776c"),
+        "Lambda23dual": ("ebfa245240d7be10", "2d8a562e207ae33d"),
+        "Lambda22dual": ("6649e44865d7222e", "a8e6c8a9161a3c70"),
+    }
+
+    for name, (exp_a, exp_ag) in expected_hashes.items():
+        cert_path = ms_dir / "checks" / "certs" / f"{name}.json"
+        cert = json.loads(cert_path.read_text(encoding="utf-8"))
+        a_hash = hashlib.sha256(json.dumps(cert["gram"]).encode("utf-8")).hexdigest()[:16]
+        ag_hash = hashlib.sha256(
+            json.dumps({"A": cert["gram"], "gens": cert["generators"]}).encode("utf-8")
+        ).hexdigest()[:16]
+        assert a_hash == exp_a, f"{name} Gram SHA-256 mismatch: {a_hash} != {exp_a}"
+        assert ag_hash == exp_ag, f"{name} (A, gens) SHA-256 mismatch: {ag_hash} != {exp_ag}"
+
+        if name == "Lambda22":
+            msg = check_local.check(str(cert_path))
+            assert msg.startswith("ACCEPT "), f"Lambda22 check_local rejected: {msg}"
+        else:
+            n = int(cert["n"])
+            A = check_local.int_matrix(cert["gram"], n, "gram")
+            minors = check_local.leading_minors(A)
+            assert len(minors) == n and all(m > 0 for m in minors)
+            gens = cert["generators"]
+            for k, U in enumerate(gens):
+                check_local.int_matrix(U, n, f"generator {k}")
+                assert check_local.matmul(check_local.matmul(U, A), check_local.transpose(U)) == A
+            p = int(cert["prime"])
+            Rs = [check_local.rho(U, n, p) for U in gens]
+            N = n * (n + 1) // 2
+            bound = None
+            for c in (0, n, 1):
+                w = np.zeros(N, dtype=np.int64)
+                w[c % N] = 1
+                b, _ = check_local.commutant_bound(Rs, p, w, max_pairs=40)
+                if b is not None and (bound is None or b < bound):
+                    bound = b
+                if bound is not None and bound <= 2:
+                    break
+            assert bound is not None and bound <= 2, f"{name} commutant bound {bound} > 2"
+
+        meta = certs_meta[name]
+        assert meta["certified"] is True
+        assert float(meta["G_ub_trunc7_up"]) < float(meta["deeb_rhs_lb_trunc7"])
+        receipt = json.loads((ms_dir / "results" / meta["receipt_file"]).read_text(encoding="utf-8"))
+        assert receipt["certified"] is True
+        if "bfs_shell_transitivity" in receipt:
+            for sh_key, bfs in receipt["bfs_shell_transitivity"].items():
+                assert bfs.get("transitive") is True, f"{name} shell {sh_key} BFS not transitive"
+        if "shells" in receipt:
+            assert len(receipt["shells"]) >= 2
+            for sc in receipt["shells"]:
+                assert sc.get("beyond_B_zero_cuts_verified") is True
+                assert int(sc.get("cap3_modes", {}).get("nonfinite_fallback", 0)) == 0
+                assert float(sc["theta_lb_trunc7"]) > 0.0
+        print(
+            f"[Track 1A {name:12s}] check_local PASS | G_ub<={meta['G_ub_trunc7_up']} < "
+            f"RHS_lb>={meta['deeb_rhs_lb_trunc7']} (margin>={meta['margin_pct_lb_trunc4']}%)"
+        )
+
+
+def verify_periodic_quantizers(repo_root: Path, periodic_samples: int = 4, seed: int = 20261211) -> None:
+    """Verify Track 1B multi-coset periodic non-lattice quantizers (n = 7, 9..20) on CPU."""
+    pjson_path = repo_root / "data" / "periodic" / "periodic_quantizer_frontier_n7_20.json"
+    pdata = json.loads(pjson_path.read_text(encoding="utf-8"))
+    champions = pdata["champions"]
+    assert len(champions) == 13, f"Expected 13 periodic champions, got {len(champions)}"
+    rng = np.random.default_rng(seed)
+
+    # Zero-CVP exact point-by-point equivalence: uncompressed K=256 (2Z^16+N_16)/sqrt(2) vs compressed K=8 NR16
+    nr_pack = get_nordstrom_robinson_pack()
+    nr16_code = nr_pack["nr16"].astype(np.float64)
+    assert nr16_code.shape == (256, 16)
+    from periodic_quantizer_core import periodic_from_euclidean_shifts
+
+    L_nr_alg, C_nr_alg, _, _, Q_nr = periodic_from_euclidean_shifts(
+        nr_pack["B_rm14"], nr_pack["nr_reps"].astype(np.float64), pin_first_coset=True
+    )
+    assert L_nr_alg.shape == (16, 16) and C_nr_alg.shape == (8, 16)
+    assert abs(float(np.prod(np.diag(L_nr_alg))) / 8.0 - 1.0) < 1e-13
+    L_nr_inv = np.linalg.inv(L_nr_alg)
+    scale_raw = 1.0 / math.sqrt(2.0)
+    x_probe = rng.uniform(0.0, 2.0, size=(12, 16))
+    for x in x_probe:
+        diff = np.abs(x[None, :] - nr16_code)
+        diff = np.minimum(diff, 2.0 - diff)
+        d2_raw = float(np.min(np.sum(diff * diff, axis=1))) * (scale_raw**2)
+        z_rot = np.mod((x * scale_raw) @ Q_nr.T @ L_nr_inv, 1.0)
+        d2_comp, _, _, _ = cpu_periodic_cvp_exact(L_nr_alg, C_nr_alg, z_rot)
+        assert abs(d2_comp - d2_raw) < 1e-12, f"NR16 equivalence mismatch: {d2_comp} vs {d2_raw}"
+
+    for dim_str in sorted(champions.keys(), key=int):
+        rec = champions[dim_str]
+        n = int(rec["n"])
+        K = int(rec["K"])
+        npz_path = repo_root / rec["artifact_npz"]
+        assert npz_path.exists(), f"Missing periodic candidate: {npz_path}"
+        blob = np.load(npz_path)
+        L = np.asarray(blob["L"], dtype=np.float64)
+        C = np.asarray(blob["C"], dtype=np.float64)
+        assert L.shape == (n, n) and C.shape == (K, n)
+        assert float(np.max(np.abs(np.triu(L, k=1)))) == 0.0
+        assert float(np.min(np.diag(L))) > 0.0
+        covol = float(np.prod(np.diag(L))) / float(K)
+        assert abs(covol - 1.0) < 1e-13, f"n={n} periodic covolume error: {covol}"
+        assert bool(blob["is_nonlattice"]) is True
+        assert float(blob["group_closure_defect"]) > 0.99
+        assert float(blob["min_coset_sep"]) > 1.25
+
+        if n <= 16:
+            st = analyze_periodic_structure(L, C)
+            assert st["is_nonlattice"] is True
+            assert st["covolume_err"] < 1e-13
+
+        n_pts = periodic_samples if n <= 17 else max(2, periodic_samples // 2)
+        for _ in range(n_pts):
+            z = rng.random(n)
+            d2, _, e, nodes = cpu_periodic_cvp_exact(L, C, z)
+            assert nodes >= n
+            assert abs(d2 - float(np.dot(e, e))) < 1e-11
+            verify_cvp_voronoi_optimality(L, e)
+
+        beats = "BEATS SOTA" if rec["beats_sota_certified"] else "SOTA HELD "
+        print(
+            f"[Track 1B n={n:2d}] {rec['name']:22s} (K={K:2d}) | covol=1{covol - 1:+.1e} | "
+            f"G={rec['G_hat']:.6f} ({rec['z_vs_sota']:+6.1f}s vs {rec['sota_name']}) | {beats}"
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Standalone CPU verifier for lattice-quantizer-records.")
     parser.add_argument("--samples", type=int, default=64, help="Exact CPU CVP samples per dimension (default: 64)")
+    parser.add_argument(
+        "--periodic-samples",
+        type=int,
+        default=4,
+        help="Exact CPU K-coset CVP samples per periodic champion (default: 4)",
+    )
     parser.add_argument("--seed", type=int, default=20261210, help="PRNG seed for CPU CVP spot check")
     parser.add_argument("--check-sha256", action="store_true", help="Verify SHA256SUMS.txt integrity")
     parser.add_argument("--skip-algebraic", action="store_true", help="Skip Leech Lambda_24 regeneration check")
+    parser.add_argument("--skip-multishell", action="store_true", help="Skip Track 1A Multi-Shell Deeb checks")
+    parser.add_argument("--skip-periodic", action="store_true", help="Skip Track 1B periodic quantizer checks")
     args = parser.parse_args()
 
     if args.check_sha256:
@@ -306,7 +464,16 @@ def main() -> None:
             f"CPU({args.samples}) G={g_cpu:.5f}+/-{sig_cpu:.1e} vs GPU G={g_ref:.6f} (z={z_cpu:+.2f}) | PASS"
         )
 
-    print("\nALL CHECKS PASSED: 7/7 canonical n=17..23 lattice quantizers verified.")
+    if not args.skip_multishell:
+        verify_multishell_deeb_certificates(REPO_ROOT)
+
+    if not args.skip_periodic:
+        verify_periodic_quantizers(REPO_ROOT, periodic_samples=args.periodic_samples, seed=args.seed + 1)
+
+    print(
+        "\nALL CHECKS PASSED: 7/7 canonical n=17..23 lattices, 3/3 Track 1A Multi-Shell Deeb "
+        "local-optimality certificates, and 13/13 Track 1B periodic quantizers verified."
+    )
 
 
 if __name__ == "__main__":

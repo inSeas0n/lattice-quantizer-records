@@ -2,125 +2,185 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Lattice Quantizer Records (n = 17..23, v1.1.0: Steiner S(5,8,24) Parametric Lambda_17*..Lambda_19* and Rigid Lambda_20*..Lambda_23*)" src="assets/hero-light.svg" width="100%">
+    <img alt="Lattice and Periodic Quantizer Records (v1.2.0: Single-Lattice n = 17..23, Track 1A Zero-MC Multi-Shell Deeb Proofs, and Track 1B Multi-Coset Periodic Quantizers n = 7, 9..20)" src="assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.1.0"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.1.0"></a>
-  <a href="https://doi.org/10.5281/zenodo.25057862"><img src="https://img.shields.io/badge/v1.1.0_DOI-10.5281%2Fzenodo.25057862-e5a000?style=flat-square" alt="v1.1.0 DOI"></a>
+  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Latest Release"></a>
   <a href="https://doi.org/10.5281/zenodo.25025975"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25025975-5c6370?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/lattice-quantizer-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/lattice-quantizer-records/verify.yml?branch=main&style=flat-square&label=CI" alt="Verify Lattice Quantizer Records"></a>
-  <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Matrices_%26_Data-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-3085ff?style=flat-square" alt="Code License: MIT"></a>
   <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
   <a href="https://jordanendres.com/records#lattice-quantizers"><img src="https://img.shields.io/badge/Interactive_Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
 </p>
 
-# Lattice Quantizer Records (`n = 17..23`, `v1.1.0`)
+<p align="center">
+  <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Data_%26_Witnesses-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-3085ff?style=flat-square" alt="Code License: MIT"></a>
+  <a href="multishell_deeb/LICENSE_CLANK_LAB"><img src="https://img.shields.io/badge/Track_1A_Upstream-Apache--2.0-d27b2d?style=flat-square" alt="Upstream Track 1A License: Apache-2.0"></a>
+  <a href="LICENSE-DOCS-CC-BY-4.0"><img src="https://img.shields.io/badge/Preprint-CC--BY--4.0-8b5cf6?style=flat-square" alt="Preprint License: CC-BY-4.0"></a>
+</p>
 
-**Version `v1.1.0` DOI:** [`10.5281/zenodo.25057862`](https://doi.org/10.5281/zenodo.25057862) *(Concept: [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975); prior `v1.0.1`: [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976))* · **Showcase:** [jordanendres.com/records#lattice-quantizers](https://jordanendres.com/records#lattice-quantizers)
+# Lattice and Periodic Vector Quantizer Records (`v1.2.0`)
 
-> **Improved lattice vector quantizers in dimensions 17 through 23 via the Steiner $S(5,8,24)$ / Schur's Lemma anisotropy dichotomy: exact algebraic 1-parameter octad-stretched families $\Lambda_{17}^{\ast}(s^{\ast}=1.08691)$, $\Lambda_{18}^{\ast}(s^{\ast}=1.03420)$, and $\Lambda_{19}^{\ast}(s^{\ast}=1.01870)$ (each projecting orthogonally onto Barnes–Wall $BW_{16}$) and exact algebraic rigid dual laminated Leech cross-sections $\Lambda_{20}^{\ast} \dots \Lambda_{23}^{\ast}$, backed by 16.78M–67.11M FP64 Babai control-variate samples, 33.55M Unimodular-Torus Paired-CRN certifications, standalone CPU verification, and pure `Init`-only Lean 4.36.0 formal certificates.**
+**Concept DOI (all versions):** [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975) *(prior archived `v1.1.0`: [`10.5281/zenodo.25057862`](https://doi.org/10.5281/zenodo.25057862); `v1.0.1`: [`10.5281/zenodo.25025976`](https://doi.org/10.5281/zenodo.25025976))* · **Preprint Source:** [`paper/main.tex`](paper/main.tex) · **Showcase:** [jordanendres.com/records#lattice-quantizers](https://jordanendres.com/records#lattice-quantizers)
 
-This archival repository provides 100% algebraically reconstructible unit-covolume lower-triangular row-generator matrices (`.npy`, `.csv`, and `.txt` under **CC0-1.0**), reconciled high-sample FP64 Monte Carlo and Paired-CRN tables (`data/canonical_records_n17_23.json`, `data/steiner_parametric_n17_20.json`), a standalone NumPy/Python CPU verifier (`verify_quantizers.py`), optional CUDA FP64 sphere-decoding / Paired-CRN / Babai-CV kernels (`cuda/lattice_cvp_kernels.cu`), and pure `Init`-only Lean 4.36.0 formal certificates (`lean/LatticeQuantizerCRN.lean`).
+> **Three complementary advances in high-dimensional Euclidean vector quantization, maintaining strict epistemic separation between zero-Monte-Carlo mathematical proofs and unbiased FP64 Monte Carlo empirical records:**
+> 1. **Single-Lattice Frontier (`n = 17..23`):** Exact Steiner $S(5,8,24)$ / Schur's Lemma anisotropy dichotomy yielding parametric $\Lambda_{17}^{\ast}(s^{\ast}) \dots \Lambda_{19}^{\ast}(s^{\ast})$ and rigid $\Lambda_{20}^{\ast} \dots \Lambda_{23}^{\ast}$ (with `268.4M`-sample $n = 17$ certification agreeing with Erik Agrell at $z = -0.88$, Paired-CRN $s^{\ast}$ brackets, non-Leech runner-up audits, $\mathrm{Aut}$-irrep curvature audits, and pure `Init`-only Lean 4.36.0 estimator certificates).
+> 2. **Track 1A — Zero-MC Formal Local Optimality Proofs (`multishell_deeb/`):** Formalized **Multi-Shell Deeb Theorem** in Lean 4.36.0 (`0 sorry`, standard axioms only) + 400-bit/160-bit Arb Reverse Facet Stratification certifying strict local optimality with **zero Monte Carlo** and **zero external covering-radius hypotheses** for primal $\Lambda_{22}$ (`>= +3.1356%`) and world-record duals $\Lambda_{23}^{\ast}$ (`>= +1.5370%`) and $\Lambda_{22}^{\ast}$ (`>= +0.7339%`).
+> 3. **Track 1B — Multi-Coset Periodic Non-Lattice Quantizers (`n = 7, 9..20`):** Exact FP64 GPU/CPU $K$-coset Schnorr–Euchner CVP codebooks beating single-lattice SOTA in **ten** dimensions $n = 7, 9..17$ (eight new dimensions $n = 10..17$), including stabilizer-compressed Nordstrom–Robinson `NR16` (`K = 8` over $\mathrm{RM}(1,4)$) beating $BW_{16}$ by `-144.7σ` (independently confirmed with zero CUDA and zero CVP) and two-/three-layer `NR17` stackings beating our own $\Lambda_{17}^{\ast}(s^{\ast})$ by `-17.4σ` / `-18.9σ`.
+
+> **Strict Epistemic Boundary:**
+> - **Zero-MC Mathematical Proofs (Track 1A & `lean/`):** `multishell_deeb/` combines kernel-checked **Lean 4.36.0** theorems (`0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) with unmodified `6/clank-lab@e3934ac3` checkers (`check_local.py`, `check_pair.py`, `count_norms.c`) and 400-bit/160-bit `python-flint` Arb ball arithmetic (`check_facet_arb.py`, `enumerate_shells.c`). `lean/LatticeQuantizerCRN.lean` proves 11 pure `Init`-only theorems certifying our Paired-CRN, Babai-CV, and $\mathfrak{sl}(n)$ descent identities.
+> - **Unbiased FP64 Monte Carlo Numerical Frontier (Single-Lattice `n = 17..23` & Track 1B):** All absolute normalized second moments $\hat{G}$ reported below are **unbiased IEEE-754 FP64 Monte Carlo estimates** via exact unbounded Schnorr–Euchner sphere decoding (NOT closed-form analytic Voronoi polytope integrals), cross-checked via paired CPU/GPU exact parity, zero-CUDA brute-force NumPy verification (`NR16`), and Unimodular-Torus Paired Common Random Numbers (CRN). Global optimality remains open in $n \ge 5$.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/nsm-frontier-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/nsm-frontier-light.svg">
-    <img alt="Normalized second moment frontier across n=17..23 and parametric Lambda_17*(s) Paired-CRN sweep with reconciled 67.11M canonical marker" src="assets/nsm-frontier-light.svg" width="100%">
+    <img alt="Normalized second moment frontier across n = 17..23 and parametric Lambda_17*(s) Paired-CRN sweep" src="assets/nsm-frontier-light.svg" width="100%">
   </picture>
 </p>
 
-## Canonical Results (`n = 17..23`, Reconciled `v1.1.0` FP64 Monte Carlo + Paired-CRN)
+---
 
-> **Methodology & Epistemic Scope Note:** Unlike exact analytic Voronoi polytope integrals known for $n \le 16$ (Agrell, Pook-Kolb, & Allen, IEEE TIT 2025), all absolute normalized second moment (NSM) values $\hat{G}$ below are **strictly unbiased FP64 Monte Carlo estimates** obtained from $16.78\text{M}$ to $67.11\text{M}$ exact unbounded Schnorr–Euchner closest-vector solves per dimension using split-half cross-fitted Babai nearest-plane control variates on unit-covolume lower-triangular bases (`covolume = 1 ± 1.89e-15`). Relative improvements $\Delta G$ over rigid $\Lambda_{n}^{\ast}$ ($n = 17, 18, 19$) and local stationarity at $n = 20$ are certified via exact **Unimodular-Torus Paired Common Random Numbers (CRN)** ($258\times$–$26{,}500\times$ variance reduction). Every canonical matrix passes bit-exact paired CPU vs. GPU CVP parity (`|G_gpu - G_cpu| <= 2.78e-17`, identical exact visited tree node counts, and `blockDim.x = 1 < n` stride-loop guard verification). Global optimality in $n = 17..23$ remains open.
+## Pillar 1: Single-Lattice Frontier (`n = 17..23`, FP64 Monte Carlo + Paired-CRN)
 
-| $n$ | Canonical Lattice | Samples ($N$) | $\hat{G}$ (FP64 Babai-CV) | $\pm 2\sigma$ | Paired-CRN $\Delta G$ vs. Rigid (`33.55M`) | 2022–2023 Baseline | 2025–2026 SOTA | $\Delta$ vs. 2025–2026 SOTA | Gram $\kappa(G)$ |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 17 | **Parametric $\Lambda_{17}^{\ast}(s^{\ast}=1.08691)$** (`1+16`) | 67,108,864 | **`0.06811925`** | `2.04e-6` | **`-1.844e-5 ± 2.62e-7`** (`+140.6σ`) | `0.06910` (Agrell–Allen '23) | `0.0682308` (Zhang '25) | **`-1.12e-4`** | `850.2` |
-| 18 | **Parametric $\Lambda_{18}^{\ast}(s^{\ast}=1.03420)$** (`2+16`) | 67,108,864 | **`0.06785880`** | `1.96e-6` | **`-4.308e-6 ± 1.45e-7`** (`+59.3σ`) | `0.06866` (Lyu–Ling '22) | `0.06800` (Zhang '25) | **`-1.41e-4`** | `399.5` |
-| 19 | **Parametric $\Lambda_{19}^{\ast}(s^{\ast}=1.01870)$** (`3+16`) | 67,108,864 | **`0.06759004`** | `1.87e-6` | **`-1.240e-6 ± 9.30e-8`** (`+26.7σ`) | `0.06936` (Lyu–Ling '22) | `0.06784419` (Zhang '25) | **`-2.54e-4`** | `1,108.6` |
-| 20 | **Rigid $\Lambda_{20}^{\ast}$** ($D_4^\perp$ dual, $\mathrm{Aut}$ irred.) | 33,554,432 | **`0.06725068`** | `2.52e-6` | Stationary ($C = G I_{20}$, `a = +2.66e-3`) | `0.06769` (Kudryashov '10) | `0.06769` (Zhang '25: `0.067881`) | **`-4.39e-4`** | `545.7` |
-| 21 | **Rigid $\Lambda_{21}^{\ast}$** ($A_3^\perp$ dual, $\mathrm{Aut}$ irred.) | 16,777,216 | **`0.06695780`** | `3.41e-6` | Stationary ($C = G I_{21}$) | `0.06836` (Lyu–Ling '22) | `0.067770876` (Zhang '25) | **`-8.13e-4`** | `1,654.9` |
-| 22 | **Rigid $\Lambda_{22}^{\ast}$** ($A_2^\perp$ dual, $\mathrm{Aut}$ irred.) | 16,777,216 | **`0.06659928`** | `3.23e-6` | Stationary ($C = G I_{22}$) | `0.06853` (Lyu–Ling '22) | `0.067177728` (Zhang '25) | **`-5.78e-4`** | `1,214.6` |
-| 23 | **Rigid $\Lambda_{23}^{\ast}$** ($A_1^\perp$ dual, $\mathrm{Aut}$ irred.) | 16,777,216 | **`0.06622712`** | `3.05e-6` | Stationary ($C = G I_{23}$) | `0.06912` (Lyu–Ling '22) | `0.06912` (Graham '26 primal $\overline{G}=0.068292$) | **`-2.89e-3`** | `1,305.5` |
+| $n$ | Canonical Lattice | Samples ($N$) | $\hat{G}$ (FP64 Babai-CV) | $\pm 2\sigma$ | Paired-CRN $\Delta G$ vs. Rigid | 2025–2026 SOTA | CS85 LB | Gap Closed | Local Optimality Status |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 17 | **Parametric $\Lambda_{17}^{\ast}(s^{\ast}=1.08691)$** (`1+16`) | 268,435,456 | **`0.06811969`** | `1.02e-6` | **`-1.846e-5 ± 1.86e-7`** (`+198.9σ`, `67.1M`) | `0.0682308` (Zhang '25) | `0.0672706` | `11.6%` | Matches E. Agrell (`z = -0.88`); beaten by `NR17` (Track 1B) |
+| 18 | **Parametric $\Lambda_{18}^{\ast}(s^{\ast}=1.03420)$** (`2+16`) | 67,108,864 | **`0.06785880`** | `1.96e-6` | **`-4.308e-6 ± 1.45e-7`** (`+59.3σ`, `33.6M`) | `0.06800` (Zhang '25) | `0.0669787` | `13.8%` | Best non-Leech `BW16xZ2*` `+22.3σ` worse |
+| 19 | **Parametric $\Lambda_{19}^{\ast}(s^{\ast}=1.01870)$** (`3+16`) | 67,108,864 | **`0.06759004`** | `1.87e-6` | **`-1.240e-6 ± 9.30e-8`** (`+26.7σ`, `33.6M`) | `0.06784419` (Zhang '25) | `0.0667085` | `22.4%` | Best non-Leech `NS_dim19*` `+37.4σ` worse |
+| 20 | **Rigid $\Lambda_{20}^{\ast}$** ($D_4^{\perp}$ dual, $\mathrm{Aut}$ irred.) | 33,554,432 | **`0.06725068`** | `2.52e-6` | Stationary ($C = G I_{20}$) | `0.06769` (Kudryashov '10) | `0.0664575` | `35.6%` | $\mathrm{Aut}$-irreps `160 + 45 + 4`, PD `min z = 7.75σ` |
+| 21 | **Rigid $\Lambda_{21}^{\ast}$** ($A_3^{\perp}$ dual, $\mathrm{Aut}$ irred.) | 16,777,216 | **`0.06695780`** | `3.41e-6` | Stationary ($C = G I_{21}$) | `0.067770876` (Zhang '25) | `0.0662236` | `52.5%` | $\mathrm{Aut}$-irreps `210 + 20`, PD `min z = 5.65σ` |
+| 22 | **Rigid $\Lambda_{22}^{\ast}$** ($A_2^{\perp}$ dual, $\mathrm{Aut}$ irred.) | 16,777,216 | **`0.06659928`** | `3.23e-6` | Stationary ($C = G I_{22}$) | `0.067177728` (Zhang '25) | `0.0660050` | `49.3%` | **PROVED strict local min (Zero-MC, Track 1A)** |
+| 23 | **Rigid $\Lambda_{23}^{\ast}$** ($A_1^{\perp}$ dual, $\mathrm{Aut}$ irred.) | 16,777,216 | **`0.06622712`** | `3.05e-6` | Stationary ($C = G I_{23}$) | `0.06912` (Lyu '22; primal $\Lambda_{23}$ `0.0662705`) | `0.0658002` | `87.1%` | **PROVED strict local min (Zero-MC, Track 1A)** |
 
-## The Steiner $S(5,8,24)$ / Schur's Lemma Dichotomy ($n = 17..19$ vs. $n = 20..23$)
+*(CS85 LB denotes the Conway–Sloane 1985 conjectured simplex lower bound tabulated in Agrell & Allen 2023, Table I; Zador's unconditional sphere lower bound runs from `0.0662743` at $n = 17$ to `0.0649244` at $n = 23$.)*
 
-Along the canonical Bourbaki root chain $A_1 \subset A_2 \subset A_3 \subset D_4 \subset D_5 \subset E_6 \subset E_7 \subset E_8$ embedded as $\sqrt{2} R_{24-n} \subset \sqrt{2} E_8 \subset \Lambda_{24}$ on a Golay octad $\mathcal{O}$, every dual laminated lattice $\Lambda_{n}^{\ast} = \pi_{R_{24-n}^{\perp}}(\Lambda_{24})$ sits in the orthogonal splitting $\mathbb{R}^{n} = (\mathbb{R}^{\mathcal{O}} \cap R_{24-n}^{\perp}) \oplus W_{16} \cong \mathbb{R}^{n-16} \oplus \mathbb{R}^{16}$, where the orthogonal projection onto $W_{16} = (\sqrt{2} E_8)^{\perp}$ is Barnes–Wall $\Lambda_{16}^{\ast} \cong BW_{16}$ (up to scale).
+### `v1.2.0` Precision, Curvature, & Non-Leech Audits (`data/`)
 
-Evaluating the exact minimal-vector second-moment matrix $M(\Lambda_n) = \sum_{v \in \mathrm{Min}(\Lambda_n)} v v^{\top}$ directly across all **196,560 minimal vectors of $\Lambda_{24}$** (reproduced in `< 0.5 s` by `verify_quantizers.py`) proves a sharp structural transition between $n = 19$ and $n = 20$:
+- **268.4M-Sample $n = 17$ Certification & Independent Confirmation (`data/n17_268m_and_frontier_audit.json`):** Eight independent `33.55M` Babai-CV chunks ($\chi^2/\mathrm{dof} = 0.593$) give $\hat{G} = 0.06811969 \pm 5.10 \times 10^{-7}$ ($2\sigma = 1.02 \times 10^{-6}$), agreeing closely with Erik Agrell's independent unpublished optimization of the same $1 + 16$ $BW_{16}$-projected family ($0.06812020 \pm 5.5 \times 10^{-7}\ [2\sigma]$, $s \approx 1.09$, private communication, Dec. 2026; combined $z = -0.88$).
+- **Re-Centered Paired-CRN $s^{\ast}$ Precision Brackets (`data/s_star_precision_bracket_n17_19.json`):** Weighted-least-squares quadratic fits across symmetric step brackets (VRF up to `196,824x`, $\chi^2/\mathrm{dof} \in [0.32, 0.95]$) pin the continuous bowl minima to $s^{\ast}_{17} = 1.08512 \pm 0.00042\ (2\sigma)$, $s^{\ast}_{18} = 1.03393 \pm 0.00040\ (2\sigma)$, and $s^{\ast}_{19} = 1.01798 \pm 0.00068\ (2\sigma)$, confirming that the canonical archived matrices sit within $|\Delta G| \le 7.4 \times 10^{-9}$ of the exact curve bottoms (two orders of magnitude below $\sigma$). Direct `33.55M` Paired-CRN at $n = 17$ resolves $G(1.09) - G(1.08691) = +5.02 \times 10^{-8} \pm 4.74 \times 10^{-9}$ (`10.6σ`).
+- **Non-Leech Runner-Up Audit (`n = 18..20`):** Screened non-Leech $BW_{16}$-glued products and Nebe–Sloane duals remain strictly worse: `BW16xZ2_n2=0_n3=3*` in $n = 18$ (`0.06790754`, `+22.3σ`), `NS_dim19kis9480min4det160*` in $n = 19$ (`0.06766863`, `+37.4σ`), and `BW16xD4_idx16_n2=3_n3=12*` in $n = 20$ (`0.06727446`, `+8.4σ`).
+- **$\mathrm{Aut}(\Lambda_{n}^{\ast})$-Irrep Riemannian Hessian Curvature Audit (`data/aut_irrep_curvature_n20_23.json`):** Exact shell fourth-moment decomposition partitions $\mathrm{Sym}_0^2(\mathbb{R}^n)$ into `160 + 45 + 4` ($n = 20$, commutant 4), `210 + 20` ($n = 21$, commutant 3), `252` ($n = 22$, commutant 2), and `275` ($n = 23$, commutant 2). Paired-CRN probes ($\varepsilon \in \{0.03, 0.05\}$) certify strictly positive curvature on **every** irrep block (`0` alerts; $H \in [0.000943, 0.001676]$, $\min z \in [5.65\sigma, 7.75\sigma]$).
+- **Steiner $S(5,8,24)$ / Schur's Lemma Dichotomy:** Exact enumeration of all `196,560` minimal vectors of $\Lambda_{24}$ (reproduced in `< 0.5 s` by `verify_quantizers.py`) proves the exact $(n - 16) \oplus 16$ eigenvalue split in $n = 17, 18, 19$ (`1032 vs 1272`, `1548 vs 1656`, `2192 vs 2256`) versus exact scalar 2-design isotropy in $n = 20, 21, 22, 23$ (`3480`, `5280`, `9072`, `16200`).
 
-| $n$ | Codim $k$ | Complement $R_k^{\perp} \cap E_8$ | Kissing $\tau(\Lambda_n)$ | $M(\Lambda_n)$ Eigenvalue on $\mathbb{R}^{n-16}$ | $M(\Lambda_n)$ Eigenvalue on $W_{16}$ | Quantizer Regime |
-|---:|---:|---|---:|---:|---:|---|
-| 17 | 7 ($E_7$) | $A_1$ (dim 1) | 5,346 | **1,032** (mult 1) | **1,272** (mult 16) | **Anisotropic** $\to$ 1-param $\Lambda_{17}^{\ast}(s^{\ast}=1.08691)$ (`+140.6σ` CRN) |
-| 18 | 6 ($E_6$) | $A_2$ (dim 2) | 7,398 | **1,548** (mult 2) | **1,656** (mult 16) | **Anisotropic** $\to$ 1-param $\Lambda_{18}^{\ast}(s^{\ast}=1.03420)$ (`+59.3σ` CRN) |
-| 19 | 5 ($D_5$) | $A_3$ (dim 3) | 10,668 | **2,192** (mult 3) | **2,256** (mult 16) | **Anisotropic** $\to$ 1-param $\Lambda_{19}^{\ast}(s^{\ast}=1.01870)$ (`+26.7σ` CRN) |
-| 20 | 4 ($D_4$) | $D_4$ (tetrad sextet) | 17,400 | **3,480** (mult 20) | **3,480** (mult 20) | **$\mathrm{Aut}$ irreducible** $\implies C = G I_{20}$ (local min at $s = 1$) |
-| 21 | 3 ($A_3$) | $D_5$ | 27,720 | **5,280** (mult 21) | **5,280** (mult 21) | **$\mathrm{Aut}$ irreducible** ($U_4(3)$) $\implies C = G I_{21}$ |
-| 22 | 2 ($A_2$) | $E_6$ | 49,896 | **9,072** (mult 22) | **9,072** (mult 22) | **$\mathrm{Aut}$ irreducible** ($\mathrm{McL}$) $\implies C = G I_{22}$ |
-| 23 | 1 ($A_1$) | $E_7$ | 93,150 | **16,200** (mult 23) | **16,200** (mult 23) | **$\mathrm{Aut}$ irreducible** ($\mathrm{Co}_2$) $\implies C = G I_{23}$ |
+---
 
-- **Parametric families in $n = 17, 18, 19$:** Because $M(\Lambda_n)$ is $\mathrm{Aut}(\Lambda_n)$-invariant with distinct eigenvalues on $\mathbb{R}^{n-16}$ vs. $W_{16}$, $\mathrm{Aut}(\Lambda_{n}^{\ast})$ preserves the exact orthogonal projector $P_{n-16}$ (reflecting uniqueness of the Golay octad for $k \ge 5$ in $S(5,8,24)$), while $W(A_1), W(A_2), W(A_3)$ act irreducibly on $\mathbb{R}^{n-16}$. Rigid $\Lambda_{17}^{\ast}$, $\Lambda_{18}^{\ast}$, and $\Lambda_{19}^{\ast}$ are therefore **provably non-stationary** for quantization; applying the exact unit-determinant deformation $T(s) = s^{-(n-16)/n}(I + (s - 1) P_{n-16})$ whitens the error covariance $C$ and strictly lowers $G$ in all three dimensions while preserving the exact $BW_{16}$ orthogonal projection.
-- **Sharp cutoff at $n = 20..23$:** At $n = 20$, the four deleted coordinates form a tetrad lying in five octads (a sextet of $S(5,8,24)$); the 256 Golay sign-flips vanishing on the tetrad separate all 20 remaining coordinates pairwise while the tetrad stabilizer in $M_{24}$ permutes them transitively, forcing $\mathrm{Aut}(\Lambda_{20}^{\ast})$ to act irreducibly on $\mathbb{R}^{20}$ (and similarly $U_4(3), \mathrm{McL}, \mathrm{Co}_2$ for $n = 21, 22, 23$). By Schur's Lemma, $C(\Lambda_{n}^{\ast}) = G I_n$ identically for $n = 20..23$. An 8.39M-sample/point Paired-CRN sweep on $\Lambda_{20}^{\ast}(s)$ (`4+16`, $s \in [0.970, 1.030]$) confirms zero slope and strict positive curvature ($a = +2.66 \times 10^{-3}$, every off-1 perturbation strictly higher).
+## Pillar 2 (Track 1A): Zero-MC Multi-Shell Deeb Local Optimality Proofs (`multishell_deeb/`)
 
-### Calibration, Dual vs. Primal, & Lean 4 Formal Scope
+Single-shell Deeb local optimality ($G(L) < \frac{n \lambda_1(L)}{2(n+1)(n+2)\,\mathrm{vol}(L)^{2/n}}$ for $\mathrm{commutant} \le 2$) certifies primal $\Lambda_{22}$ directly, but fails structurally on duals $\Lambda_{23}^{\ast}$ ($\lambda_1 = 3$, RHS `0.06107`) and $\Lambda_{22}^{\ast}$ ($\lambda_1 = 8/3$, RHS `0.05950`) because their minimal shells carry only a small share of Voronoi cone volume.
 
-1. **Exact $E_8$ Calibration:** `4,194,304` GPU samples yield $\hat{G}(E_8) = 0.071684011 \pm 7.69 \times 10^{-6}$ ($1\sigma$) vs. exact analytic $929/12960 = 0.071682099$ ($z = +0.25$).
-2. **Exact Leech $\Lambda_{24}$ & SPLAG Table 6.1 Authenticity:** Primal cross-sections reproduce Conway–Sloane SPLAG Table 6.1 Gram determinants identically: `16: 256, 17: 256, 18: 192, 19: 128, 20: 64, 21: 32, 22: 12, 23: 4`, and `verify_quantizers.py` deterministically reconstructs all three parametric lattices ($n = 17..19$) from pure algebra plus SNF/Gram invariants for rigid $n = 20..23$.
-3. **Dual $\Lambda_{23}^{\ast}$ vs. Primal $\Lambda_{23}$ (`+16.14σ`):** Following Peter Graham's December 2026 local-optimality proof for primal $\Lambda_{23}$ (`doi:10.5281/zenodo.24989652`, rigorous interval upper bound $\overline{G}(\Lambda_{23}) = 0.068292$), our 16.78M-sample dual vs. 8.39M-sample primal evaluation confirms primal $\hat{G}(\Lambda_{23}) = 0.06627048 \pm 2.21\times 10^{-6}$ while dual **$\Lambda_{23}^{\ast}$** achieves **`0.06622712 ± 1.53e-6`**, strictly lower by `-4.34e-5` (`+16.14σ`).
-4. **Pure `Init`-Only Lean 4.36.0 Estimator Certificates (`lean/`):** `lean/LatticeQuantizerCRN.lean` provides 11 `#print axioms`-audited theorems (zero `sorry`, zero `native_decide`, standard axioms only, paired with the negative soundness control `lean/LatticeQuantizerCRN_Neg.lean` that fails typechecking as required) proving the discrete integer core of our variance-reduction estimators: unimodular torus bijection mod $M$, exact 64-bit GPU wraparound commutation mod $2^{53}$, exact integer lattice shift coupling, paired-CRN sum unbiasedness, warm-start CVP soundness, Babai midpoint $1/12$ second-moment identity, optimal control-variate variance dominance, and Zamir–Feder traceless $\mathfrak{sl}(n)$ strict descent under anisotropy. *(Scope note: these Lean theorems certify the estimator and algebraic coupling identities; the reported NSM values themselves remain unbiased FP64 Monte Carlo estimates.)*
+We formalized the **Multi-Shell Deeb Theorem** (`multishell_deeb/lean/LatticeQuantizer/MultiShell.lean`, atop `6/clank-lab@e3934ac3`, Lean 4.36.0, `18,299` Lake build jobs, `0 sorry`, audited via `MultiShellAxioms.lean` to use strictly `[propext, Classical.choice, Quot.sound]`, paired with failing negative control `MultiShellNeg.lean`): for pairwise-disjoint transitive higher shells $S_k$ of squared norm $r_k > \lambda_0$ with certified Voronoi cone-volume fractions $\theta_k > 0$, positive facet area automatically implies Voronoi relevance ($S_k \subset Z_0(L)$, **zero external covering-radius theorem required**) and upgrades $\lambda_1$ to $\lambda_{\mathrm{eff}} = \lambda_0 + \sum_k \theta_k (r_k - \lambda_0)$.
 
-## Literature References
+| Lattice | Mode | Cutoff $B$ | Enumerated Vecs | Pure-DS $\overline{G}_{\mathrm{ub}}$ (400-bit Arb) | Certified $\lambda_{\mathrm{eff}}$ (160-bit Arb) | Deeb $\mathrm{RHS}_{\mathrm{lb}}$ | Certified Margin LB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **$\Lambda_{22}$** (primal) | Single-shell (`check_local.py` ACCEPT) | `11` (`10`) | `520,800,918` | `<= 0.0690322` | `4.0000000` | `>= 0.0711967` | **`>= +3.1356%`** |
+| **$\Lambda_{23}^{\ast}$** (dual) | Multi-shell Reverse Facet Stratification | `35` | `372,681,514` | `<= 0.0692437` | `>= 3.4536779` | `>= 0.0703080` | **`>= +1.5370%`** |
+| **$\Lambda_{22}^{\ast}$** (dual) | Multi-shell Reverse Facet Stratification | `53` (`51`) | `541,307,388` | `<= 0.0687614` | `>= 3.1046512` | `>= 0.0692660` | **`>= +0.7339%`** |
 
-- E. Agrell and B. Allen, *"On the best lattice quantizers,"* IEEE Trans. Inf. Theory, vol. 69, no. 12, pp. 7650–7658, 2023 (`arXiv:2202.09605`).
-- S. Lyu, Z. Wang, C. Ling, and H. Chen, *"Better lattice quantizers constructed from complex integers,"* IEEE Trans. Commun., vol. 70, no. 12, pp. 7932–7940, 2022 (`arXiv:2204.01105`).
-- Y. Zhang, Z. Cao, J. Li, and Y. Yu, *"Gradient based method for the fusion of lattice quantizers,"* Feb. 2025 (`arXiv:2502.06887`).
-- E. Agrell, D. Pook-Kolb, and B. Allen, *"Optimization and identification of lattice quantizers,"* IEEE Trans. Inf. Theory, Aug. 2025 (`arXiv:2401.01799`).
-- P. Graham, *"Local optimality of the laminated lattice $`\Lambda_{23}`$,"* Dec. 2026 (`doi:10.5281/zenodo.24989652`).
-- J. H. Conway and N. J. A. Sloane, *Sphere Packings, Lattices and Groups* (SPLAG), 3rd ed., Springer, 1999.
+Certified transitive higher shells (exact `int64` BFS transitivity, `0` nonfinite fallbacks, `beyond_B_zero_cuts_verified = True`):
+- **$\Lambda_{23}^{\ast}$** (`scale = 4`): $r = 15/4$ (`94,208` vecs, $\theta \ge 0.4314205$) and $r = 4$ (`93,150` vecs, $\theta \ge 0.1301125$).
+- **$\Lambda_{22}^{\ast}$** (`scale = 6`): $r = 3$ (`8,448` vecs, $\theta \ge 0.3104760$), $r = 11/3$ (`124,416` vecs, $\theta \ge 0.3120564$), and $r = 4$ (`49,896` vecs, $\theta \ge 0.0168270$).
+
+See [`multishell_deeb/README.md`](multishell_deeb/README.md) for deterministic Pure-DeepLLL hashes, upstream provenance (`Apache-2.0`), and exact reproduction commands.
+
+---
+
+## Pillar 3 (Track 1B): Multi-Coset Periodic Non-Lattice Quantizers (`n = 7, 9..20`)
+
+Using an exact FP64 GPU/CPU $K$-coset Schnorr–Euchner CVP engine (`cuda/periodic_cvp_kernels.cu`, `python/periodic_quantizer_core.py`, `python/periodic_zoo.py`), we evaluate periodic unions $\mathcal{P} = \bigcup_{k=0}^{K-1}(\Lambda + t_k)$ normalized to exact unit average covolume $\det(L)/K = 1$ (error $\le 2.5 \times 10^{-15}$) with algebraic non-lattice certification ($\delta_{\mathrm{lat}} > 0.9999$, $d_{\min} > 1.279$).
+
+| $n$ | Single-Lattice SOTA ($G_{\mathrm{SOTA}}$) | Track 1B Non-Lattice Champion (`data/periodic/candidates/`) | $K$ | $\hat{G} \pm 1\sigma$ (`134M` / `33.6M` / `8.4M`) | $\Delta G$ vs. SOTA ($z$) | Status |
+|---:|---|---|---:|---:|---:|---|
+| 7 | $E_7^{\ast}$ (`0.0731160`) | `D7_plus_canonical` | 2 | `0.0727342 ± 1.54e-6` | `-0.0003818` (`-207.6σ`) | Beats (AE98) |
+| 9 | $\mathrm{AE}_9$ (`0.0716226`) | `D9_plus_canonical` | 2 | `0.0711044 ± 1.24e-6` | `-0.0005182` (`-418.6σ`) | Beats (AE98) |
+| 10 | $D_{10}^{+}$ (`0.0708138`) | **`D5xD5_P4s_opt`** *(Swapped-Glue; `P10c` fails `+91.8σ`)* | 4 | **`0.0705697 ± 2.27e-6`** | **`-0.0002441` (`-107.3σ`)** | **NEW** |
+| 11 | $A_{11}^{3}$ (`0.0704263`) | **`D6xD5_P4s_opt`** *(Swapped-Glue; `P11a` fails `+116.5σ`)* | 4 | **`0.0703038 ± 2.13e-6`** | **`-0.0001225` (`-57.4σ`)** | **NEW** |
+| 12 | Glued $D_6 \times D_6$ (`0.0700312`) | **`D3x4_mds423_sw1`** *($\mathbb{F}_4$-MDS; `P12a` fails `+100.2σ`)* | 16 | **`0.0698292 ± 1.98e-6`** | **`-0.0002020` (`-101.9σ`)** | **NEW** |
+| 13 | Glued $A_7 \times D_5 \times \mathbb{Z}$ (`0.0696976`) | **`D4_D3x3_mds423_sw4`** *($\mathbb{F}_4$-MDS; `P13a` fails `+65.2σ`)* | 16 | **`0.0695099 ± 1.87e-6`** | **`-0.0001877` (`-100.5σ`)** | **NEW** |
+| 14 | Glued $K'_{10} \times D_4$ (`0.0692618`) | **`NR14_ps128_d5_opt`** *(Punctured/Shortened NR)* | 8 | **`0.0690479 ± 1.75e-6`** | **`-0.0002139` (`-122.3σ`)** | **NEW** |
+| 15 | $\Lambda_{15}^{\ast}$ (`0.0688717`) | **`NR15_short128_d6`** *(Shortened NR)* | 8 | **`0.0685678 ± 1.63e-6`** | **`-0.0003039` (`-186.4σ`)** | **NEW** |
+| 16 | $BW_{16}$ (`0.0682976`) | **`NR16_256_d6`** *(Exact $(2\mathbb{Z}^{16} + N_{16})/\sqrt{2}$)* | 8 | **`0.0680779 ± 1.52e-6`** | **`-0.0002197` (`-144.7σ`)** | **NEW** |
+| 17 | $\Lambda_{17}^{\ast}(s^{\ast})$ (`0.0681197`) | **`NR17_2L_h110`** *(2-layer NR; `3L` `K=24`: `0.0680899`, `-18.9σ`)* | 16 | **`0.0680924 ± 1.49e-6`** | **`-0.0000273` (`-17.4σ`)** | **NEW** |
+| 18 | $\Lambda_{18}^{\ast}(s^{\ast})$ (`0.0678588`) | `D3x6_hex6_swAll` | 64 | `0.0679211 ± 2.84e-6` | `+0.0000623` (`+20.7σ`) | Lattice SOTA holds |
+| 19 | $\Lambda_{19}^{\ast}(s^{\ast})$ (`0.0675900`) | `L18star_ABC_h072` | 3 | `0.0677579 ± 2.74e-6` | `+0.0001678` (`+58.0σ`) | Lattice SOTA holds |
+| 20 | Rigid $\Lambda_{20}^{\ast}$ (`0.0672507`) | `L19star_ABC_h072` | 3 | `0.0674824 ± 2.61e-6` | `+0.0002317` (`+79.8σ`) | Lattice SOTA holds |
+
+Key structural findings from Track 1B:
+- **Zero-CUDA, Zero-CVP Independent Verification of `NR16` vs. $BW_{16}$:** Because the Nordstrom–Robinson $(16, 256, 6)$ code $N_{16}$ has translation stabilizer $\mathrm{RM}(1,4)$ of order 32, $(2\mathbb{Z}^{16} + N_{16})/\sqrt{2}$ compresses **identically** from $K = 256$ over $2\mathbb{Z}^{16}$ to $K = 8$ over $L_{\mathrm{RM}(1,4)}$ (verified point-by-point to `< 1e-12` in `verify_quantizers.py` and `pytest`). A brute-force pure-NumPy torus Monte Carlo over all 256 codewords (`120,000` samples, zero CUDA, zero CVP) gives `0.0680712 ± 2.54e-5` (`-0.26σ` vs. GPU, `-8.9σ` below $BW_{16}$).
+- **Local Periodic Stability Fails to Imply Global Lattice Optimality:** Probing 32 random sublattice coset-buckling directions at $K \in \{2, 3\}$ across $n = 16..20$ via Paired-CRN (`median VRF = 99x–200x`) finds **`0/32`** unstable directions ($z < -2$) everywhere. Thus $BW_{16}$ is formally locally optimal among lattices (Deeb / Graham 2026) and empirically locally stable against continuous periodic buckling, yet is strictly beaten globally by the disconnected nonlinear codebook `NR16`.
+
+---
 
 ## Quick Verification (CPU-Only, Zero GPU Required)
 
 ```bash
-# 1. Run standalone CPU exact Schnorr-Euchner, Steiner 196,560-vector shell & SHA-256 verifier
-python verify_quantizers.py --samples 64 --check-sha256
+# 1. Standalone CPU verifier: n = 17..23 single-lattice + 196,560-vector Steiner dichotomy
+#    + Track 1A receipts + Track 1B 13 periodic codebooks (incl. exact K=256 vs K=8 NR16) + SHA-256
+python verify_quantizers.py --samples 64 --periodic-samples 4 --check-sha256
 
-# 2. Run pytest & ruff checks
-uv sync
-uv run ruff check verify_quantizers.py python/ tests/
-uv run pytest tests/ -q
+# 2. Full lint + pytest suite (includes Lean lexical hygiene across lean/ and multishell_deeb/lean/)
+uv sync --dev
+uv run ruff check verify_quantizers.py python/ tests/ multishell_deeb/checks/build_certificates.py multishell_deeb/checks/check_facet_arb.py
+uv run pytest tests/ -v
 
 # 3. (Optional) Verify pure Init-only Lean 4.36.0 estimator certificates
 lean lean/LatticeQuantizerCRN.lean
+! lean lean/LatticeQuantizerCRN_Neg.lean   # negative soundness control (must fail)
+
+# 4. (Optional) Full Track 1A Lean 4.36.0 + Mathlib & 400-bit/160-bit Arb recomputation
+#    See multishell_deeb/README.md for exact lake build and check_pair.py / check_facet_arb.py commands.
 ```
 
-### Matrix Format Convention
+### Matrix & Periodic Codebook Conventions
 
-Each file in `data/matrices/` stores a lower-triangular $n \times n$ **row-generator matrix** $L$ ($\Lambda = \{u L : u \in \mathbb{Z}^n\}$) normalized to exact unit covolume $\prod_{i=0}^{n-1} L_{i,i} = 1$, with positive diagonal entries and size-reduced off-diagonals $|L_{i,j}| \le \frac{1}{2} L_{j,j}$. Every lattice is provided identically in binary NumPy (`.npy`), comma-separated float64 (`.csv`), and human-readable scientific notation (`.txt`).
+- **Single-Lattice Matrices (`data/matrices/`):** Lower-triangular $n \times n$ **row-generator matrix** $L$ ($\Lambda = \{u L : u \in \mathbb{Z}^n\}$) normalized to exact unit covolume $\prod_{i=0}^{n-1} L_{i,i} = 1$, with positive diagonal entries and size-reduced off-diagonals $|L_{i,j}| \le \frac{1}{2} L_{j,j}$, archived identically in `.npy`, `.csv`, and `.txt`.
+- **Periodic Codebooks (`data/periodic/candidates/*.npz`):** Dual-LLL-reduced lower-triangular base lattice `L` ($\det(L) = K$) and fractional coset table `C` of shape `(K, n)` in $[0, 1)^n$ representing $\mathcal{P} = \bigcup_{k=0}^{K-1} (\mathbb{Z}^n + c_k) L$ with exact unit average cell volume $\det(L)/K = 1$.
+
+---
 
 ## Repository Layout
 
-- `data/matrices/` — Canonical generator matrices `lambda{17,18,19}_star_parametric.{npy,csv,txt}` and `lambda{20..23}_star_rigid.{npy,csv,txt}` (`CC0-1.0`).
-- `data/canonical_records_n17_23.json` — Reconciled 16.78M–67.11M Babai-CV, 33.55M Paired-CRN, minimal-shell dichotomy, and paired CPU/GPU parity record (`CC0-1.0`).
-- `data/steiner_parametric_n17_20.json` — Coarse/fine Paired-CRN sweeps for $n = 17, 18, 19$, $n = 20$ Schur stationarity sweep, and 196,560-vector shell verification (`CC0-1.0`).
-- `data/parametric_n17_sweep.json` — 10-point 8.39M Paired-CRN sweep and 33.55M CRN proof for Parametric $\Lambda_{17}^{\ast}(s^{\ast})$ (`CC0-1.0`).
-- `lean/LatticeQuantizerCRN.lean`, `lean/LatticeQuantizerCRN_Neg.lean` — Pure `Init`-only Lean 4.36.0 estimator certificates and negative soundness control (`CC0-1.0`).
-- `verify_quantizers.py` — Standalone NumPy/Python CPU exact Schnorr–Euchner & Steiner algebraic verifier (`MIT`).
-- `python/lattice_core.py` — Exact Leech $\Lambda_{24}$ / laminated cross-section / Steiner octad projector constructors, Dual-LLL with exact `GL(n, Z)` inverse tracking, and CPU/GPU CVP engine (`MIT`).
-- `python/reconcile_canonical_sweep.py` — Reproducible GPU+CPU `v1.1.0` certification runner (`MIT`).
-- `cuda/lattice_cvp_kernels.cu`, `cuda/lattice_cvp_sm89.cpp` — Optional CUDA FP64 Schnorr–Euchner, Paired-CRN, and Babai-CV kernels with stride-loop shared-memory guards (`MIT`).
-- `SHA256SUMS.txt` — LF-normalized SHA-256 manifest of all archival matrices, tables, proofs, and scripts (`CC0-1.0`).
+- `data/matrices/` — Canonical `n = 17..23` single-lattice generator matrices (`CC0-1.0`).
+- `data/canonical_records_n17_23.json`, `data/steiner_parametric_n17_20.json`, `data/parametric_n17_sweep.json` — Reconciled `v1.1.0` single-lattice records and sweeps (`CC0-1.0`).
+- `data/n17_268m_and_frontier_audit.json`, `data/s_star_precision_bracket_n17_19.json`, `data/aut_irrep_curvature_n20_23.json` — `v1.2.0` `268.4M` $n = 17$ certification, Paired-CRN $s^{\ast}$ brackets, non-Leech runner-up audit, and $\mathrm{Aut}$-irrep curvature audit (`CC0-1.0`).
+- `data/periodic/periodic_quantizer_frontier_n7_20.json`, `data/periodic/candidates/*.npz` — Track 1B certified multi-coset periodic frontier (`n = 7, 9..20`) and all 13 champion codebooks (`CC0-1.0`).
+- `lean/LatticeQuantizerCRN.lean`, `lean/LatticeQuantizerCRN_Neg.lean` — Pure `Init`-only Lean 4.36.0 estimator certificates and failing negative control (`CC0-1.0`).
+- `multishell_deeb/` — Track 1A Lean 4.36.0 Multi-Shell Deeb formalization (`MultiShell.lean`, `MultiShellAxioms.lean`, `MultiShellNeg.lean`), unmodified `6/clank-lab@e3934ac3` checkers (`Apache-2.0`), 160-bit Arb facet certifier (`check_facet_arb.py`), and proof receipts (`results/`, `CC0-1.0`).
+- `paper/` — arXiv-ready LaTeX preprint (`main.tex`, `references.bib`, `README.md`, `CC-BY-4.0`).
+- `python/`, `cuda/`, `verify_quantizers.py`, `tests/` — Exact CPU/GPU single-lattice and multi-coset periodic CVP engines, periodic zoo constructors, standalone CPU verifier, and regression test suite (`MIT`).
+- `SHA256SUMS.txt` — LF-normalized SHA-256 manifest of all tracked repository files (`CC0-1.0`).
+
+---
+
+## Literature References
+
+- E. Agrell and T. Eriksson, *"Optimization of lattices for quantization,"* IEEE Trans. Inf. Theory, vol. 44, no. 5, pp. 1814–1828, 1998.
+- E. Agrell and B. Allen, *"On the best lattice quantizers,"* IEEE Trans. Inf. Theory, vol. 69, no. 12, pp. 7650–7658, 2023 (`arXiv:2202.09605`).
+- E. Agrell, D. Pook-Kolb, and B. Allen, *"Optimization and identification of lattice quantizers,"* IEEE Trans. Inf. Theory, vol. 71, no. 8, pp. 6490–6501, Aug. 2025 (`arXiv:2401.01799`).
+- D. Pook-Kolb, E. Agrell, and B. Allen, *"Parametric lattices are better quantizers in dimensions 13 and 14,"* Nov. 2024 (`arXiv:2411.19250`).
+- S. Lyu, Z. Wang, C. Ling, and H. Chen, *"Better lattice quantizers constructed from complex integers,"* IEEE Trans. Commun., vol. 70, no. 12, pp. 7932–7940, 2022 (`arXiv:2204.01105`).
+- L. Zhang, H. Cao, J. Li, and M. Yu, *"Gradient based method for the fusion of lattice quantizers,"* Feb. 2025 (`arXiv:2502.06887`).
+- A. D. Aydın and M. Iacobelli, *"Local crystallization in three-dimensional quantization,"* Oct. 2026 (`arXiv:2610.28547`).
+- T. Liu, *"The optimal four-dimensional lattice quantizer and bounds from Voronoi facets,"* Nov. 2026 (`arXiv:2611.00100`).
+- M. Deeb, *"Locally optimal lattice quantizers and curvature of the quantizer constant,"* Dec. 2026 (`github.com/mikewolfd/fast-silicon`).
+- P. Graham, *"E6, E7, their duals and $\Lambda_{23}$ are locally optimal lattice quantizers,"* Dec. 2026 (`doi:10.5281/zenodo.24989653`, `github.com/6/clank-lab`).
+- A. R. Hammons, P. V. Kumar, A. R. Calderbank, N. J. A. Sloane, and P. Solé, *"The $\mathbb{Z}_4$-linearity of Kerdock, Preparata, Goethals, and related codes,"* IEEE Trans. Inf. Theory, vol. 40, no. 2, pp. 301–319, 1994.
+- J. H. Conway and N. J. A. Sloane, *"A lower bound on the average error of vector quantizers,"* IEEE Trans. Inf. Theory, vol. 31, no. 1, pp. 106–109, 1985; *Sphere Packings, Lattices and Groups* (SPLAG), 3rd ed., Springer, 1999.
+
+---
 
 ## Author & AI Disclosure
 
-**Jordan D. Endres** — Independent Researcher ([https://jordanendres.com](https://jordanendres.com), [jdendres93@gmail.com](mailto:jdendres93@gmail.com)).
+**Jordan D. Endres** — Independent Researcher ([https://jordanendres.com](https://jordanendres.com), [jdendres93@gmail.com](mailto:jdendres93@gmail.com), ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X)).
 
-*AI Assistance Disclosure:* This work made use of **Gemini 4 Neon xHigh** AI assistance for CUDA/Python tooling, Lean 4 certificate scaffolding, literature audit automation, and packaging. All mathematical constructions, exact Leech cross-section and minimal-shell invariants, paired CPU/GPU Schnorr–Euchner verification runs, and reported empirical results were independently verified by the author.
+*AI Assistance Disclosure:* This work made use of **Gemini 4 Neon xHigh** AI assistance for CUDA/Python/C tooling, Lean 4 proof structuring, Arb verification scaffolding, and manuscript preparation. Every formal theorem was machine-checked in the Lean 4.36.0 kernel (`0 sorry`, standard axioms only), every Track 1A bound was verified via 400-bit/160-bit Arb ball arithmetic and unmodified upstream checkers, and every numerical record was independently verified by the author via paired CPU/GPU parity and zero-CUDA NumPy cross-checks.
 
 ## Licensing
 
-- **Data, generator matrices, tables, and proof witnesses** (`data/`, `lean/`, `SHA256SUMS.txt`): **CC0 1.0 Universal (Public Domain)** — see [LICENSE-DATA-CC0](LICENSE-DATA-CC0).
-- **Software, verifier, and CUDA kernels** (`verify_quantizers.py`, `python/`, `cuda/`, `tests/`): **MIT License** — see [LICENSE](LICENSE).
+- **Data, generator matrices, periodic codebooks, tables, and proof witnesses** (`data/`, `lean/`, `multishell_deeb/results/`, `SHA256SUMS.txt`): **CC0 1.0 Universal (Public Domain)** — see [`LICENSE-DATA-CC0`](LICENSE-DATA-CC0).
+- **Original software, CPU verifier, CUDA/C++ kernels, and tests** (`verify_quantizers.py`, `python/`, `cuda/`, `tests/`, `multishell_deeb/checks/build_certificates.py`, `multishell_deeb/checks/check_facet_arb.py`, `multishell_deeb/checks/enumerate_shells.c`): **MIT License** — see [`LICENSE`](LICENSE).
+- **Vendored `6/clank-lab` Lean and checker files** (`multishell_deeb/` upstream components): **Apache License 2.0** — see [`multishell_deeb/LICENSE_CLANK_LAB`](multishell_deeb/LICENSE_CLANK_LAB).
+- **Preprint manuscript** (`paper/`): **Creative Commons Attribution 4.0 International (CC-BY-4.0)** — see [`LICENSE-DOCS-CC-BY-4.0`](LICENSE-DOCS-CC-BY-4.0).

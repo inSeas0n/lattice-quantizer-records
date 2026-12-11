@@ -1,0 +1,34 @@
+{
+  "certified_lattices": {
+    "Lambda22": {
+      "receipt_file": "cert_receipt_Lambda22.json",
+      "mode": "single_shell_deeb",
+      "certified": true,
+      "G_ub_trunc7_up": "0.0690322",
+      "deeb_rhs_lb_trunc7": "0.0711967",
+      "lam_eff_unscaled_lb_trunc7": "4.0000000",
+      "margin_pct_lb_trunc4": "3.1356",
+      "elapsed_sec": 5.0
+    },
+    "Lambda23dual": {
+      "receipt_file": "cert_receipt_Lambda23dual.json",
+      "mode": "multishell_deeb_reverse_facet_stratification",
+      "certified": true,
+      "G_ub_trunc7_up": "0.0692437",
+      "deeb_rhs_lb_trunc7": "0.0703080",
+      "lam_eff_unscaled_lb_trunc7": "3.4536779",
+      "margin_pct_lb_trunc4": "1.5370",
+      "elapsed_sec": 69.15
+    },
+    "Lambda22dual": {
+      "receipt_file": "cert_receipt_Lambda22dual.json",
+      "mode": "multishell_deeb_reverse_facet_stratification",
+      "certified": true,
+      "G_ub_trunc7_up": "0.0687614",
+      "deeb_rhs_lb_trunc7": "0.0692660",
+      "lam_eff_unscaled_lb_trunc7": "3.1046512",
+      "margin_pct_lb_trunc4": "0.7339",
+      "elapsed_sec": 304.29
+    }
+  }
+}

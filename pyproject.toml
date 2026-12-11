@@ -1,7 +1,7 @@
 [project]
 name = "lattice-quantizer-records"
-version = "1.1.0"
-description = "Improved lattice vector quantizers in dimensions 17 through 23 (Steiner S(5,8,24) parametric Lambda_17*(s*), Lambda_18*(s*), Lambda_19*(s*) and rigid dual laminated lattices Lambda_20*..Lambda_23*) with standalone exact CPU/GPU Schnorr-Euchner CVP verification and Lean 4 formal certificates."
+version = "1.2.0"
+description = "Improved lattice (n=17..23) and multi-coset periodic non-lattice (n=7, 9..20) vector quantizers with Lean 4.36.0 + 400-bit Arb Multi-Shell Deeb local-optimality proofs (Lambda_22, Lambda_23*, Lambda_22*) and exact CPU/GPU Schnorr-Euchner CVP verification."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -10,6 +10,12 @@ authors = [
 ]
 dependencies = [
   "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+arb = [
+  "python-flint>=0.8",
+  "scipy>=1.14",
 ]
 
 [dependency-groups]
