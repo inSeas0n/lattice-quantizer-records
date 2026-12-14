@@ -194,6 +194,8 @@ lean lean/D7PlusSeparationCert.lean
 
 *AI Assistance Disclosure:* This work made use of **Gemini 4 Neon xHigh** AI assistance for CUDA/Python/C/C++ tooling, Lean 4 proof structuring, Arb verification scaffolding, and manuscript preparation. Every formal theorem was machine-checked in the Lean 4.36.0 kernel (`0 sorry`, standard axioms only), every zero-MC bound was verified via 400-bit/160-bit Arb ball arithmetic, exact rational/`__int128` certification, and unmodified upstream checkers, and every numerical record was independently verified by the author via paired CPU/GPU parity and zero-CUDA NumPy cross-checks.
 
+*Affiliation Disclaimer:* This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
+
 ## Licensing
 
 - **Data, generator matrices, periodic codebooks, tables, and proof witnesses** (`data/`, `lean/`, `multishell_deeb/results/`, `nr16_bw16_proof/results/`, `SHA256SUMS.txt`): **CC0 1.0 Universal (Public Domain)** — see [`LICENSE-DATA-CC0`](LICENSE-DATA-CC0).
