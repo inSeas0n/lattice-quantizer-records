@@ -1,29 +1,6 @@
-\documentclass[10pt,twocolumn]{article}
+\documentclass[10pt,letterpaper]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[margin=0.70in,columnsep=0.24in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathtools}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{url}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
-\usepackage{balance}
-\emergencystretch=1.5em
-
-% Theorem environments
-\newtheorem{theorem}{Theorem}
-\newtheorem{corollary}{Corollary}
-\newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}
-\theoremstyle{definition}
-\newtheorem{definition}{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
+\usepackage{jdendres-report}
 
 % Notation macros
 \newcommand{\R}{\mathbb{R}}
@@ -41,22 +18,19 @@
 \newcommand{\ip}[2]{\langle #1, #2 \rangle}
 \newcommand{\lameff}{\lambda_{\mathrm{eff}}}
 
-\title{\vspace{-0.55cm}\LARGE\bfseries High-Dimensional Lattice and Periodic Vector Quantizers:\\
-Leech-Section Anisotropy, Formal Multi-Shell Local Optimality Proofs,\\
-and Nordstrom--Robinson Periodic Codebooks}
-
-\author{%
-  \textbf{Jordan D. Endres}\\
-  Independent Researcher \quad|\quad \texttt{\href{mailto:jdendres93@gmail.com}{jdendres93@gmail.com}} \quad|\quad ORCID: \href{https://orcid.org/0009-0007-1081-324X}{\texttt{0009-0007-1081-324X}}\\
-  \texttt{\href{https://github.com/inSeas0n/lattice-quantizer-records}{github.com/inSeas0n/lattice-quantizer-records}} \quad|\quad
-  DOI: \href{https://doi.org/10.5281/zenodo.25025975}{\texttt{10.5281/zenodo.25025975}}%
-}
-\date{Technical Report / Preprint Draft (v1.2.1) --- December 2026}
+\jdCategory{DISCRETE GEOMETRY \& QUANTIZATION REPORT}
+\jdVersion{v1.2.1}
+\jdDate{December 2026}
+\jdRunningTitle{High-Dimensional Lattice \& Periodic Quantizers: Leech Sections, Multi-Shell Deeb \& NR16}
+\jdTitle{High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section Anisotropy, Formal Multi-Shell Local Optimality Proofs, and Nordstrom--Robinson Periodic Codebooks}
+\jdRepo{https://github.com/inSeas0n/lattice-quantizer-records}{github.com/inSeas0n/lattice-quantizer-records}
+\jdDoi{https://doi.org/10.5281/zenodo.25025975}{10.5281/zenodo.25025975}
+\jdWeb{https://jordanendres.com/papers/lattice-quantizer-records}{jordanendres.com/papers/lattice-quantizer-records}
 
 \begin{document}
-\maketitle
+\jdMakeTitle
 
-\begin{abstract}
+\begin{jdabstract}
 We advance the theory, formal certification, and computational frontier of high-dimensional Euclidean vector quantizers across three complementary pillars, maintaining a strict epistemic boundary between zero-Monte-Carlo computer-assisted proofs and high-precision empirical Monte Carlo records.
 
 \textbf{First (Single-Lattice Frontier, $n{=}17\text{--}23$):} From exact enumeration of all $196{,}560$ minimal vectors of the Leech lattice $\Lambda_{24}$, we establish a Steiner $S(5,8,24)$/Schur anisotropy dichotomy governing the dual laminated cross-sections $\Lambda_n^*$: for $n \in \{17, 18, 19\}$, the minimal-shell second-moment tensor splits into $(n{-}16)\oplus 16$ distinct integer eigenspaces, yielding one-parameter $\SL(n,\R)$ octad-stretched quantizers $\Lambda_n^*(s^*)$ that strictly beat rigid $\Lambda_n^*$ by $26.7\sigma$--$198.9\sigma$ via Unimodular-Torus Paired Common Random Numbers (CRN), whereas for $n \in \{20, 21, 22, 23\}$ every shell forms a scalar $2$-design and all $\Aut(\Lambda_n^*)$-irreducible $\Sym_0^2$ blocks have strictly positive Riemannian Hessian curvature ($5.65\sigma$--$13.66\sigma$). Across $n{=}17\text{--}23$, these seven dual constructions improve upon 2022--2026 published lattice benchmarks by $109\sigma$--$1894\sigma$ and close $11.6\%$--$87.1\%$ of the remaining gap to the Conway--Sloane conjectured simplex lower bound; at $n{=}17$, our $268.4\mathrm{M}$-sample certification $G = 0.06811969 \pm 5.10\times 10^{-7}$ agrees with Erik Agrell's independent optimization ($0.06812020 \pm 5.5\times 10^{-7}\ [2\sigma]$, $z{=}-0.88$).
@@ -64,7 +38,13 @@ We advance the theory, formal certification, and computational frontier of high-
 \textbf{Second (Zero-MC Formal Local Optimality Proofs, Track~1A):} Generalizing Deeb's Hessian criterion and the \texttt{6/clank-lab} Lean~4 framework to \emph{Multi-Shell Reverse Facet Stratification}, we formalize a multi-shell local-optimality endpoint in Lean~4.36.0 (\texttt{0 sorry}, standard axioms only) that eliminates any external covering-radius hypothesis. Pairing this kernel-checked theorem with unmodified 400-bit Arb Dirichlet-series upper bounds and 160-bit Arb facet-survival bounds yields zero-Monte-Carlo strict local-optimality proofs for primal $\Lambda_{22}$ (margin $\ge +3.1356\%$) and our world-record duals $\Lambda_{23}^*$ ($\lameff \ge 3.4536779$, margin $\ge +1.5370\%$) and $\Lambda_{22}^*$ ($\lameff \ge 3.1046512$, margin $\ge +0.7339\%$).
 
 \textbf{Third (Multi-Coset Periodic Non-Lattice Quantizers \& Zero-MC Proofs $G(\mathrm{NR}_{16}) < G(BW_{16})$ and $G(D_7^+) < G(E_7^*)$, Track~1B, $n{=}7, 9\text{--}20$):} Using an exact FP64 GPU/CPU $K$-coset Schnorr--Euchner CVP engine, we show that classical sphere-packing non-lattices ($P_{10c}, P_{11a}, P_{12a}, P_{13a}$) fail as quantizers ($+65\sigma$--$+116\sigma$ worse than lattice SOTA), whereas Swapped-Glue $D_a \times D_b$, $\F_4$-MDS coded products, and stabilizer-compressed Nordstrom--Robinson Construction~A codebooks strictly beat single-lattice SOTA in \emph{ten} dimensions $n{=}7, 9\text{--}17$---including eight new dimensions $n{=}10\text{--}17$. Most notably, $\mathrm{NR}_{16} = (2\Z^{16} + N_{16})/\sqrt{2}$ achieves $G = 0.0680779 \pm 1.52\times 10^{-6}$, beating $BW_{16}$ ($0.068297622$) by $-144.7\sigma$ (independently confirmed by zero-CUDA, zero-CVP NumPy torus sampling), and two- and three-layer $\mathrm{NR}_{17}$ stackings beat our own parametric $\Lambda_{17}^*(s^*)$ by $-17.4\sigma$ and $-18.9\sigma$. Crucially, we establish two \textbf{zero-Monte-Carlo, zero-quadrature formal separation theorems}: in $n{=}16$, combining a closed-form 400-bit Arb Dawson--Sankoff lower bound $G(BW_{16}) \ge 68{,}124{,}209{,}041{,}980/10^{15} \approx 0.068124209$ with an exact-rational $\mathrm{AGL}(4,2)$ 5-orbit exhaustive \texttt{\_\_int128} Box-DS upper bound over $17{,}179{,}869{,}184$ boxes giving $G(\mathrm{NR}_{16}) \le 0.068106535$ and formal Lean~4.36.0 theorems proves $G(\mathrm{NR}_{16}) < G(BW_{16})$ (margin $> 1.767\times 10^{-5}$); in $n{=}7$, a \textbf{100\% pure-Lean~4.36.0 + Mathlib closed-form proof} (zero Arb, zero C++, zero discretization, \texttt{0 sorry}, standard axioms only) certifies $G(D_7^+) = 178{,}751/2{,}457{,}600 < 72{,}747{,}945{,}969/10^{12} < G(E_7^*)$ (margin $> 1.3977\times 10^{-5}$), pairing directly with Graham's Dec.~2026 Lean~4 local-optimality proof for $E_7^*$. Conversely, $BW_{16}$ and $\Lambda_{17\text{--}20}^*(s^*)$ exhibit $0/32$ locally unstable periodic coset-buckling directions at $K \in \{2,3\}$, demonstrating that local periodic stability fails to imply global lattice optimality by $n{=}16$.
-\end{abstract}
+\end{jdabstract}
+
+\jdkpistrip
+  {7 Lattice Recs}{$n=17..23$ (109--1894$\sigma$ SOTA)}
+  {10 Non-Lattice}{$n=7, 9..17$ (8 new dims)}
+  {Zero-MC Deeb}{$\Lambda_{22}, \Lambda_{23}^*, \Lambda_{22}^*$ local min}
+  {$\mathrm{NR}_{16} < BW_{16}$}{Lean 4 + Arb \& pure-Lean $D_7^+$}
 
 \section{Introduction}
 \label{sec:intro}
@@ -142,10 +122,11 @@ Relative differences $\Delta G = G(L_1) - G(L_0)$ along continuous deformations 
 \caption{Certified single-lattice quantizer records for $n{=}17\text{--}23$ (exact FP64 Schnorr--Euchner CVP with split-half Babai control variate; $n{=}17$ updated to $268.4\mathrm{M}$ samples). All seven canonical bases are archived in \texttt{data/matrices/} with exact SPLAG Table~6.1 primal determinants and Smith Normal Form invariants.}
 \label{tab:single-lattice}
 \footnotesize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}r l r c c c c r@{}}
 \toprule
-$n$ & Canonical Record & Samples & $G_{\mathrm{hat}} \pm 1\sigma$ & $2025/26$ SOTA~\cite{zhang2025deep,lyu2022construction} & CS85 LB~\cite{conway1985lower,agrell2023optimal} & Gap Closed & $\Delta G_{\mathrm{CRN}}$ vs Rigid ($z$) \\
+\jdheadrow \textsf{\textbf{$n$}} & \textsf{\textbf{Canonical Record}} & \textsf{\textbf{Samples}} & \textsf{\textbf{$G_{\mathrm{hat}} \pm 1\sigma$}} & \textsf{\textbf{$2025/26$ SOTA~\cite{zhang2025deep,lyu2022construction}}} & \textsf{\textbf{CS85 LB~\cite{conway1985lower,agrell2023optimal}}} & \textsf{\textbf{Gap Closed}} & \textsf{\textbf{$\Delta G_{\mathrm{CRN}}$ vs Rigid ($z$)}} \\
 \midrule
 17 & $\Lambda_{17}^*(s^*{=}1.08691)$ & $268.4\mathrm{M}$ & $0.06811969 \pm 5.10\mathrm{e}{-7}$ & $0.0682308$ & $0.0672706$ & $11.6\%$ & $-1.846\mathrm{e}{-5}$ ($198.9\sigma$) \\
 18 & $\Lambda_{18}^*(s^*{=}1.03420)$ & $67.1\mathrm{M}$  & $0.06785880 \pm 9.80\mathrm{e}{-7}$ & $0.0680000$ & $0.0669787$ & $13.8\%$ & $-4.308\mathrm{e}{-6}$ ($59.3\sigma$) \\
@@ -156,6 +137,7 @@ $n$ & Canonical Record & Samples & $G_{\mathrm{hat}} \pm 1\sigma$ & $2025/26$ SO
 23 & Rigid $\Lambda_{23}^*$          & $16.8\mathrm{M}$  & $0.06622712 \pm 1.53\mathrm{e}{-6}$ & $0.0691200$ & $0.0658002$ & $87.1\%$ & \textbf{Proved local min (\S\ref{sec:track1a})} \\
 \bottomrule
 \end{tabular}
+}
 \end{table*}
 
 \subsection{High-Precision Frontier, $s^*$ Brackets, Non-Leech Audit, and Irrep Curvature}
@@ -208,7 +190,7 @@ Then every $\mathbf{v} \in S_k$ automatically belongs to the Voronoi-relevant se
 then $L$ is a strict local minimum of $G$ on the moduli space $\SL(n,\R)/\mathrm{SO}(n)$.
 \end{theorem}
 
-We formalized Theorem~\ref{thm:multishell-deeb} in \texttt{multishell\_deeb/\allowbreak lean/\allowbreak LatticeQuantizer/\allowbreak MultiShell.lean} atop \texttt{6/clank-lab@e3934ac3} in Lean~4.36.0 ($18{,}299$ Lake build jobs, \texttt{0 sorry}). Eight new theorems---\texttt{sum\_hJ\_le\_\allowbreak multishell}, \texttt{faceArea\_eq\_\allowbreak of\_word}, \texttt{coneVol\_sum\_eq\_\allowbreak of\_transitive}, \texttt{mem\_Z0\_of\_\allowbreak faceArea\_pos}, \texttt{sum\_coneVol\_\allowbreak filter\_Z0}, \texttt{c\_lt\_of\_eq3\_\allowbreak multishell}, \texttt{five\_of\_seven\_\allowbreak eff}, and \texttt{certificate\_endpoint\_\allowbreak int\_multishell}---are audited by \texttt{MultiShellAxioms.lean} to depend strictly on the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}. A companion negative control \texttt{MultiShellNeg.lean} verifies that dropping pairwise shell disjointness is rejected by the kernel.
+We formalized Theorem~\ref{thm:multishell-deeb} in \texttt{multishell\_deeb/\allowbreak lean/\allowbreak LatticeQuantizer/\allowbreak MultiShell.lean} atop \texttt{6/clank-lab@\allowbreak e3934ac3} in Lean~4.36.0 ($18{,}299$ Lake build jobs, \texttt{0 sorry}). Eight new theorems---\texttt{sum\_hJ\_\allowbreak le\_\allowbreak multishell}, \texttt{faceArea\_\allowbreak eq\_\allowbreak of\_word}, \texttt{coneVol\_\allowbreak sum\_eq\_\allowbreak of\_transitive}, \texttt{mem\_Z0\_\allowbreak of\_\allowbreak faceArea\_pos}, \texttt{sum\_\allowbreak coneVol\_\allowbreak filter\_Z0}, \texttt{c\_lt\_of\_\allowbreak eq3\_\allowbreak multishell}, \texttt{five\_of\_\allowbreak seven\_\allowbreak eff}, and \texttt{certificate\_\allowbreak endpoint\_\allowbreak int\_\allowbreak multishell}---are audited by \texttt{MultiShell\allowbreak Axioms.lean} to depend strictly on the standard Lean axioms \texttt{[propext, Classical.\allowbreak choice, Quot.sound]}. A companion negative control \texttt{MultiShell\allowbreak Neg.lean} verifies that dropping pairwise shell disjointness is rejected by the kernel.
 
 \subsection{Zero-MC Arb Reverse Facet Stratification}
 To certify $\theta_k$ with zero Monte Carlo and zero external covering-radius theorems, fix a seed vector $\mathbf{v} \in S_k$ of squared norm $r = \norm{\mathbf{v}}_2^2$ and consider the $(n{-}1)$-dimensional bisecting hyperplane $H_{\mathbf{v}} = \{\frac{1}{2}\mathbf{v} + \mathbf{y} : \mathbf{y} \perp \mathbf{v}\}$. A point $\mathbf{y} \in H_{\mathbf{v}}$ lies inside the facet $F_{\mathbf{v}}$ iff every other lattice vector $\mathbf{w} \in L \setminus \{\mathbf{0}, \mathbf{v}\}$ satisfies the half-space cut
@@ -235,15 +217,17 @@ We bound $P_{\mathrm{cut}}(\rho)$ rigorously in 160-bit \texttt{python-flint} Ar
 \label{tab:track1a}
 \footnotesize
 \setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l l r r c c c c@{}}
 \toprule
-Lattice & Mode & Cutoff $B$ & Enum.\ Vecs & Pure-DS $\overline{G}_{\mathrm{ub}}$ & Certified $\lameff$ & Deeb $\mathrm{RHS}_{\mathrm{lb}}$ & Margin LB \\
+\jdheadrow \textsf{\textbf{Lattice}} & \textsf{\textbf{Mode}} & \textsf{\textbf{Cutoff $B$}} & \textsf{\textbf{Enum.\ Vecs}} & \textsf{\textbf{Pure-DS $\overline{G}_{\mathrm{ub}}$}} & \textsf{\textbf{Certified $\lameff$}} & \textsf{\textbf{Deeb $\mathrm{RHS}_{\mathrm{lb}}$}} & \textsf{\textbf{Margin LB}} \\
 \midrule
 $\Lambda_{22}$ (primal) & Single-shell (\texttt{check\_local} ACCEPT) & $11$ & $520{,}800{,}918$ & $\le 0.0690322$ & $4.0000000$ & $\ge 0.0711967$ & $\mathbf{\ge +3.1356\%}$ \\
 $\Lambda_{23}^*$ (dual) & Multi-shell Reverse Facet Strat.            & $35$ & $372{,}681{,}514$ & $\le 0.0692437$ & $\ge 3.4536779$ & $\ge 0.0703080$ & $\mathbf{\ge +1.5370\%}$ \\
 $\Lambda_{22}^*$ (dual) & Multi-shell Reverse Facet Strat.            & $53$ & $541{,}307{,}388$ & $\le 0.0687614$ & $\ge 3.1046512$ & $\ge 0.0692660$ & $\mathbf{\ge +0.7339\%}$ \\
 \bottomrule
 \end{tabular}
+}
 \end{table*}
 
 \subsection{Certified Local Optimality Results and Trust Boundary}
@@ -274,10 +258,10 @@ which vanishes iff $\mathcal{P} - \mathbf{t}_0$ is a lattice. Every saved champi
 A natural starting conjecture is that the famous non-lattice sphere packings beating all lattices in dimensions $n{=}10\text{--}13$---Best's $P_{10c}$ ($K{=}40$, kissing~$372$)~\cite{best1980binary}, shortened Julin $P_{11a}$ ($K{=}72$, kissing~$566$)~\cite{julin1965two}, Julin $P_{12a}$ ($K{=}72$, kissing~$840$), and Leech--Sloane $P_{13a}$ ($K{=}72$, kissing~$1130$)~\cite{conway1999splag}---might also beat single-lattice quantizers. Exact $4.19\mathrm{M}$-sample GPU CVP evaluation decisively refutes this conjecture:
 \begin{center}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{8.0pt}
 \begin{tabular}{@{}l c l@{}}
 \toprule
-Code & $G_{\mathrm{hat}} \pm 1\sigma$ & Gap above Lattice SOTA \\
+\jdheadrow \textsf{\textbf{Code}} & \textsf{\textbf{$G_{\mathrm{hat}} \pm 1\sigma$}} & \textsf{\textbf{Gap above Lattice SOTA}} \\
 \midrule
 $P_{10c}$ & $0.0714480 \pm 6.91\mathrm{e}{-6}$ & $+91.8\sigma$ above $D_{10}^+$ \\
 $P_{11a}$ & $0.0711893 \pm 6.55\mathrm{e}{-6}$ & $+116.5\sigma$ above $A_{11}^3$ \\
@@ -301,10 +285,11 @@ To achieve low NSM without deep holes, we require \emph{nearly equal-volume, hig
 \caption{Track~1B multi-coset periodic non-lattice quantizer frontier across $n{=}7, 9\text{--}20$ ($134.2\mathrm{M}$ samples for $n{=}7,9$; $33.55\mathrm{M}$ for $n{=}10\text{--}17$; $8.39\mathrm{M}$ for $n{=}18\text{--}20$). Ten dimensions ($n{=}7, 9\text{--}17$, including eight new dimensions $n{=}10\text{--}17$) strictly beat single-lattice SOTA; all champions are saved in \texttt{data/periodic/candidates/} with exact covolume $\det(L)/K = 1 \pm 2\times 10^{-15}$.}
 \label{tab:track1b}
 \footnotesize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}r l l r c c r c@{}}
 \toprule
-$n$ & Single-Lattice SOTA ($G_{\mathrm{SOTA}}$) & Non-Lattice Champion & $K$ & $G_{\mathrm{hat}} \pm 1\sigma$ & $\Delta G$ vs SOTA & $z$-score & Status \\
+\jdheadrow \textsf{\textbf{$n$}} & \textsf{\textbf{Single-Lattice SOTA ($G_{\mathrm{SOTA}}$)}} & \textsf{\textbf{Non-Lattice Champion}} & \textsf{\textbf{$K$}} & \textsf{\textbf{$G_{\mathrm{hat}} \pm 1\sigma$}} & \textsf{\textbf{$\Delta G$ vs SOTA}} & \textsf{\textbf{$z$-score}} & \textsf{\textbf{Status}} \\
 \midrule
 7  & $E_7^*$ ($0.0731160$)~\cite{conway1984quantizing} & \texttt{D7\_plus\_canonical} & 2 & $0.0727342 \pm 1.54\mathrm{e}{-6}$ & $-0.0003818$ & $-207.6\sigma$ & Beats (AE98) \\
 9  & $\mathrm{AE}_9$ ($0.0716226$)~\cite{agrell2023optimal} & \texttt{D9\_plus\_canonical} & 2 & $0.0711044 \pm 1.24\mathrm{e}{-6}$ & $-0.0005182$ & $-418.6\sigma$ & Beats (AE98) \\
@@ -322,6 +307,7 @@ $n$ & Single-Lattice SOTA ($G_{\mathrm{SOTA}}$) & Non-Lattice Champion & $K$ & $
 20 & Rigid $\Lambda_{20}^*$ ($0.0672507$)$^\ddagger$ [Table~\ref{tab:single-lattice}] & \texttt{L19star\_ABC\_h072} & 3 & $0.0674824 \pm 2.61\mathrm{e}{-6}$ & $+0.0002317$ & $+79.8\sigma$ & SOTA held \\
 \bottomrule
 \end{tabular}
+}
 \par\vspace{3pt}
 \begin{minipage}{\textwidth}
 \scriptsize\raggedright
@@ -364,7 +350,7 @@ Because all $2^{16}$ coordinate sign reflections preserve $\mathrm{NR}_{16}$, de
 \begin{equation}
   G(\mathrm{NR}_{16}) = \frac{1}{32}\!\left(\frac{4}{3} + \E_{\mathbf{b},\mathbf{u}}\!\left[\min_{\mathbf{w} \in \mathbf{b}\oplus N_{16}} \sum_{i : w_i = 1} u_i\right]\right).
 \end{equation}
-Exhaustive verification over all $322{,}560$ coordinate permutations of $\mathrm{AGL}(4,2) = 2^4 \rtimes A_8$ (\texttt{build\_nr16\_exact\_tables.py}) proves that the $65{,}536$ syndromes $\mathbf{b} \in \F_2^{16}$ ($2{,}048$ cosets of $\mathrm{RM}(1,4)$) partition under pure coordinate permutations into \emph{exactly five orbits} of sizes $256, 4{,}096, 30{,}720, 28{,}672, 1{,}792$ with stabilizers of orders $40{,}320, 2{,}520, 336, 360, 5{,}760$. On each uniform $L{=}4$ sub-box $Q_\sigma = \prod_{i=1}^{16} [\frac{\sigma_i}{4}, \frac{\sigma_i+1}{4}]$ ($\sigma \in \{0,1,2,3\}^{16}$), writing $u_i = (\sigma_i + z_i)/4$ and applying the simultaneous same-sign change of variables $z'_i = 1 - z_i$ for $w_{0,i} = 1$ (eliminating negative-overlap terms simultaneously across all contenders $\mathbf{w}_a$ against the box-mean winner $\mathbf{w}_0$) reduces every pairwise Irwin--Hall Box-DS integral over $Q{=}9$ exact rational intervals $u_q$ to a 1D piecewise-polynomial integral in $w = u + v$, evaluated exactly in \texttt{fractions.Fraction} (all $20$ single keys and $303$ pair keys, scaled by $2^{50}$ with $\mathrm{floor}$ on singles and $\mathrm{ceil}$ on pairs). Our standalone OpenMP C++20 verifier (\texttt{verify\_nr16\_l4\_exact.cpp}) checks all subgroup axioms and $N_{16}$ invariance at runtime, validates bit-exact $G$-invariant checksums against brute-force $L{=}2$ enumeration plus an $L{=}2$ negative control ($0.0683997 > 0.0681242$), and exhaustively certifies all $27{,}534{,}026$ canonical orbit representatives covering all $4 \times 4^{16} = 17{,}179{,}869{,}184$ boxes in pure \texttt{\_\_int128} integer arithmetic (zero floating-point operations, $4.1\mathrm{s}$ on $16$ threads), yielding Eq.~\eqref{eq:nr16-bw16-sep}.
+Exhaustive verification over all $322{,}560$ coordinate permutations of $\mathrm{AGL}(4,2) = 2^4 \rtimes A_8$ (\texttt{build\_nr16\_\allowbreak exact\_tables.py}) proves that the $65{,}536$ syndromes $\mathbf{b} \in \F_2^{16}$ ($2{,}048$ cosets of $\mathrm{RM}(1,4)$) partition under pure coordinate permutations into \emph{exactly five orbits} of sizes $256, 4{,}096, 30{,}720, 28{,}672, 1{,}792$ with stabilizers of orders $40{,}320, 2{,}520, 336, 360, 5{,}760$. On each uniform $L{=}4$ sub-box $Q_\sigma = \prod_{i=1}^{16} [\frac{\sigma_i}{4}, \frac{\sigma_i+1}{4}]$ ($\sigma \in \{0,1,2,3\}^{16}$), writing $u_i = (\sigma_i + z_i)/4$ and applying the simultaneous same-sign change of variables $z'_i = 1 - z_i$ for $w_{0,i} = 1$ (eliminating negative-overlap terms simultaneously across all contenders $\mathbf{w}_a$ against the box-mean winner $\mathbf{w}_0$) reduces every pairwise Irwin--Hall Box-DS integral over $Q{=}9$ exact rational intervals $u_q$ to a 1D piecewise-polynomial integral in $w = u + v$, evaluated exactly in \texttt{fractions.Fraction} (all $20$ single keys and $303$ pair keys, scaled by $2^{50}$ with $\mathrm{floor}$ on singles and $\mathrm{ceil}$ on pairs). Our standalone OpenMP C++20 verifier (\texttt{verify\_nr16\_\allowbreak l4\_exact.cpp}) checks all subgroup axioms and $N_{16}$ invariance at runtime, validates bit-exact $G$-invariant checksums against brute-force $L{=}2$ enumeration plus an $L{=}2$ negative control ($0.0683997 > 0.0681242$), and exhaustively certifies all $27{,}534{,}026$ canonical orbit representatives covering all $4 \times 4^{16} = 17{,}179{,}869{,}184$ boxes in pure \texttt{\_\_int128} integer arithmetic (zero floating-point operations, $4.1\mathrm{s}$ on $16$ threads), yielding Eq.~\eqref{eq:nr16-bw16-sep}.
 
 \noindent\textbf{Lean~4.36.0 Formalization \& Epistemic Scope.}
 We machine-check both the measure-theoretic foundations and exact certificate arithmetic in Lean~4.36.0 (\texttt{0 sorry}, standard axioms only): \texttt{multishell\_deeb/\allowbreak lean/\allowbreak LatticeQuantizer/\allowbreak NR16VsBW16.lean} (Mathlib, audited by \texttt{NR16VsBW16Axioms.lean} and negative control \texttt{NR16VsBW16Neg.lean}) proves general finite-measure Dawson--Sankoff (\texttt{dawson\_sankoff\_measure}), exact sign-flip and $1/12$ base integration, simultaneous same-sign reduction, exact-$r^{16}$ monotone subinterval integration, and the strict endpoint \texttt{nr16\_lt\_bw16\_\allowbreak certified\_endpoint}; standalone pure \texttt{Init}-only \texttt{lean/\allowbreak NR16SeparationCert.lean} (zero Mathlib, $<1\mathrm{s}$, negative control \texttt{NR16SeparationCert\_\allowbreak Neg.lean}) proves 13 theorems including integer floor/ceil Dawson--Sankoff soundness, exact combinatorial conservation, and exact cross-multiplied strict separation. Independently, raw Construction~A Monte Carlo ($1\mathrm{M}$ samples, \texttt{assemble\_and\_audit\_\allowbreak certificate.py}) confirms $0.0680780 < 0.0681065 < 0.0681242$ and per-orbit $\mathrm{MC}_i < M_{\mathrm{ub},i}$ on all orbits $1\text{--}4$. \emph{Scope:} Theorem~\ref{thm:nr16-lt-bw16} proves $G(\mathrm{NR}_{16}) < G(BW_{16})$ unconditionally without Monte Carlo; concluding $G(\mathrm{NR}_{16}) < \inf_{\Lambda \in \mathcal{L}_{16}} G(\Lambda)$ across \emph{all} $16$D lattices additionally depends on the open conjecture that $BW_{16}$ is globally optimal among $16$D lattices.
@@ -414,8 +400,9 @@ All generator matrices, compressed periodic codebooks (\texttt{.npz}), Lean~4.36
 
 \paragraph{AI Assistance Disclosure.} Code drafting, Lean~4 proof structuring, and manuscript editing were assisted by \textbf{Gemini~4 Neon~xHigh}. Every formal theorem was machine-checked in the Lean~4.36.0 kernel (\texttt{0 sorry}, standard axioms only), every zero-MC bound was verified via arbitrary-precision Arb ball arithmetic, exact rational/\texttt{\_\_int128} certification, and unmodified upstream checkers, and every numerical record was independently verified by the author via paired CPU/GPU parity and zero-CUDA NumPy cross-checks.
 
-\balance
+{\small
 \bibliographystyle{plain}
 \bibliography{references}
+}
 
 \end{document}
