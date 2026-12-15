@@ -2,11 +2,11 @@
 
 This directory contains the complete, self-contained, zero-Monte-Carlo, zero-numerical-quadrature computer-assisted proof that the 16-dimensional Nordstrom–Robinson Construction A periodic non-lattice quantizer $`\mathrm{NR}_{16} = (2\mathbb{Z}^{16} + N_{16}) / \sqrt{2}`$ achieves strictly lower normalized second moment than the 16-dimensional Barnes–Wall lattice $BW_{16}$:
 
-$$
+```math
 G(\mathrm{NR}_{16}) \;\le\; \frac{32{,}375{,}733{,}944{,}221{,}123{,}722{,}977{,}393{,}896}{475{,}368{,}975{,}085{,}586{,}025{,}561{,}263{,}702{,}016} \;=\; 0.068106535430488
 \;<\;
 0.068124209041980 \;=\; \frac{68{,}124{,}209{,}041{,}980}{10^{15}} \;\le\; G(BW_{16}),
-$$
+```
 
 with certified strict separation margin $> 1.76736 \times 10^{-5}$.
 
@@ -15,7 +15,7 @@ with certified strict separation margin $> 1.76736 \times 10^{-5}$.
 ## Proof Architecture
 
 ### Half A — Zero-Quadrature 400-Bit Arb Lower Bound on $G(BW_{16})$ (`certify_bw16_lb_arb.py`)
-1. Constructs $BW_{16} = 4\mathbb{Z}^{16} + 2\,\mathrm{RM}(3,4) + \mathrm{RM}(1,4)$ explicitly via exact integer Hermite Normal Form, verifies Bareiss exact determinant $\det(BW_{16}) = 4096 = 2^{12}$, enumerates all `4,320` minimal vectors of squared norm `8`, and verifies the exact uniform pairwise inner-product histogram `{-8: 1, -4: 280, -2: 1024, 0: 1710, 2: 1024, 4: 280, 8: 1}` on **all 4,320** minimal vectors (`4320 * 4319 / 2 = 9,329,040` unordered pairs).
+1. Constructs $`BW_{16} = 4\mathbb{Z}^{16} + 2\,\mathrm{RM}(3,4) + \mathrm{RM}(1,4)`$ explicitly via exact integer Hermite Normal Form, verifies Bareiss exact determinant $\det(BW_{16}) = 4096 = 2^{12}$, enumerates all `4,320` minimal vectors of squared norm `8`, and verifies the exact uniform pairwise inner-product histogram `{-8: 1, -4: 280, -2: 1024, 0: 1710, 2: 1024, 4: 280, 8: 1}` on **all 4,320** minimal vectors (`4320 * 4319 / 2 = 9,329,040` unordered pairs).
 2. Evaluates the 16D spherical-ball cap measure $\mathrm{cap}_1(c)$ and pairwise cap intersection $\mathrm{cap}_2(c, \rho)$ in closed form via exact trigonometric antiderivatives and degree-15 polynomials in 120-decimal-digit (`~400-bit`) `python-flint` Arb ball arithmetic (**zero numerical quadrature**), cross-checked against independent Simpson quadrature (`max_err_cap1 = 1.39e-14`, `max_err_cap2 = 1.90e-11`).
 3. Applies the Dawson–Sankoff union lower bound on $`P_{\mathrm{ball}}(r)`$ and the exact $`r^{16}`$ monotone subinterval integral lower bound across `M = 16,000` rational subintervals of $`[h, r_{\max}]`$ (`r_max = 1.15`), asserting strict non-straddling ball endpoints (`c.upper() < c_max.lower()`, `x_root.lower() > c.upper()`), yielding $`G(BW_{16}) \ge 68{,}124{,}209{,}041{,}980 / 10^{15}`$ (ball radius `1.202e-117`) in `~4 s`.
 4. Runs a failing negative control verifying that inflating $S_2$ by `1.05x` drops the certified bound to `0.0680799 < 0.06810`.

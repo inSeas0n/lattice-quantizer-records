@@ -26,7 +26,7 @@
   - Classical sphere-packing non-lattices fail as quantizers (`P10c` `+91.8σ`, `P11a` `+116.5σ`, `P12a` `+100.2σ`, `P13a` `+65.2σ`).
   - Swapped-Glue $D_a \times D_b$ (`D5xD5_P4s_opt` `-107.3σ` in $n = 10$; `D6xD5_P4s_opt` `-57.4σ` in $n = 11$) and $\mathbb{F}_4$-MDS $[4,2,3]_4$ coded products (`D3x4_mds423_sw1` `-101.9σ` in $n = 12$; `D4_D3x3_mds423_sw4` `-100.5σ` in $n = 13$).
   - Stabilizer-compressed Nordstrom–Robinson Construction A (`K = 8` over $L_{\mathrm{RM}(1,4)}$): `NR14_ps128_d5_opt` (`-122.3σ`), `NR15_short128_d6` (`-186.4σ`), **`NR16_256_d6` (`0.0680779 ± 1.52e-6`, `-144.7σ` below $BW_{16}$, independently confirmed with zero CUDA and zero CVP via brute-force NumPy torus sampling `0.0680712 ± 2.54e-5`)**, and two-/three-layer **`NR17_2L_h110` (`0.0680924`, `-17.4σ`) / `NR17_3L_h110` (`0.0680899`, `-18.9σ`)** beating our own `Parametric Lambda_17*(s*)`.
-- **Local Periodic Stability Audit (`n = 16..20`):** `0/32` locally unstable coset-buckling directions at $K \in \{2, 3\}$ everywhere, establishing that local lattice optimality + local periodic stability fail to imply global lattice optimality by $n = 16$.
+- **Local Periodic Stability Audit (`n = 16..20`):** `0/32` locally unstable coset-buckling directions at $`K \in \{2, 3\}`$ everywhere, establishing that local lattice optimality + local periodic stability fail to imply global lattice optimality by $n = 16$.
 
 ### 4. Single-Lattice `v1.2.0` Precision & Curvature Audits (`data/`)
 - **`n = 17` 268.4M-Sample Certification:** `0.06811969 ± 5.10e-7` ($\chi^2/\mathrm{dof} = 0.593$), agreeing with Erik Agrell's independent optimization (`0.06812020 ± 5.5e-7 [2σ]`, $z = -0.88$).
