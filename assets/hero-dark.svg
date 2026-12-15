@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="lq-hero-dark-t lq-hero-dark-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 418" width="900" height="418" role="img" aria-labelledby="lq-hero-dark-t lq-hero-dark-d">
   <title id="lq-hero-dark-t">Lattice &amp; Periodic Vector Quantizers</title>
   <desc id="lq-hero-dark-d">n = 17..23 Duals · Multi-Shell Deeb Proofs · Zero-MC G(NR16) &lt; G(BW16) &amp; Pure-Lean G(D7+) &lt; G(E7*)</desc>
   <defs>
@@ -12,7 +12,7 @@
       <stop offset="100%" stop-color="#79C7FF"/>
     </linearGradient>
     <clipPath id="lq-hero-dark-card-clip">
-      <rect x="8" y="8" width="1184" height="224" rx="18"/>
+      <rect x="8" y="8" width="884" height="402" rx="20"/>
     </clipPath>
     <radialGradient id="lq-hero-dark-glow" cx="50%" cy="0%" r="72%">
       <stop offset="0%" stop-color="#FFD22E" stop-opacity="0.16"/>
@@ -29,71 +29,64 @@
       <stop offset="100%" stop-color="#4C96FF" stop-opacity="0.22"/>
     </linearGradient>
   </defs>
-  <rect x="8" y="8" width="1184" height="224" rx="18" fill="#141619" stroke="#2C313C" stroke-width="1.2"/>
+  <rect x="8" y="8" width="884" height="402" rx="20" fill="#141619" stroke="#2C313C" stroke-width="1.2"/>
   <g clip-path="url(#lq-hero-dark-card-clip)">
-    <rect x="8" y="8" width="1184" height="224" fill="url(#lq-hero-dark-glow)"/>
-    <rect x="8" y="8" width="1184" height="4" fill="url(#lq-hero-dark-crown)"/>
+    <rect x="8" y="8" width="884" height="402" fill="url(#lq-hero-dark-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#lq-hero-dark-crown)"/>
   </g>
   <g>
-    <circle cx="104.0" cy="122.0" r="68.0" fill="url(#lq-hero-dark-emb-bg)" stroke="#6B561B" stroke-width="2.5"/>
-    <polygon points="166.1,132.8 146.1,143.5 126.1,132.8 126.1,111.2 146.1,100.5 166.1,111.2" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
-    <circle cx="146.1" cy="122.0" r="3.2" fill="#8EBCFF" opacity="0.8"/>
-    <polygon points="145.0,165.8 125.1,176.6 105.1,165.8 105.1,144.3 125.1,133.5 145.0,144.3" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
-    <circle cx="125.1" cy="155.1" r="3.2" fill="#8EBCFF" opacity="0.8"/>
-    <polygon points="102.9,165.8 82.9,176.6 63.0,165.8 63.0,144.3 82.9,133.5 102.9,144.3" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
-    <circle cx="82.9" cy="155.1" r="3.2" fill="#8EBCFF" opacity="0.8"/>
-    <polygon points="81.9,132.8 61.9,143.5 41.9,132.8 41.9,111.2 61.9,100.5 81.9,111.2" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
-    <circle cx="61.9" cy="122.0" r="3.2" fill="#8EBCFF" opacity="0.8"/>
-    <polygon points="102.9,99.7 82.9,110.5 63.0,99.7 63.0,78.2 82.9,67.4 102.9,78.2" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
-    <circle cx="82.9" cy="88.9" r="3.2" fill="#8EBCFF" opacity="0.8"/>
-    <polygon points="145.0,99.7 125.1,110.5 105.1,99.7 105.1,78.2 125.1,67.4 145.0,78.2" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
-    <circle cx="125.1" cy="88.9" r="3.2" fill="#8EBCFF" opacity="0.8"/>
-    <polygon points="130.1,135.2 104.0,148.4 77.9,135.2 77.9,108.8 104.0,95.6 130.1,108.8" fill="url(#lq-hero-dark-emb-cell)" stroke="#FFD22E" stroke-width="2.2"/>
-    <line x1="60.5" y1="122.0" x2="147.5" y2="122.0" stroke="#FFE074" stroke-width="2" stroke-dasharray="4 3"/>
-    <circle cx="60.5" cy="122.0" r="3.8" fill="#FFD22E"/>
-    <circle cx="147.5" cy="122.0" r="3.8" fill="#FFD22E"/>
-    <circle cx="104.0" cy="122.0" r="5.5" fill="#FFFFFF"/>
+    <circle cx="104.0" cy="112.0" r="66.0" fill="url(#lq-hero-dark-emb-bg)" stroke="#6B561B" stroke-width="2.5"/>
+    <polygon points="164.2,122.5 144.9,132.9 125.5,122.5 125.5,101.5 144.9,91.1 164.2,101.5" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="144.9" cy="112.0" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="143.8,154.6 124.4,165.0 105.1,154.6 105.1,133.6 124.4,123.2 143.8,133.6" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="124.4" cy="144.1" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="102.9,154.6 83.6,165.0 64.2,154.6 64.2,133.6 83.6,123.2 102.9,133.6" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="83.6" cy="144.1" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="82.5,122.5 63.1,132.9 43.8,122.5 43.8,101.5 63.1,91.1 82.5,101.5" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="63.1" cy="112.0" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="102.9,90.4 83.6,100.8 64.2,90.4 64.2,69.4 83.6,59.0 102.9,69.4" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="83.6" cy="79.9" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="143.8,90.4 124.4,100.8 105.1,90.4 105.1,69.4 124.4,59.0 143.8,69.4" fill="none" stroke="#8F97A6" stroke-width="1.2" opacity="0.45"/>
+    <circle cx="124.4" cy="79.9" r="3.2" fill="#8EBCFF" opacity="0.8"/>
+    <polygon points="129.3,124.8 104.0,137.7 78.7,124.8 78.7,99.2 104.0,86.3 129.3,99.2" fill="url(#lq-hero-dark-emb-cell)" stroke="#FFD22E" stroke-width="2.2"/>
+    <line x1="61.8" y1="112.0" x2="146.2" y2="112.0" stroke="#FFE074" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="61.8" cy="112.0" r="3.8" fill="#FFD22E"/>
+    <circle cx="146.2" cy="112.0" r="3.8" fill="#FFD22E"/>
+    <circle cx="104.0" cy="112.0" r="5.5" fill="#FFFFFF"/>
   </g>
-  <g transform="translate(214.0,42.0)">
-    <path d="M 0 -6.5 A 6.5 6.5 0 0 1 6.5 0" fill="none" stroke="#4285F4" stroke-width="2.7"/>
-    <path d="M 6.5 0 A 6.5 6.5 0 0 1 0 6.5" fill="none" stroke="#EA4335" stroke-width="2.7"/>
-    <path d="M 0 6.5 A 6.5 6.5 0 0 1 -6.5 0" fill="none" stroke="#FBBC04" stroke-width="2.7"/>
-    <path d="M -6.5 0 A 6.5 6.5 0 0 1 0 -6.5" fill="none" stroke="#34A853" stroke-width="2.7"/>
-    <circle cx="0" cy="0" r="3.0" fill="#141619"/>
+  <g transform="translate(208.0,50.0)">
+    <path d="M 0 -8.0 A 8.0 8.0 0 0 1 8.0 0" fill="none" stroke="#4285F4" stroke-width="3.4"/>
+    <path d="M 8.0 0 A 8.0 8.0 0 0 1 0 8.0" fill="none" stroke="#EA4335" stroke-width="3.4"/>
+    <path d="M 0 8.0 A 8.0 8.0 0 0 1 -8.0 0" fill="none" stroke="#FBBC04" stroke-width="3.4"/>
+    <path d="M -8.0 0 A 8.0 8.0 0 0 1 0 -8.0" fill="none" stroke="#34A853" stroke-width="3.4"/>
+    <circle cx="0" cy="0" r="3.7" fill="#141619"/>
   </g>
-  <text x="230" y="46.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.95" fill="#FFE074">ZERO-MC LEAN 4 PROOFS + FP64 CVP FRONTIER · v1.2.1</text>
-  <text x="204" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5" fill="#F0F2F5">Lattice &amp; Periodic Vector Quantizers</text>
-  <text x="204" y="116" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#C7CDD6">n = 17..23 Duals · Multi-Shell Deeb Proofs · Zero-MC G(NR<tspan baseline-shift="sub" font-size="72%">16</tspan>) &lt; G(BW<tspan baseline-shift="sub" font-size="72%">16</tspan>) &amp; Pure-Lean G(D<tspan baseline-shift="sub" font-size="72%">7</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>) &lt; G(E<tspan baseline-shift="sub" font-size="72%">7</tspan>*)</text>
-  <g transform="translate(204.0,152.0)">
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#8D8BFF" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#8D8BFF"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">5 Zero-MC Proofs</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#BCB9FF">D<tspan baseline-shift="sub" font-size="72%">7</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>&lt;E<tspan baseline-shift="sub" font-size="72%">7</tspan>* · NR<tspan baseline-shift="sub" font-size="72%">16</tspan>&lt;BW<tspan baseline-shift="sub" font-size="72%">16</tspan> · 3 Deeb</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#424087" stroke-width="0.6" opacity="0.55"/>
+  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.2" font-weight="700" letter-spacing="0.7" fill="#FFE074">ZERO-MC LEAN 4 PROOFS + FP64 CVP FRONTIER · v1.2.1</text>
+  <text x="198" y="106" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="29.0" font-weight="800" letter-spacing="-0.6" fill="#F0F2F5">Lattice &amp; Periodic Vector Quantizers</text>
+  <text x="198" y="137" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.0" font-weight="500" fill="#C7CDD6">n = 17..23 Duals · Multi-Shell Deeb Proofs</text>
+  <text x="198" y="170" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.0" font-weight="500" fill="#C7CDD6">Zero-MC G(NR<tspan baseline-shift="sub" font-size="72%">16</tspan>) &lt; G(BW<tspan baseline-shift="sub" font-size="72%">16</tspan>) &amp; Pure-Lean G(D<tspan baseline-shift="sub" font-size="72%">7</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>) &lt; G(E<tspan baseline-shift="sub" font-size="72%">7</tspan>*)</text>
+  <g transform="translate(32.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#424087" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#8D8BFF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">5 Zero-MC Proofs</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#BCB9FF">D<tspan baseline-shift="sub" font-size="72%">7</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>&lt;E<tspan baseline-shift="sub" font-size="72%">7</tspan>* · NR<tspan baseline-shift="sub" font-size="72%">16</tspan>&lt;BW<tspan baseline-shift="sub" font-size="72%">16</tspan> · 3 Deeb</text>
   </g>
-  <g transform="translate(450.0,152.0)">
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#4C96FF" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#4C96FF"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">83 Lean 4 Proofs</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#8EBCFF">0 sorry · Mathlib + Init + Arb</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#2E4E80" stroke-width="0.6" opacity="0.55"/>
+  <g transform="translate(458.0,206.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#2E4E80" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#4C96FF"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">83 Lean 4 Proofs</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#8EBCFF">0 sorry · Mathlib + Init + Arb</text>
   </g>
-  <g transform="translate(696.0,152.0)">
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#FFD22E" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#FFD22E"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">7 Lattice Records</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#FFE074">n=17..23 FP64 · 268.4M n=17</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#6B561B" stroke-width="0.6" opacity="0.55"/>
+  <g transform="translate(32.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#6B561B" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#FFD22E"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">7 Lattice Records</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#FFE074">n=17..23 FP64 · 268.4M n=17</text>
   </g>
-  <g transform="translate(942.0,152.0)">
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
-    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#1CD173" opacity="0.9"/>
-    <circle cx="17" cy="19" r="4" fill="#1CD173"/>
-    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">10 Periodic Beats</text>
-    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#6FE8B0">n=7, 9..17 FP64 · NR<tspan baseline-shift="sub" font-size="72%">16</tspan> -144.7σ</text>
-    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#245E46" stroke-width="0.6" opacity="0.55"/>
+  <g transform="translate(458.0,304.0)">
+    <rect x="0" y="0" width="410" height="84" rx="14" fill="#1A1C20" stroke="#245E46" stroke-width="1.2"/>
+    <rect x="14" y="16" width="5" height="52" rx="2.5" fill="#1CD173"/>
+    <text x="32" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24.0" font-weight="800" fill="#F0F2F5">10 Periodic Beats</text>
+    <text x="32" y="66" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="600" fill="#6FE8B0">n=7, 9..17 FP64 · NR<tspan baseline-shift="sub" font-size="72%">16</tspan> -144.7σ</text>
   </g>
 </svg>
