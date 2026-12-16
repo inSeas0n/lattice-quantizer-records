@@ -21,6 +21,9 @@
 \jdCategory{DISCRETE GEOMETRY \& QUANTIZATION REPORT}
 \jdVersion{v1.2.1}
 \jdDate{December 2026}
+\jdVerify{Zero-MC Lean~4.36.0 + 400-bit Arb}
+\jdLicense{MIT / Apache-2.0 / CC0 / CC-BY-4.0}
+\jdMetric{7/7 Records ($n{=}17\text{--}23$) $\cdot$ $\mathrm{NR}_{16} < BW_{16}$}
 \jdRunningTitle{High-Dimensional Lattice \& Periodic Quantizers: Leech Sections, Multi-Shell Deeb \& NR16}
 \jdTitle{High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section Anisotropy, Formal Multi-Shell Local Optimality Proofs, and Nordstrom--Robinson Periodic Codebooks}
 \jdRepo{https://github.com/inSeas0n/lattice-quantizer-records}{github.com/inSeas0n/lattice-quantizer-records}
@@ -34,7 +37,7 @@
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\naturefullwidth]{assets/fig1_quantizer_hybrid.pdf}
-  \caption{\textbf{Voronoi polytope geometry, certified $n{=}17\text{--}23$ single-lattice records, and Track~1B multi-coset periodic frontier.} \textbf{a}, Precision-faceted matte-ceramic Voronoi cell $\mathrm{Vor}(\Lambda)$ nested inside cutaway frosted borosilicate Leech-section shells with luminous emerald and gold multi-coset $\mathrm{NR}_{16}$ ($K{=}8$ over $\mathrm{RM}(1,4)$) crystal centroids. \textbf{b}, Normalized second moment $G(\Lambda)$ across $n{=}17\text{--}23$ showing dual Leech records $\Lambda_n^*$ beating 2025/26 SOTA by $109\sigma$--$1894\sigma$ and closing up to $87.1\%$ of the Conway--Sloane simplex lower bound (CS85 LB). \textbf{c}, Track~1B periodic non-lattice improvement $\Delta G \times 10^4$ relative to single-lattice SOTA across $n{=}7, 9\text{--}20$, beating SOTA in ten dimensions including $\mathrm{NR}_{16}$ ($-144.7\sigma$) and $\mathrm{NR}_{17}$ ($-17.4\sigma$).}
+  \jdcaptiontwo{Voronoi polytope geometry, certified $n{=}17\text{--}23$ single-lattice records, and Track~1B multi-coset periodic frontier.}{\textbf{a}, Nano Banana~3 Voronoi polytope and Leech-shell studio plate transitioning left-to-right into the three-pillar pipeline (dual Leech sections, Multi-Shell Deeb 400-bit Arb + Lean~4.36.0 local-optimality proofs, and $K{=}8$ $\mathrm{NR}_{16}$ periodic coset codebooks). \textbf{b}, Normalized second moment $G(\Lambda)$ across $n{=}17\text{--}23$ showing dual Leech records $\Lambda_n^*$ beating 2025/26 SOTA by $109\sigma$--$1894\sigma$ and closing up to $87.1\%$ of the Conway--Sloane simplex lower bound (CS85). \textbf{c}, Track~1B periodic non-lattice improvement $\Delta G \times 10^4$ relative to single-lattice SOTA across $n{=}7, 9\text{--}20$, beating SOTA in ten dimensions including $\mathrm{NR}_{16}$ ($-144.7\sigma$) and $\mathrm{NR}_{17}$ ($-17.4\sigma$).}
   \label{fig:quantizer_hero}
 \end{figure*}
 
@@ -160,7 +163,7 @@ Deeb~\cite{deeb2026local} and the \texttt{6/clank-lab} Lean~4 formalization~\cit
 \end{equation}
 where $\lambda_1(L) = \min_{\mathbf{v} \in L \setminus \{0\}} \norm{\mathbf{v}}_2^2$ is the shortest squared norm. This single-shell inequality uses the trivial bound $\norm{\mathbf{v}}_2^2 \ge \lambda_1(L)$ on every Voronoi-relevant vector $\mathbf{v} \in Z_0(L)$ contributing to the facet cone decomposition $\vol(\Vor(L)) = \sum_{\mathbf{v} \in Z_0(L)} \vol(C_{\mathbf{v}})$.
 
-While Eq.~\eqref{eq:single-shell-deeb} suffices for primal $\Lambda_{22}$ ($\lambda_1 = 4$, $\det = 12$, missed in~\cite{graham2026clanklab}), it \emph{fails structurally} for our world-record duals $\Lambda_{23}^*$ and $\Lambda_{22}^*$: in unscaled coordinates where primal $\Lambda_n$ has $\lambda_1 = 4$, the dual $\Lambda_{23}^*$ has $\lambda_1 = 3$ (giving RHS $0.06107 < G(\Lambda_{23}^*) \approx 0.06623$), and $\Lambda_{22}^*$ has $\lambda_1 = 8/3$ (giving RHS $0.05950 < G(\Lambda_{22}^*) \approx 0.06660$). Yet geometrically, the minimal shell of $\Lambda_{23}^*$ ($4{,}600$ vectors of norm~$3$) carries only a small fraction of $\vol(\Vor(\Lambda_{23}^*))$, whereas the higher shells $r = 15/4$ ($94{,}208$ vectors) and $r = 4$ ($93{,}150$ vectors) carry the majority of the Voronoi cone volume!
+While Eq.~\eqref{eq:single-shell-deeb} suffices for primal $\Lambda_{22}$ ($\lambda_1 = 4$, $\det = 12$, missed in ref.~\citenum{graham2026clanklab}), it \emph{fails structurally} for our world-record duals $\Lambda_{23}^*$ and $\Lambda_{22}^*$: in unscaled coordinates where primal $\Lambda_n$ has $\lambda_1 = 4$, the dual $\Lambda_{23}^*$ has $\lambda_1 = 3$ (giving RHS $0.06107 < G(\Lambda_{23}^*) \approx 0.06623$), and $\Lambda_{22}^*$ has $\lambda_1 = 8/3$ (giving RHS $0.05950 < G(\Lambda_{22}^*) \approx 0.06660$). Yet geometrically, the minimal shell of $\Lambda_{23}^*$ ($4{,}600$ vectors of norm~$3$) carries only a small fraction of $\vol(\Vor(\Lambda_{23}^*))$, whereas the higher shells $r = 15/4$ ($94{,}208$ vectors) and $r = 4$ ($93{,}150$ vectors) carry the majority of the Voronoi cone volume!
 
 \subsection{The Multi-Shell Deeb Theorem (Formalized in Lean~4.36.0)}
 Let $\Vor(L)$ be partitioned into pyramids (cones)~\cite{conway1982voronoi} $C_{\mathbf{v}} = \mathrm{conv}(\{\mathbf{0}\} \cup F_{\mathbf{v}})$ over its Voronoi facets $F_{\mathbf{v}} = \Vor(L) \cap \{\mathbf{x} : \ip{\mathbf{x}}{\mathbf{v}} = \frac{1}{2}\norm{\mathbf{v}}_2^2\}$, with cone-volume fraction $\vartheta(\mathbf{v}) \coloneqq \vol(C_{\mathbf{v}})/\vol(\Vor(L))$.
@@ -233,7 +236,7 @@ All three lattices use deterministic, OS/BLAS-independent exact-rational Pure-De
 \begin{figure}[t]
   \centering
   \includegraphics[width=\naturecolwidth]{assets/fig2_quantizer_certs.pdf}
-  \caption{\textbf{Zero-Monte-Carlo local optimality and strict separation certificates.} \textbf{a}, Certified Lean~4 + Arb Deeb local-optimality margins for primal $\Lambda_{22}$ ($+3.14\%$) and duals $\Lambda_{23}^*$ ($+1.54\%$) and $\Lambda_{22}^*$ ($+0.73\%$), paired with exact-rational strict separation theorems $G(\mathrm{NR}_{16}) < G(BW_{16})$ and pure-Lean $G(D_7^+) < G(E_7^*)$.}
+  \jdsinglecaption{Zero-Monte-Carlo local optimality and strict separation certificates.}{\textbf{a}, Certified Lean~4 + Arb Deeb local-optimality margins for primal $\Lambda_{22}$ ($+3.14\%$) and duals $\Lambda_{23}^*$ ($+1.54\%$) and $\Lambda_{22}^*$ ($+0.73\%$), paired with exact-rational strict separation theorems $G(\mathrm{NR}_{16}) < G(BW_{16})$ and pure-Lean $G(D_7^+) < G(E_7^*)$.}
   \label{fig:quantizer_certs}
 \end{figure}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
@@ -403,6 +406,13 @@ Three high-leverage mathematical problems emerge directly from this work:
 \end{enumerate}
 
 \begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Zero-MC Proofs}{Lean~4.36.0 (\texttt{0 sorry}) + 400-bit/160-bit \texttt{python-flint} Arb + exhaustive \texttt{\_\_int128} C++20.}
+  \jdreportrow{Monte Carlo CVP}{Exact FP64 Schnorr--Euchner CVP + split-half Babai control variates (up to $134.2\mathrm{M}$ samples).}
+  \jdreportrow{Basis Integrity}{OS/BLAS-independent exact-rational Pure-DeepLLL bases with CI SHA-256 hashes.}
+  \jdreportrow{Trust Boundary}{Unmodified \texttt{6/clank-lab} checkers + pure-Lean $G(D_7^+) < G(E_7^*)$ kernel certificate.}
+\end{jdreportingcard}
+
 \natavail{Code, data, and formal artifact availability}{All generator matrices, compressed periodic codebooks (\texttt{.npz}), Lean~4.36.0 proof modules (\texttt{lean/\allowbreak LatticeQuantizerCRN.lean}, \texttt{lean/\allowbreak NR16SeparationCert.lean}, \texttt{lean/\allowbreak D7PlusSeparationCert.lean}, and \texttt{multishell\_deeb/\allowbreak lean/}, including \texttt{D7PlusVsE7Dual.lean}), 400-bit/160-bit Arb certificates, exhaustive \texttt{\_\_int128} C++20 and CUDA/C kernels (\texttt{nr16\_bw16\_proof/}, \texttt{multishell\_deeb/}, \texttt{cuda/}), and standalone CPU verification suites (\texttt{verify\_quantizers.py}, \texttt{pytest}) are archived at \url{https://github.com/inSeas0n/lattice-quantizer-records} (Concept DOI \href{https://doi.org/10.5281/zenodo.25025975}{\texttt{10.5281/zenodo.25025975}}~\cite{endres2026records}). Data, matrices, and proof witnesses are dedicated under \texttt{CC0-1.0}; original code is licensed under \texttt{MIT}; vendored \texttt{6/clank-lab} components in \texttt{multishell\_deeb/} preserve upstream \texttt{Apache-2.0}; and this manuscript is licensed under \texttt{CC-BY-4.0}.}
 
 \natavail{AI assistance and affiliation disclaimer}{Code drafting, Lean~4 proof structuring, and manuscript editing were assisted by \textbf{Gemini~4 Neon~xHigh}. Every formal theorem was machine-checked in the Lean~4.36.0 kernel (\texttt{0 sorry}, standard axioms only), every zero-MC bound was verified via arbitrary-precision Arb ball arithmetic, exact rational/\texttt{\_\_int128} certification, and unmodified upstream checkers, and every numerical record was independently verified by the author via paired CPU/GPU parity and zero-CUDA NumPy cross-checks. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. This manuscript is a self-published independent preprint; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
