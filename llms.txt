@@ -1,0 +1,29 @@
+# lattice-quantizer-records (v1.2.1) — Machine Discovery Card (llms.txt)
+# Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
+# Repo: https://github.com/inSeas0n/lattice-quantizer-records | Showcase: https://jordanendres.com/records#lattice-quantizers
+# Version DOI: https://doi.org/10.5281/zenodo.25100226 | Concept DOI: https://doi.org/10.5281/zenodo.25025975
+# Pillar: Pillar I (Discrete Geometry & Algebraic Frontiers) | Licenses: MIT, CC0-1.0, CC-BY-4.0
+# Epistemic Tiers: LEAN_KERNEL, ARB_RIGOROUS, FP64_MC_FRONTIER
+# Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.
+
+## Summary
+- Pitch: High-D lattice (n=17..23) & periodic quantizers + zero-MC NR16<BW16 and D7+<E7* proofs
+- Verified Headline: 17 quantizer SOTA (MC) + 0-MC NR16 & D7+ proofs
+- External Status: Pure-Lean G(D₇⁺)<G(E₇*) + Zero-MC G(NR₁₆)<G(BW₁₆) + Λ₂₂/Λ₂₃*/Λ₂₂* proofs · 7 lattice + 10 periodic SOTA
+
+## Commands
+- Primary Verify: `python3 verify_quantizers.py --samples 32 --periodic-samples 4 --check-sha256 && pytest tests/ -q`
+- Lean Kernel Check (leanprover/lean4:v4.36.0): `cd lean && lake build`
+
+## Key Paths
+- `verify_quantizers.py`
+- `multishell_deeb/`
+- `nr16_box_proof/`
+- `paper/main.tex`
+- `SHA256SUMS.txt`
+- Preprint PDF (14 pp): https://jordanendres.com/papers/lattice-quantizer-records.pdf
+
+## Constellation Links
+- Fleet Router: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/llms.txt
+- Fleet Graph JSON: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/catalog.json
+- Related Repos: https://github.com/inSeas0n/lattice-simd, https://github.com/inSeas0n/spherical-codes-records, https://github.com/inSeas0n/lattice-covering-records
