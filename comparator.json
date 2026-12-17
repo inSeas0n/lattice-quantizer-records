@@ -1,0 +1,69 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "LatticeQuantizer",
+  "theorem_names": [
+    "LatticeQuantizer.theoremB_spec",
+    "LatticeQuantizer.certificate_endpoint_int",
+    "LatticeQuantizer.thmA"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "lake_dir": "multishell_deeb/lean",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_file": "multishell_deeb/lean/Challenge.lean",
+  "comparator_hash": "5359371fff5476885b0e900ee767d8c0447df5495fdb549d4bdfd2a4a080a58b",
+  "file_sha256": {
+    "multishell_deeb/lean/Challenge.lean": "6035bdc05b55bdb1b6b3bb5988471620223ef6559d94f7c72020ece22e2c61b5",
+    "multishell_deeb/lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "multishell_deeb/lean/lakefile.toml": "825320f4678baf94c25fa6f6f7f00e5e15734a1c33a9ac1dbfc2d9d2341c5a35",
+    "multishell_deeb/lean/lake-manifest.json": "7006b7cd4d3542e2f33ca98f76ade3d25ca5d45f868195c1997e803fae5d11cc"
+  },
+  "additional_audited_endpoints": [
+    {
+      "declaration": "LatticeQuantizer.certificate_endpoint_int_multishell",
+      "module": "LatticeQuantizer.MultiShell",
+      "axioms_file": "multishell_deeb/lean/MultiShellAxioms.lean"
+    },
+    {
+      "declaration": "LatticeQuantizer.nr16_lt_bw16_certified_endpoint",
+      "module": "LatticeQuantizer.NR16VsBW16",
+      "axioms_file": "multishell_deeb/lean/NR16VsBW16Axioms.lean"
+    },
+    {
+      "declaration": "LatticeQuantizer.d7Plus_periodic_nsm_lt_e7Dual",
+      "module": "LatticeQuantizer.D7PlusVsE7Dual",
+      "axioms_file": "multishell_deeb/lean/D7PlusVsE7DualAxioms.lean"
+    },
+    {
+      "declaration": "LatticeQuantizer.d7Plus_lt_e7Dual_concrete",
+      "module": "LatticeQuantizer.D7PlusVsE7Dual",
+      "axioms_file": "multishell_deeb/lean/D7PlusVsE7DualAxioms.lean"
+    }
+  ],
+  "standalone_pure_init_certs": [
+    "lean/LatticeQuantizerCRN.lean",
+    "lean/NR16SeparationCert.lean",
+    "lean/D7PlusSeparationCert.lean"
+  ],
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0",
+      "ndjson-replay:mathlib_closure_skipped"
+    ],
+    "note": "Mathlib4 transitive closure exceeds 300 MB per theorem so NDJSON replay is skipped on multishell_deeb/lean (checked via lean-kernel-challenge); all 3 standalone Pure-Init certificates in lean/ replay cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo lattice-quantizer-records --paranoid --palomar-ready --pretty"
+  }
+}

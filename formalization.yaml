@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "High-Dimensional Lattice and Periodic Vector Quantizers: Multi-Shell Deeb Local Optimality & Zero-MC Separation Proofs"
+  description: >-
+    Lean 4 (v4.36.0) formalization uniting (1) the upstream single-shell Deeb local-optimality
+    criterion (Challenge.lean: theoremB_spec, certificate_endpoint_int, thmA), (2) the Track 1A
+    Multi-Shell Deeb local-optimality endpoint (MultiShell.lean) certifying strict local optimality
+    with zero Monte Carlo and zero external covering-radius hypotheses for primal Lambda_22 and
+    dual Leech cross-sections Lambda_23* and Lambda_22* when paired with 400-bit/160-bit Arb
+    certificates, (3) Track 1B zero-MC separation proofs G(NR_16) < G(BW_16) (NR16VsBW16.lean +
+    standalone Init-only NR16SeparationCert.lean) and 100% pure-Lean closed-form G(D_7^+) < G(E_7^*)
+    (D7PlusVsE7Dual.lean + standalone Init-only D7PlusSeparationCert.lean), and (4) standalone
+    Pure-Init CRN and Babai control-variate estimator certificates (lean/LatticeQuantizerCRN.lean).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "CC0-1.0 AND MIT AND Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.OC"
+    - "cs.IT"
+  msc2020:
+    - "11H31"
+    - "52C17"
+    - "94A29"
+    - "68V15"
+
+sources:
+  - title: "High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section Anisotropy, Formal Multi-Shell Local Optimality Proofs, and Nordstrom-Robinson Periodic Codebooks"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25100226"
+    type: "article"
+    location: "Sections 3, 4.5, and 4.6 (Theorems 1-3)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Concept DOI: https://doi.org/10.5281/zenodo.25025975; manuscript source at paper/main.tex."
+  - title: "Local optimality of lattice quantizers (6/clank-lab)"
+    authors:
+      - "P. Graham"
+    id: "https://github.com/6/clank-lab"
+    type: "original-proof"
+    location: "multishell_deeb/lean/Challenge.lean (Theorems 1-3, commit e3934ac3)"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      Vendored upstream single-shell Deeb Lean 4 formalization in multishell_deeb/lean/
+      (Apache-2.0, preserved verbatim in multishell_deeb/LICENSE_CLANK_LAB), extended with
+      MultiShell.lean, NR16VsBW16.lean, and D7PlusVsE7Dual.lean.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: "Pinned Mathlib4 commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842 in multishell_deeb/lean/lakefile.toml."
+  - id: "https://github.com/6/clank-lab"
+    relationship: "builds-on"
+    note: "Track 1A Multi-Shell Deeb and Track 1B Mathlib proofs extend LatticeQuantizer atop commit e3934ac3."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Lean 4.36.0 Lake build, #guard_msgs axiom audits, and agy-verify multi-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.36.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.36.0 theorems,
+    negative controls, and Arb/__int128 certificates were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 33 positive Lean 4.36.0 modules (429 positive theorems, 0 sorry) and 6 failing negative
+    controls across the Mathlib4 Lake project in multishell_deeb/lean/ (Challenge.lean,
+    LatticeQuantizer/{TheoremB,Certificate,ConeDecomp,ThmAProof,MultiShell,NR16VsBW16,D7PlusVsE7Dual}.lean)
+    and 3 standalone Pure-Init Lean 4.36.0 certificate modules in lean/
+    (LatticeQuantizerCRN.lean, NR16SeparationCert.lean, D7PlusSeparationCert.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  challenge_file: "multishell_deeb/lean/Challenge.lean"
+  verification_command: "cd multishell_deeb/lean && lake build && agy-verify publish-audit --repo lattice-quantizer-records --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "LatticeQuantizer.theoremB_spec"
+      file: "multishell_deeb/lean/LatticeQuantizer/TheoremB.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeQuantizer.certificate_endpoint_int"
+      file: "multishell_deeb/lean/LatticeQuantizer/Certificate.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeQuantizer.thmA"
+      file: "multishell_deeb/lean/LatticeQuantizer/ConeDecomp.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeQuantizer.certificate_endpoint_int_multishell"
+      file: "multishell_deeb/lean/LatticeQuantizer/MultiShell.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeQuantizer.nr16_lt_bw16_certified_endpoint"
+      file: "multishell_deeb/lean/LatticeQuantizer/NR16VsBW16.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeQuantizer.d7Plus_periodic_nsm_lt_e7Dual"
+      file: "multishell_deeb/lean/LatticeQuantizer/D7PlusVsE7Dual.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeQuantizer.d7Plus_lt_e7Dual_concrete"
+      file: "multishell_deeb/lean/LatticeQuantizer/D7PlusVsE7Dual.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Maintains strict epistemic separation between zero-Monte-Carlo mathematical proofs (formalized
+    here) and unbiased FP64 Monte Carlo empirical records in data/ (not claimed as Lean theorems).
+    Track 1A (certificate_endpoint_int_multishell) and Track 1B 16D separation
+    (nr16_lt_bw16_certified_endpoint) prove the analytic/measure-theoretic endpoints inside Lean
+    taking verified 400-bit/160-bit Arb and exhaustive __int128 rational certificates as hypotheses,
+    whereas the 7D separation G(D_7^+) < G(E_7^*) (D7PlusVsE7Dual.lean) is 100% pure-Lean
+    closed-form inside the kernel with zero external numerical or C++ dependencies. Global lattice
+    optimality of E_7^* in 7D and BW_16 in 16D remains open.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Lean 4.36.0 Lake build (18,303 jobs, 0 sorry), strict Challenge.lean
+    #guard_msgs axiom pinning, 6 failing negative controls, and agy-verify publish-audit
+    --paranoid --palomar-ready (lean-kernel-challenge on multishell_deeb/lean/Challenge.lean plus
+    independent 4-kernel NDJSON replay via leanchecker-paranoid, nanoda_bin, con-leche, and
+    con-ron across standalone Pure-Init Lean certificates).
+
+alignment:
+  namespace: "LatticeQuantizer"
+  statements:
+    - source: "Upstream Criterion (Theorem 1 / Deeb)"
+      lean: "LatticeQuantizer.theoremB_spec"
+      file: "multishell_deeb/lean/LatticeQuantizer/TheoremB.lean"
+      status: "Proved"
+    - source: "Upstream Certificate Endpoint (Theorem 2)"
+      lean: "LatticeQuantizer.certificate_endpoint_int"
+      file: "multishell_deeb/lean/LatticeQuantizer/Certificate.lean"
+      status: "Proved"
+    - source: "Upstream Second-Order Lower Bound (Theorem 3)"
+      lean: "LatticeQuantizer.thmA"
+      file: "multishell_deeb/lean/LatticeQuantizer/ConeDecomp.lean"
+      status: "Proved"
+    - source: "Paper Theorem 1 (Multi-Shell Deeb Local Optimality Endpoint)"
+      lean: "LatticeQuantizer.certificate_endpoint_int_multishell"
+      file: "multishell_deeb/lean/LatticeQuantizer/MultiShell.lean"
+      status: "Proved"
+    - source: "Paper Theorem 2 (Zero-MC Separation G(NR_16) < G(BW_16))"
+      lean: "LatticeQuantizer.nr16_lt_bw16_certified_endpoint"
+      file: "multishell_deeb/lean/LatticeQuantizer/NR16VsBW16.lean"
+      status: "Proved"
+    - source: "Paper Theorem 3 (Pure-Lean Closed-Form G(D_7^+) < G(E_7^*))"
+      lean: "LatticeQuantizer.d7Plus_periodic_nsm_lt_e7Dual"
+      file: "multishell_deeb/lean/LatticeQuantizer/D7PlusVsE7Dual.lean"
+      status: "Proved"
+    - source: "Paper Section 2.2 (Pure-Init CRN, Babai-CV & SL(n) Descent Certs)"
+      lean: "LatticeQuantizerCRN"
+      file: "lean/LatticeQuantizerCRN.lean"
+      status: "Proved"
