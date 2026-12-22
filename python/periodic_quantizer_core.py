@@ -95,13 +95,13 @@ LATTICE_SOTA_N7_20: dict[int, dict[str, Any]] = {
         "name": "Glued A7 x D5 x Z (param)",
         "G": 0.069697639,
         "sigma": 1e-9,
-        "source": "Pook-Kolb-Agrell-Allen (arXiv:2411.19250)",
+        "source": "Pook-Kolb-Agrell-Allen (IEEE TIT 2026, doc 11644130, arXiv:2411.19250)",
     },
     14: {
         "name": "Glued K'10 x D4 (param)",
         "G": 0.069261779,
         "sigma": 1e-9,
-        "source": "Pook-Kolb-Agrell-Allen (arXiv:2411.19250)",
+        "source": "Pook-Kolb-Agrell-Allen (IEEE TIT 2026, doc 11644130, arXiv:2411.19250)",
     },
     15: {
         "name": "Lambda15*",
@@ -111,9 +111,9 @@ LATTICE_SOTA_N7_20: dict[int, dict[str, Any]] = {
     },
     16: {
         "name": "BW16 (Lambda16)",
-        "G": 0.068297622,
-        "sigma": 1e-9,
-        "source": "Agrell-Pook-Kolb-Allen (arXiv:2401.01799)",
+        "G": (207_049_815_983 * math.sqrt(2.0)) / 4_287_303_820_800.0,
+        "sigma": 0.0,
+        "source": "Pook-Kolb-Agrell-Allen (IEEE JSAIT 2023, DOI 10.1109/JSAIT.2023.3276897, arXiv:2301.06092) exact 207049815983*sqrt(2)/4287303820800",
     },
     17: {
         "name": "Param Lambda17*(s*=1.08691)",

@@ -1,5 +1,6 @@
 // Native C++20 Host Driver & Shared DLL (`periodic_cvp_sm89.dll`) for Exact FP64 GPU
-// Multi-Coset Periodic Quantizer CVP, Joint (L, t) Zamir-Feder-Lloyd MM, and Paired-CRN.
+// Multi-Coset Periodic Quantizer CVP, Joint (L, t) Zamir-Feder-Lloyd MM, Paired-CRN,
+// and Exact Zero-Tree-Search FWHT Decoders for NR16 & Generalized Multi-Layer NR17.
 //
 // Exports:
 //   int pcvp_init(const char* cu_path);
@@ -7,6 +8,8 @@
 //   int pcvp_batch_mm_fp64(...);
 //   int pcvp_eval_nsm_fp64(...);
 //   int pcvp_paired_crn_fp64(...);
+//   int pcvp_nr16_fwht_fp64(...);
+//   int pcvp_nr17_fwht_fp64(...);
 
 #define NOMINMAX
 #include <windows.h>
@@ -45,6 +48,8 @@ struct PeriodicCudaRuntime {
     CUfunction fn_batch_mm = nullptr;
     CUfunction fn_nsm_only = nullptr;
     CUfunction fn_paired_crn = nullptr;
+    CUfunction fn_nr16_fwht = nullptr;
+    CUfunction fn_nr17_fwht = nullptr;
 
     int (*nvrtcCreateProgram)(nvrtcProgram*, const char*, const char*, int, const char* const*, const char* const*) = nullptr;
     int (*nvrtcCompileProgram)(nvrtcProgram, int, const char* const*) = nullptr;
@@ -73,7 +78,6 @@ struct PeriodicCudaRuntime {
     int (*cuEventSynchronize)(CUevent) = nullptr;
     int (*cuEventElapsedTime)(float*, CUevent, CUevent) = nullptr;
 
-    // Reusable device buffers
     CUdeviceptr d_L0 = 0;       size_t cap_L0 = 0;
     CUdeviceptr d_C0 = 0;       size_t cap_C0 = 0;
     CUdeviceptr d_L1 = 0;       size_t cap_L1 = 0;
@@ -85,6 +89,9 @@ struct PeriodicCudaRuntime {
     CUdeviceptr d_ccnt = 0;     size_t cap_ccnt = 0;
     CUdeviceptr d_stats = 0;    size_t cap_stats = 0;
     CUdeviceptr d_cstats = 0;   size_t cap_cstats = 0;
+    CUdeviceptr d_ltrans = 0;   size_t cap_ltrans = 0;
+    CUdeviceptr d_loffs = 0;    size_t cap_loffs = 0;
+    CUdeviceptr d_scales = 0;   size_t cap_scales = 0;
 
     template <typename F>
     bool load_sym(HMODULE m, const char* name, F& fn) {
@@ -191,6 +198,12 @@ struct PeriodicCudaRuntime {
         if ((rc = cuModuleGetFunction(&fn_paired_crn, mod, "periodic_paired_crn_fp64")) != 0) {
             cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -13;
         }
+        if ((rc = cuModuleGetFunction(&fn_nr16_fwht, mod, "nr16_fwht_exact_fp64")) != 0) {
+            cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -14;
+        }
+        if ((rc = cuModuleGetFunction(&fn_nr17_fwht, mod, "nr17_multilayer_fwht_fp64")) != 0) {
+            cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -15;
+        }
 
         initialized = true;
         ref_count = 1;
@@ -217,12 +230,17 @@ struct PeriodicCudaRuntime {
         free_buf(d_ccnt, cap_ccnt);
         free_buf(d_stats, cap_stats);
         free_buf(d_cstats, cap_cstats);
+        free_buf(d_ltrans, cap_ltrans);
+        free_buf(d_loffs, cap_loffs);
+        free_buf(d_scales, cap_scales);
         if (ctx) cuCtxDestroy_v2(ctx);
         ctx = nullptr;
         mod = nullptr;
         fn_batch_mm = nullptr;
         fn_nsm_only = nullptr;
         fn_paired_crn = nullptr;
+        fn_nr16_fwht = nullptr;
+        fn_nr17_fwht = nullptr;
         initialized = false;
         ref_count = 0;
     }
@@ -310,7 +328,7 @@ __declspec(dllexport) int pcvp_batch_mm_fp64(
     if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_ccnt, 0, sz_ccnt)) != 0) return rc;
     if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_stats)) != 0) return rc;
 
-    size_t base_smem = 2 * nn + (size_t)n + 4;
+    size_t base_smem = 2 * nn + 2 * (size_t)n + 4;
     int use_smem_C = ((base_smem + kn) <= 5800) ? 1 : 0;
     size_t after_C = base_smem + (use_smem_C ? kn : 0);
     int use_smem_cent = ((after_C + kn + (size_t)K) <= 5800) ? 1 : 0;
@@ -392,7 +410,7 @@ __declspec(dllexport) int pcvp_eval_nsm_fp64(
     if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_stats)) != 0) return rc;
     if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_cstats, 0, sz_cstats)) != 0) return rc;
 
-    size_t base_smem = nn + (size_t)n + 4;
+    size_t base_smem = nn + 2 * (size_t)n + 4;
     size_t k3 = (size_t)K * 3;
     int use_smem_C = ((base_smem + kn) <= 5800) ? 1 : 0;
     size_t after_C = base_smem + (use_smem_C ? kn : 0);
@@ -492,7 +510,7 @@ __declspec(dllexport) int pcvp_paired_crn_fp64(
     if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_stats)) != 0) return rc;
 
     int use_smem_C = ((k0n + k1n) <= 3500) ? 1 : 0;
-    size_t smem_doubles = 3 * nn + 2 * (size_t)n + 10 + (use_smem_C ? (k0n + k1n) : 0);
+    size_t smem_doubles = 3 * nn + 4 * (size_t)n + 10 + (use_smem_C ? (k0n + k1n) : 0);
     unsigned shmem = (unsigned)(smem_doubles * sizeof(double));
     void* args[] = {
         &n, &K0, &K1, &samples_per_thread, &use_smem_C, &base_seed,
@@ -522,6 +540,124 @@ __declspec(dllexport) int pcvp_paired_crn_fp64(
     if (rc != 0) return rc;
 
     if ((rc = g_rt.cuMemcpyDtoH_v2(stats_out, g_rt.d_stats, sz_stats)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int pcvp_nr16_fwht_fp64(
+    int blocks_per_orbit,
+    int threads_per_block,
+    int pairs_per_thread,
+    uint64_t base_seed,
+    double* orb_stats_out,
+    double* out_ms
+) {
+    std::lock_guard<std::mutex> lock(g_rt.mu);
+    if (!g_rt.initialized) return -100;
+    if (blocks_per_orbit < 1 || threads_per_block < 1 || threads_per_block > 1024 || pairs_per_thread < 1) return -101;
+    if (!orb_stats_out) return -102;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t sz_st = 4 * 3 * sizeof(double);
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_stats, g_rt.cap_stats, sz_st)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_st)) != 0) return rc;
+
+    void* args[] = { &pairs_per_thread, &base_seed, &g_rt.d_stats };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_nr16_fwht,
+        (unsigned)blocks_per_orbit, 4u, 1,
+        (unsigned)threads_per_block, 1, 1,
+        0u, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(orb_stats_out, g_rt.d_stats, sz_st)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int pcvp_nr17_fwht_fp64(
+    int M,
+    int num_scales,
+    int num_blocks,
+    int threads_per_block,
+    int pairs_per_thread,
+    double base_period,
+    uint64_t base_seed,
+    const uint32_t* layer_trans_in,
+    const double* offsets_in,
+    const double* scales_in,
+    double* scale_stats_out,
+    double* out_ms
+) {
+    std::lock_guard<std::mutex> lock(g_rt.mu);
+    if (!g_rt.initialized) return -100;
+    if (M < 2 || M > 8 || num_scales < 1 || num_scales > 16 ||
+        num_blocks < 1 || threads_per_block < 1 || threads_per_block > 1024 ||
+        pairs_per_thread < 1 || base_period <= 0.0) {
+        return -101;
+    }
+    if (!layer_trans_in || !offsets_in || !scales_in || !scale_stats_out) return -102;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t sz_tr = (size_t)M * sizeof(uint32_t);
+    size_t sz_of = (size_t)M * sizeof(double);
+    size_t sz_sc = (size_t)num_scales * sizeof(double);
+    size_t sz_st = (size_t)num_scales * 3 * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_ltrans, g_rt.cap_ltrans, sz_tr)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_loffs, g_rt.cap_loffs, sz_of)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_scales, g_rt.cap_scales, sz_sc)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_stats, g_rt.cap_stats, sz_st)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_ltrans, layer_trans_in, sz_tr)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_loffs, offsets_in, sz_of)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_scales, scales_in, sz_sc)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_st)) != 0) return rc;
+
+    void* args[] = {
+        &M, &num_scales, &pairs_per_thread, &base_period, &base_seed,
+        &g_rt.d_ltrans, &g_rt.d_loffs, &g_rt.d_scales, &g_rt.d_stats
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_nr17_fwht,
+        (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        0u, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(scale_stats_out, g_rt.d_stats, sz_st)) != 0) return rc;
     return 0;
 }
 
