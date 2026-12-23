@@ -9,6 +9,7 @@
 //   int lcvp_paired_crn_fp64(...);
 //   int lcvp_lambda17_rb_bw16_fp64(...);
 //   int lcvp_lambda18_rb_bw16_fp64(...);
+//   int lcvp_lambda19_rb_bw16_fp64(...);
 //   void lcvp_shutdown();
 
 #define NOMINMAX
@@ -47,6 +48,7 @@ struct CudaRuntime {
     CUfunction fn_paired_crn = nullptr;
     CUfunction fn_l17_rb = nullptr;
     CUfunction fn_l18_rb = nullptr;
+    CUfunction fn_l19_rb = nullptr;
 
     int (*nvrtcCreateProgram)(nvrtcProgram*, const char*, const char*, int, const char* const*, const char* const*) = nullptr;
     int (*nvrtcCompileProgram)(nvrtcProgram, int, const char* const*) = nullptr;
@@ -103,11 +105,16 @@ struct CudaRuntime {
 
     int init(const char* cu_path) {
         if (initialized) return 0;
-        std::string nvrtc_dir = "C:\\Users\\jdend\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13";
+        std::string nvrtc_dir;
         char env_buf[MAX_PATH] = {};
-        DWORD n = GetEnvironmentVariableA("LOCALAPPDATA", env_buf, MAX_PATH);
+        DWORD n = GetEnvironmentVariableA("NVRTC_DIR", env_buf, MAX_PATH);
         if (n > 0 && n < MAX_PATH) {
-            nvrtc_dir = std::string(env_buf) + "\\Programs\\Ollama\\lib\\ollama\\cuda_v13";
+            nvrtc_dir = std::string(env_buf);
+        } else {
+            n = GetEnvironmentVariableA("LOCALAPPDATA", env_buf, MAX_PATH);
+            if (n > 0 && n < MAX_PATH) {
+                nvrtc_dir = std::string(env_buf) + "\\Programs\\Ollama\\lib\\ollama\\cuda_v13";
+            }
         }
         SetDllDirectoryA(nvrtc_dir.c_str());
         h_builtins = LoadLibraryA((nvrtc_dir + "\\nvrtc-builtins64_130.dll").c_str());
@@ -182,6 +189,7 @@ struct CudaRuntime {
         if ((rc = cuModuleGetFunction(&fn_paired_crn, mod, "lattice_paired_crn_fp64")) != 0) return -14;
         if ((rc = cuModuleGetFunction(&fn_l17_rb, mod, "lambda17_rb_bw16_fp64")) != 0) return -15;
         if ((rc = cuModuleGetFunction(&fn_l18_rb, mod, "lambda18_rb_bw16_fp64")) != 0) return -16;
+        if ((rc = cuModuleGetFunction(&fn_l19_rb, mod, "lambda19_rb_bw16_fp64")) != 0) return -17;
 
         initialized = true;
         return 0;
@@ -569,6 +577,68 @@ __declspec(dllexport) int lcvp_lambda18_rb_bw16_fp64(
 
     rc = g_rt.cuLaunchKernel(
         g_rt.fn_l18_rb,
+        (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        shmem, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(global_out, g_rt.d_gstats, sz_g)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyDtoH_v2(s_stats_out, g_rt.d_stats, sz_st)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int lcvp_lambda19_rb_bw16_fp64(
+    int num_s,
+    int num_blocks,
+    int threads_per_block,
+    int samples_per_thread,
+    uint64_t base_seed,
+    const double* s_grid_in,
+    double* global_out,
+    double* s_stats_out,
+    double* out_ms
+) {
+    if (!g_rt.initialized) return -100;
+    if (num_s < 1 || num_s > 32 || num_blocks < 1 || threads_per_block < 1 || samples_per_thread < 1) return -101;
+    if (!s_grid_in || !global_out || !s_stats_out) return -102;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t sz_s = (size_t)num_s * sizeof(double);
+    size_t sz_g = 3 * sizeof(double);
+    size_t sz_st = (size_t)num_s * 6 * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_sgrid, g_rt.cap_sgrid, sz_s)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_gstats, g_rt.cap_gstats, sz_g)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_stats, g_rt.cap_stats, sz_st)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_sgrid, s_grid_in, sz_s)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_gstats, 0, sz_g)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_st)) != 0) return rc;
+
+    unsigned shmem = (unsigned)((64 + 2 + 32 * 6) * sizeof(double));
+    void* args[] = {
+        &num_s, &samples_per_thread, &base_seed,
+        &g_rt.d_sgrid, &g_rt.d_gstats, &g_rt.d_stats
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_l19_rb,
         (unsigned)num_blocks, 1, 1,
         (unsigned)threads_per_block, 1, 1,
         shmem, nullptr, args, nullptr

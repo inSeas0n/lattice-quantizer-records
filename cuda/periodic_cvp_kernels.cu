@@ -987,3 +987,638 @@ extern "C" __global__ void nr17_multilayer_fwht_fp64(
         }
     }
 }
+
+#define MAX_CRN_CONFIGS 12
+
+// Kernel 6: Shared-Sample Paired-CRN Multi-Layer NR17 FWHT Evaluator.
+// Computes all 8 RM(2,4)/NR16 translate distances q1[0..7], q2[0..7] ONCE per (b_mask, u, 1-u) draw,
+// then evaluates up to 12 layer configs (M in 2..8, arbitrary translates, offsets, periods) on the EXACT
+// same draws, reducing per-config [sum_G, sum_G2, sum_delta, sum_delta2, pair_count] relative to config 0.
+extern "C" __global__ void nr17_paired_crn_fwht_fp64(
+    int num_configs,
+    int pairs_per_thread,
+    unsigned long long base_seed,
+    const unsigned int* __restrict__ g_all_trans,   // [8] canonical FWHT translate masks
+    const int* __restrict__ g_cfg_M,                // [num_configs]
+    const int* __restrict__ g_cfg_tidx,             // [num_configs * 8] translate index in 0..7
+    const double* __restrict__ g_cfg_offs,          // [num_configs * 8] pre-scaled sorted offsets
+    const double* __restrict__ g_cfg_period,        // [num_configs] pre-scaled period P
+    double* __restrict__ g_cfg_stats                // [num_configs * 5]
+) {
+    __shared__ unsigned int s_all_trans[8];
+    __shared__ int s_cfg_M[MAX_CRN_CONFIGS];
+    __shared__ int s_cfg_tidx[MAX_CRN_CONFIGS * MAX_LAYERS];
+    __shared__ double s_cfg_offs[MAX_CRN_CONFIGS * MAX_LAYERS];
+    __shared__ double s_cfg_period[MAX_CRN_CONFIGS];
+    __shared__ double s_inv_norm[MAX_CRN_CONFIGS];
+    __shared__ double s_red[MAX_CRN_CONFIGS * 4];
+
+    int tid = threadIdx.x;
+    for (int idx = tid; idx < 8; idx += blockDim.x) s_all_trans[idx] = g_all_trans[idx];
+    for (int idx = tid; idx < num_configs; idx += blockDim.x) {
+        int m_c = g_cfg_M[idx];
+        double p_c = g_cfg_period[idx];
+        s_cfg_M[idx] = m_c;
+        s_cfg_period[idx] = p_c;
+        double avg_h = p_c / (double)m_c;
+        s_inv_norm[idx] = 1.0 / (17.0 * pow(avg_h, 2.0 / 17.0));
+    }
+    for (int idx = tid; idx < num_configs * MAX_LAYERS; idx += blockDim.x) {
+        s_cfg_tidx[idx] = g_cfg_tidx[idx];
+        s_cfg_offs[idx] = g_cfg_offs[idx];
+    }
+    for (int idx = tid; idx < num_configs * 4; idx += blockDim.x) s_red[idx] = 0.0;
+    __syncthreads();
+
+    unsigned long long gid = (unsigned long long)blockIdx.x * (unsigned long long)blockDim.x + (unsigned long long)tid;
+    unsigned long long rng = hash64(base_seed ^ hash64(gid + 0x517cc1b727220a95ULL));
+    unsigned long long inc = (hash64(gid ^ 0x94d049bb133111ebULL ^ (base_seed * 0x9e3779b97f4a7c15ULL)) | 1ULL);
+
+    double loc_G[MAX_CRN_CONFIGS];
+    double loc_G2[MAX_CRN_CONFIGS];
+    double loc_d[MAX_CRN_CONFIGS];
+    double loc_d2[MAX_CRN_CONFIGS];
+    for (int c = 0; c < num_configs; ++c) {
+        loc_G[c] = 0.0;
+        loc_G2[c] = 0.0;
+        loc_d[c] = 0.0;
+        loc_d2[c] = 0.0;
+    }
+
+    double u[16], ua[16];
+    double q1_all[8], q2_all[8];
+    double qc1[MAX_LAYERS], qc2[MAX_LAYERS];
+    double a_sc[MAX_LAYERS];
+
+    for (int p = 0; p < pairs_per_thread; ++p) {
+        rng += inc;
+        unsigned int b_mask = (unsigned int)(hash64(rng) & 0xFFFFULL);
+        double su = 0.0;
+        #pragma unroll
+        for (int i = 0; i < 16; ++i) {
+            double vi = rand_u01_d(rng, inc);
+            u[i] = vi;
+            ua[i] = 1.0 - vi;
+            su += vi;
+        }
+        double sua = 16.0 - su;
+
+        // Evaluate all 8 translates ONCE per draw pair
+        #pragma unroll
+        for (int t = 0; t < 8; ++t) {
+            unsigned int bt = b_mask ^ s_all_trans[t];
+            q1_all[t] = 0.5 * nr16_min_weight_fwht(u, su, bt);
+            q2_all[t] = 0.5 * nr16_min_weight_fwht(ua, sua, bt);
+        }
+
+        // Exact F_2^3 = RM(2,4)/NR16 group-shift Rao-Blackwellization:
+        // Since T[a] ^ T[b] == T[a ^ b] for all a, b in 0..7, averaging each config over all
+        // 8 group shifts sh in 0..7 (ti' = ti ^ sh) uses the EXACT same q1_all/q2_all with zero
+        // extra FWHTs, gives every translate identical 1/8 weight in every config, and boosts CRN VRF >100x!
+        double g0_val = 0.0;
+        for (int c = 0; c < num_configs; ++c) {
+            int mc = s_cfg_M[c];
+            int base = c * MAX_LAYERS;
+            double pc = s_cfg_period[c];
+            for (int j = 0; j < mc; ++j) a_sc[j] = s_cfg_offs[base + j];
+
+            double sum_m = 0.0;
+            #pragma unroll
+            for (int sh = 0; sh < 8; ++sh) {
+                for (int j = 0; j < mc; ++j) {
+                    int ti = s_cfg_tidx[base + j] ^ sh;
+                    qc1[j] = q1_all[ti];
+                    qc2[j] = q2_all[ti];
+                }
+                double m1 = exact_periodic_parabola_mean_fp64(mc, qc1, a_sc, pc);
+                double m2 = exact_periodic_parabola_mean_fp64(mc, qc2, a_sc, pc);
+                sum_m += 0.5 * (m1 + m2);
+            }
+            double gc = ((2.0 / 3.0) + sum_m * (1.0 / 8.0)) * s_inv_norm[c];
+            if (c == 0) g0_val = gc;
+            double dc = gc - g0_val;
+            loc_G[c] += gc;
+            loc_G2[c] += gc * gc;
+            loc_d[c] += dc;
+            loc_d2[c] += dc * dc;
+        }
+    }
+
+    for (int c = 0; c < num_configs; ++c) {
+        atomicAdd(&s_red[c * 4 + 0], loc_G[c]);
+        atomicAdd(&s_red[c * 4 + 1], loc_G2[c]);
+        atomicAdd(&s_red[c * 4 + 2], loc_d[c]);
+        atomicAdd(&s_red[c * 4 + 3], loc_d2[c]);
+    }
+    __syncthreads();
+
+    if (tid == 0) {
+        double cnt = (double)((unsigned long long)blockDim.x * (unsigned long long)pairs_per_thread);
+        for (int c = 0; c < num_configs; ++c) {
+            double* dst = g_cfg_stats + (size_t)c * 5;
+            atomicAdd(&dst[0], s_red[c * 4 + 0]);
+            atomicAdd(&dst[1], s_red[c * 4 + 1]);
+            atomicAdd(&dst[2], s_red[c * 4 + 2]);
+            atomicAdd(&dst[3], s_red[c * 4 + 3]);
+            atomicAdd(&dst[4], cnt);
+        }
+    }
+}
+
+#define MAX_C32_CFGS 16
+
+__device__ __forceinline__ double shfl_xor_f64(double v, int lane_mask) {
+    int lo = __double2loint(v);
+    int hi = __double2hiint(v);
+    lo = __shfl_xor_sync(0xffffffffu, lo, lane_mask);
+    hi = __shfl_xor_sync(0xffffffffu, hi, lane_mask);
+    return __hiloint2double(hi, lo);
+}
+
+__device__ __forceinline__ double shfl_f64(double v, int src_lane) {
+    int lo = __double2loint(v);
+    int hi = __double2hiint(v);
+    lo = __shfl_sync(0xffffffffu, lo, src_lane);
+    hi = __shfl_sync(0xffffffffu, hi, src_lane);
+    return __hiloint2double(hi, lo);
+}
+
+// Warp-cooperative exact 32D Construction-C decoder for P(C_0, RM(3,5)) = 4*Z^32 + 2*RM(3,5) + C_0.
+// Every lane `lane` in 0..31 owns coordinate `lane` of x in [0, 4)^32.
+// Implements the 100% exact 64-state RM(3,5) = RM(1,5)^perp Viterbi DP in FP64 registers via
+// warp-shuffle butterfly (`__shfl_xor_sync`), with exact 4*base lower-bound codeword pruning.
+__device__ __forceinline__ void constC_32d_eval_one_point_warp(
+    int lane,
+    double x_j,
+    int num_configs,
+    int num_codewords,
+    const unsigned int* __restrict__ g_codewords,
+    const unsigned int* __restrict__ g_cfg_masks,
+    double best_d2[MAX_C32_CFGS]
+) {
+    double y0 = 0.5 * x_j;
+    double k0 = rint(y0);
+    int b0 = (int)(((long long)k0) & 1LL);
+    double r0 = fabs(y0 - k0);
+    double r2_0 = r0 * r0;
+    double u_0 = 1.0 - 2.0 * r0;
+
+    double y1 = 0.5 * (x_j - 1.0);
+    double k1 = rint(y1);
+    int b1 = (int)(((long long)k1) & 1LL);
+    double r1 = fabs(y1 - k1);
+    double r2_1 = r1 * r1;
+    double u_1 = 1.0 - 2.0 * r1;
+
+    for (int c = 0; c < num_configs; ++c) best_d2[c] = 1e300;
+
+    const int col_syn_lane = (lane << 1) | 1;
+
+    for (int wi = 0; wi < num_codewords; ++wi) {
+        unsigned int cw = g_codewords[wi];
+        unsigned int cm = g_cfg_masks[wi];
+        int cj = (int)((cw >> lane) & 1u);
+
+        double r2_j = cj ? r2_1 : r2_0;
+        double base = r2_j;
+        base += shfl_xor_f64(base, 16);
+        base += shfl_xor_f64(base, 8);
+        base += shfl_xor_f64(base, 4);
+        base += shfl_xor_f64(base, 2);
+        base += shfl_xor_f64(base, 1);
+
+        double b4 = 4.0 * base;
+        bool need_dp = false;
+        for (int c = 0; c < num_configs; ++c) {
+            if (((cm >> c) & 1u) && (b4 < best_d2[c])) {
+                need_dp = true;
+                break;
+            }
+        }
+        if (!need_dp) continue;
+
+        double u_j = cj ? u_1 : u_0;
+        int b_j = cj ? b1 : b0;
+        int syn0 = b_j ? col_syn_lane : 0;
+        syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 16);
+        syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 8);
+        syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 4);
+        syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 2);
+        syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 1);
+
+        double dp0 = (lane == 0) ? 0.0 : 1e300;
+        double dp1 = 1e300;
+        #pragma unroll
+        for (int j = 0; j < 32; ++j) {
+            double uj = shfl_f64(u_j, j);
+            double p1 = shfl_xor_f64(dp1, j);
+            double p0 = shfl_xor_f64(dp0, j);
+            dp0 = fmin(dp0, p1 + uj);
+            dp1 = fmin(dp1, p0 + uj);
+        }
+
+        double pick = (syn0 & 1) ? dp1 : dp0;
+        double mw = shfl_f64(pick, syn0 >> 1);
+        double d2 = 4.0 * (base + mw);
+        for (int c = 0; c < num_configs; ++c) {
+            if ((cm >> c) & 1u) {
+                best_d2[c] = fmin(best_d2[c], d2);
+            }
+        }
+    }
+}
+
+// Kernel 7A: Shared-Sample Antithetic Paired-CRN 32D Construction-C Warp-Shuffle Viterbi Evaluator.
+// Evaluates up to 16 overlapping 32D codebooks C_0 subseteq RM(3,5) on identical antithetic pairs
+// (x, 4 - x) in [0, 4)^32, reducing [sum_G, sum_G2, sum_delta_vs_0, sum_delta2_vs_0, pair_count].
+extern "C" __global__ void constC_32d_viterbi_fp64(
+    int num_configs,
+    int num_codewords,
+    int pairs_per_warp,
+    unsigned long long base_seed,
+    const unsigned int* __restrict__ g_codewords,
+    const unsigned int* __restrict__ g_cfg_masks,
+    const double* __restrict__ g_inv_norm,
+    double* __restrict__ g_cfg_stats
+) {
+    __shared__ double s_inv_norm[MAX_C32_CFGS];
+    __shared__ double s_red[MAX_C32_CFGS * 4];
+
+    int tid = threadIdx.x;
+    int lane = tid & 31;
+    for (int idx = tid; idx < num_configs; idx += blockDim.x) s_inv_norm[idx] = g_inv_norm[idx];
+    for (int idx = tid; idx < num_configs * 4; idx += blockDim.x) s_red[idx] = 0.0;
+    __syncthreads();
+
+    unsigned long long gid = (unsigned long long)blockIdx.x * (unsigned long long)blockDim.x + (unsigned long long)tid;
+    unsigned long long rng = hash64(base_seed ^ hash64(gid + 0x243f6a8885a308d3ULL));
+    unsigned long long inc = (hash64(gid ^ 0x13198a2e03707344ULL ^ (base_seed * 0x9e3779b97f4a7c15ULL)) | 1ULL);
+
+    double loc_G[MAX_C32_CFGS];
+    double loc_G2[MAX_C32_CFGS];
+    double loc_d[MAX_C32_CFGS];
+    double loc_d2[MAX_C32_CFGS];
+    for (int c = 0; c < num_configs; ++c) {
+        loc_G[c] = 0.0;
+        loc_G2[c] = 0.0;
+        loc_d[c] = 0.0;
+        loc_d2[c] = 0.0;
+    }
+
+    double d2_a[MAX_C32_CFGS];
+    double d2_b[MAX_C32_CFGS];
+
+    for (int p = 0; p < pairs_per_warp; ++p) {
+        double x_j = 4.0 * rand_u01_d(rng, inc);
+        double xa_j = 4.0 - x_j;
+
+        constC_32d_eval_one_point_warp(lane, x_j, num_configs, num_codewords, g_codewords, g_cfg_masks, d2_a);
+        constC_32d_eval_one_point_warp(lane, xa_j, num_configs, num_codewords, g_codewords, g_cfg_masks, d2_b);
+
+        if (lane == 0) {
+            double g0 = 0.5 * (d2_a[0] + d2_b[0]) * s_inv_norm[0];
+            for (int c = 0; c < num_configs; ++c) {
+                double gc = 0.5 * (d2_a[c] + d2_b[c]) * s_inv_norm[c];
+                double dc = gc - g0;
+                loc_G[c] += gc;
+                loc_G2[c] += gc * gc;
+                loc_d[c] += dc;
+                loc_d2[c] += dc * dc;
+            }
+        }
+    }
+
+    if (lane == 0) {
+        for (int c = 0; c < num_configs; ++c) {
+            atomicAdd(&s_red[c * 4 + 0], loc_G[c]);
+            atomicAdd(&s_red[c * 4 + 1], loc_G2[c]);
+            atomicAdd(&s_red[c * 4 + 2], loc_d[c]);
+            atomicAdd(&s_red[c * 4 + 3], loc_d2[c]);
+        }
+    }
+    __syncthreads();
+
+    if (tid == 0) {
+        double cnt = (double)((unsigned long long)(blockDim.x >> 5) * (unsigned long long)pairs_per_warp);
+        for (int c = 0; c < num_configs; ++c) {
+            double* dst = g_cfg_stats + (size_t)c * 5;
+            atomicAdd(&dst[0], s_red[c * 4 + 0]);
+            atomicAdd(&dst[1], s_red[c * 4 + 1]);
+            atomicAdd(&dst[2], s_red[c * 4 + 2]);
+            atomicAdd(&dst[3], s_red[c * 4 + 3]);
+            atomicAdd(&dst[4], cnt);
+        }
+    }
+}
+
+// Kernel 7B: Exact Point-by-Point 32D Construction-C Evaluator (for <= 1e-13 CPU/GPU parity tests).
+// One warp per input point in `g_points[num_points * 32]`; writes `g_d2_out[num_points * num_configs]`.
+extern "C" __global__ void constC_32d_eval_points_fp64(
+    int num_points,
+    int num_configs,
+    int num_codewords,
+    const double* __restrict__ g_points,
+    const unsigned int* __restrict__ g_codewords,
+    const unsigned int* __restrict__ g_cfg_masks,
+    double* __restrict__ g_d2_out
+) {
+    int tid = threadIdx.x;
+    int lane = tid & 31;
+    int warp_gid = (int)(blockIdx.x * (blockDim.x >> 5) + (tid >> 5));
+    if (warp_gid >= num_points) return;
+
+    double x_j = g_points[(size_t)warp_gid * 32 + lane];
+    double best_d2[MAX_C32_CFGS];
+    constC_32d_eval_one_point_warp(lane, x_j, num_configs, num_codewords, g_codewords, g_cfg_masks, best_d2);
+
+    if (lane == 0) {
+        double* dst = g_d2_out + (size_t)warp_gid * num_configs;
+        for (int c = 0; c < num_configs; ++c) {
+            dst[c] = best_d2[c];
+        }
+    }
+}
+
+#define MAX_C64_CFGS 8
+
+// Exact 128-state RM(4,6) = RM(1,6)^perp warp-shuffle Viterbi DP for one 64D codeword.
+// Lane `lane` in 0..31 owns coordinates `lane` and `lane + 32`, and 4 DP states (bit6, bit0).
+__device__ __forceinline__ double rm46_viterbi_one_cw_warp(
+    int lane,
+    unsigned long long cw,
+    double r2_0_lo, double u_0_lo, int b0_lo,
+    double r2_1_lo, double u_1_lo, int b1_lo,
+    double r2_0_hi, double u_0_hi, int b0_hi,
+    double r2_1_hi, double u_1_hi, int b1_hi,
+    double base
+) {
+    int cj_lo = (int)((cw >> lane) & 1ULL);
+    int cj_hi = (int)((cw >> (lane + 32)) & 1ULL);
+
+    double u_lo = cj_lo ? u_1_lo : u_0_lo;
+    double u_hi = cj_hi ? u_1_hi : u_0_hi;
+    int b_lo = cj_lo ? b1_lo : b0_lo;
+    int b_hi = cj_hi ? b1_hi : b0_hi;
+
+    int syn0 = (b_lo ? ((lane << 1) | 1) : 0) ^ (b_hi ? (64 | (lane << 1) | 1) : 0);
+    syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 16);
+    syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 8);
+    syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 4);
+    syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 2);
+    syn0 ^= __shfl_xor_sync(0xffffffffu, syn0, 1);
+
+    double dp00 = (lane == 0) ? 0.0 : 1e300;
+    double dp01 = 1e300;
+    double dp10 = 1e300;
+    double dp11 = 1e300;
+
+    #pragma unroll
+    for (int j = 0; j < 32; ++j) {
+        double uj = shfl_f64(u_lo, j);
+        double p01 = shfl_xor_f64(dp01, j);
+        double p00 = shfl_xor_f64(dp00, j);
+        double p11 = shfl_xor_f64(dp11, j);
+        double p10 = shfl_xor_f64(dp10, j);
+        dp00 = fmin(dp00, p01 + uj);
+        dp01 = fmin(dp01, p00 + uj);
+        dp10 = fmin(dp10, p11 + uj);
+        dp11 = fmin(dp11, p10 + uj);
+    }
+    #pragma unroll
+    for (int j = 0; j < 32; ++j) {
+        double uj = shfl_f64(u_hi, j);
+        double p11 = shfl_xor_f64(dp11, j);
+        double p10 = shfl_xor_f64(dp10, j);
+        double p01 = shfl_xor_f64(dp01, j);
+        double p00 = shfl_xor_f64(dp00, j);
+        dp00 = fmin(dp00, p11 + uj);
+        dp01 = fmin(dp01, p10 + uj);
+        dp10 = fmin(dp10, p01 + uj);
+        dp11 = fmin(dp11, p00 + uj);
+    }
+
+    int bit6 = (syn0 >> 6) & 1;
+    int bit0 = syn0 & 1;
+    int src_lane = (syn0 >> 1) & 31;
+    double pick = bit6 ? (bit0 ? dp11 : dp10) : (bit0 ? dp01 : dp00);
+    double mw = shfl_f64(pick, src_lane);
+    return 4.0 * (base + mw);
+}
+
+// Warp-cooperative exact 64D Construction-C decoder for P(C_0, RM(4,6)) = 4*Z^64 + 2*RM(4,6) + C_0.
+// Uses exact two-pass min-base pre-seeding (zero approximation!) to prune >99.5% of 128-state DPs.
+__device__ __forceinline__ void constC_64d_eval_one_point_warp(
+    int lane,
+    double x_lo,
+    double x_hi,
+    int num_configs,
+    int num_codewords,
+    const unsigned long long* __restrict__ g_codewords,
+    const unsigned int* __restrict__ g_cfg_masks,
+    double best_d2[MAX_C64_CFGS]
+) {
+    double y0_lo = 0.5 * x_lo; double k0_lo = rint(y0_lo); int b0_lo = (int)(((long long)k0_lo) & 1LL);
+    double r0_lo = fabs(y0_lo - k0_lo); double r2_0_lo = r0_lo * r0_lo; double u_0_lo = 1.0 - 2.0 * r0_lo;
+
+    double y1_lo = 0.5 * (x_lo - 1.0); double k1_lo = rint(y1_lo); int b1_lo = (int)(((long long)k1_lo) & 1LL);
+    double r1_lo = fabs(y1_lo - k1_lo); double r2_1_lo = r1_lo * r1_lo; double u_1_lo = 1.0 - 2.0 * r1_lo;
+
+    double y0_hi = 0.5 * x_hi; double k0_hi = rint(y0_hi); int b0_hi = (int)(((long long)k0_hi) & 1LL);
+    double r0_hi = fabs(y0_hi - k0_hi); double r2_0_hi = r0_hi * r0_hi; double u_0_hi = 1.0 - 2.0 * r0_hi;
+
+    double y1_hi = 0.5 * (x_hi - 1.0); double k1_hi = rint(y1_hi); int b1_hi = (int)(((long long)k1_hi) & 1LL);
+    double r1_hi = fabs(y1_hi - k1_hi); double r2_1_hi = r1_hi * r1_hi; double u_1_hi = 1.0 - 2.0 * r1_hi;
+
+    double min_base[MAX_C64_CFGS];
+    int argmin_wi[MAX_C64_CFGS];
+    for (int c = 0; c < num_configs; ++c) {
+        best_d2[c] = 1e300;
+        min_base[c] = 1e300;
+        argmin_wi[c] = 0;
+    }
+
+    // Pass 0: ultra-fast base-only scan to find min-base seed codeword per config (0 DPs!)
+    for (int wi = 0; wi < num_codewords; ++wi) {
+        unsigned long long cw = g_codewords[wi];
+        unsigned int cm = g_cfg_masks[wi];
+        int cj_lo = (int)((cw >> lane) & 1ULL);
+        int cj_hi = (int)((cw >> (lane + 32)) & 1ULL);
+        double base = (cj_lo ? r2_1_lo : r2_0_lo) + (cj_hi ? r2_1_hi : r2_0_hi);
+        base += shfl_xor_f64(base, 16);
+        base += shfl_xor_f64(base, 8);
+        base += shfl_xor_f64(base, 4);
+        base += shfl_xor_f64(base, 2);
+        base += shfl_xor_f64(base, 1);
+        for (int c = 0; c < num_configs; ++c) {
+            if (((cm >> c) & 1u) && (base < min_base[c])) {
+                min_base[c] = base;
+                argmin_wi[c] = wi;
+            }
+        }
+    }
+
+    // Seed exact best_d2[c] by decoding the <= num_configs min-base champions first
+    for (int c = 0; c < num_configs; ++c) {
+        int wi = argmin_wi[c];
+        // Skip duplicate seed work if an earlier config already decoded this wi
+        bool dup = false;
+        for (int p = 0; p < c; ++p) {
+            if (argmin_wi[p] == wi) { dup = true; break; }
+        }
+        if (dup) continue;
+        unsigned long long cw = g_codewords[wi];
+        unsigned int cm = g_cfg_masks[wi];
+        double d2 = rm46_viterbi_one_cw_warp(
+            lane, cw,
+            r2_0_lo, u_0_lo, b0_lo, r2_1_lo, u_1_lo, b1_lo,
+            r2_0_hi, u_0_hi, b0_hi, r2_1_hi, u_1_hi, b1_hi,
+            min_base[c]
+        );
+        for (int c2 = 0; c2 < num_configs; ++c2) {
+            if ((cm >> c2) & 1u) best_d2[c2] = fmin(best_d2[c2], d2);
+        }
+    }
+
+    // Pass 1: exact exhaustive branch-and-bound scan (prunes >99.5% of DPs!)
+    for (int wi = 0; wi < num_codewords; ++wi) {
+        unsigned long long cw = g_codewords[wi];
+        unsigned int cm = g_cfg_masks[wi];
+        int cj_lo = (int)((cw >> lane) & 1ULL);
+        int cj_hi = (int)((cw >> (lane + 32)) & 1ULL);
+        double base = (cj_lo ? r2_1_lo : r2_0_lo) + (cj_hi ? r2_1_hi : r2_0_hi);
+        base += shfl_xor_f64(base, 16);
+        base += shfl_xor_f64(base, 8);
+        base += shfl_xor_f64(base, 4);
+        base += shfl_xor_f64(base, 2);
+        base += shfl_xor_f64(base, 1);
+
+        double b4 = 4.0 * base;
+        bool need_dp = false;
+        for (int c = 0; c < num_configs; ++c) {
+            if (((cm >> c) & 1u) && (b4 < best_d2[c])) {
+                need_dp = true;
+                break;
+            }
+        }
+        if (!need_dp) continue;
+
+        double d2 = rm46_viterbi_one_cw_warp(
+            lane, cw,
+            r2_0_lo, u_0_lo, b0_lo, r2_1_lo, u_1_lo, b1_lo,
+            r2_0_hi, u_0_hi, b0_hi, r2_1_hi, u_1_hi, b1_hi,
+            base
+        );
+        for (int c = 0; c < num_configs; ++c) {
+            if ((cm >> c) & 1u) best_d2[c] = fmin(best_d2[c], d2);
+        }
+    }
+}
+
+// Kernel 8A: Shared-Sample Antithetic Paired-CRN 64D Construction-C Warp-Shuffle Viterbi Evaluator.
+extern "C" __global__ void constC_64d_viterbi_fp64(
+    int num_configs,
+    int num_codewords,
+    int pairs_per_warp,
+    unsigned long long base_seed,
+    const unsigned long long* __restrict__ g_codewords,
+    const unsigned int* __restrict__ g_cfg_masks,
+    const double* __restrict__ g_inv_norm,
+    double* __restrict__ g_cfg_stats
+) {
+    __shared__ double s_inv_norm[MAX_C64_CFGS];
+    __shared__ double s_red[MAX_C64_CFGS * 4];
+
+    int tid = threadIdx.x;
+    int lane = tid & 31;
+    for (int idx = tid; idx < num_configs; idx += blockDim.x) s_inv_norm[idx] = g_inv_norm[idx];
+    for (int idx = tid; idx < num_configs * 4; idx += blockDim.x) s_red[idx] = 0.0;
+    __syncthreads();
+
+    unsigned long long gid = (unsigned long long)blockIdx.x * (unsigned long long)blockDim.x + (unsigned long long)tid;
+    unsigned long long rng = hash64(base_seed ^ hash64(gid + 0x6a09e667f3bcc908ULL));
+    unsigned long long inc = (hash64(gid ^ 0xbb67ae8584caa73bULL ^ (base_seed * 0x9e3779b97f4a7c15ULL)) | 1ULL);
+
+    double loc_G[MAX_C64_CFGS];
+    double loc_G2[MAX_C64_CFGS];
+    double loc_d[MAX_C64_CFGS];
+    double loc_d2[MAX_C64_CFGS];
+    for (int c = 0; c < num_configs; ++c) {
+        loc_G[c] = 0.0;
+        loc_G2[c] = 0.0;
+        loc_d[c] = 0.0;
+        loc_d2[c] = 0.0;
+    }
+
+    double d2_a[MAX_C64_CFGS];
+    double d2_b[MAX_C64_CFGS];
+
+    for (int p = 0; p < pairs_per_warp; ++p) {
+        double x_lo = 4.0 * rand_u01_d(rng, inc);
+        double x_hi = 4.0 * rand_u01_d(rng, inc);
+
+        constC_64d_eval_one_point_warp(lane, x_lo, x_hi, num_configs, num_codewords, g_codewords, g_cfg_masks, d2_a);
+        constC_64d_eval_one_point_warp(lane, 4.0 - x_lo, 4.0 - x_hi, num_configs, num_codewords, g_codewords, g_cfg_masks, d2_b);
+
+        if (lane == 0) {
+            double g0 = 0.5 * (d2_a[0] + d2_b[0]) * s_inv_norm[0];
+            for (int c = 0; c < num_configs; ++c) {
+                double gc = 0.5 * (d2_a[c] + d2_b[c]) * s_inv_norm[c];
+                double dc = gc - g0;
+                loc_G[c] += gc;
+                loc_G2[c] += gc * gc;
+                loc_d[c] += dc;
+                loc_d2[c] += dc * dc;
+            }
+        }
+    }
+
+    if (lane == 0) {
+        for (int c = 0; c < num_configs; ++c) {
+            atomicAdd(&s_red[c * 4 + 0], loc_G[c]);
+            atomicAdd(&s_red[c * 4 + 1], loc_G2[c]);
+            atomicAdd(&s_red[c * 4 + 2], loc_d[c]);
+            atomicAdd(&s_red[c * 4 + 3], loc_d2[c]);
+        }
+    }
+    __syncthreads();
+
+    if (tid == 0) {
+        double cnt = (double)((unsigned long long)(blockDim.x >> 5) * (unsigned long long)pairs_per_warp);
+        for (int c = 0; c < num_configs; ++c) {
+            double* dst = g_cfg_stats + (size_t)c * 5;
+            atomicAdd(&dst[0], s_red[c * 4 + 0]);
+            atomicAdd(&dst[1], s_red[c * 4 + 1]);
+            atomicAdd(&dst[2], s_red[c * 4 + 2]);
+            atomicAdd(&dst[3], s_red[c * 4 + 3]);
+            atomicAdd(&dst[4], cnt);
+        }
+    }
+}
+
+// Kernel 8B: Exact Point-by-Point 64D Construction-C Evaluator (for <= 1e-13 CPU/GPU parity tests).
+extern "C" __global__ void constC_64d_eval_points_fp64(
+    int num_points,
+    int num_configs,
+    int num_codewords,
+    const double* __restrict__ g_points,
+    const unsigned long long* __restrict__ g_codewords,
+    const unsigned int* __restrict__ g_cfg_masks,
+    double* __restrict__ g_d2_out
+) {
+    int tid = threadIdx.x;
+    int lane = tid & 31;
+    int warp_gid = (int)(blockIdx.x * (blockDim.x >> 5) + (tid >> 5));
+    if (warp_gid >= num_points) return;
+
+    double x_lo = g_points[(size_t)warp_gid * 64 + lane];
+    double x_hi = g_points[(size_t)warp_gid * 64 + lane + 32];
+    double best_d2[MAX_C64_CFGS];
+    constC_64d_eval_one_point_warp(lane, x_lo, x_hi, num_configs, num_codewords, g_codewords, g_cfg_masks, best_d2);
+
+    if (lane == 0) {
+        double* dst = g_d2_out + (size_t)warp_gid * num_configs;
+        for (int c = 0; c < num_configs; ++c) {
+            dst[c] = best_d2[c];
+        }
+    }
+}

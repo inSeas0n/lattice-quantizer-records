@@ -2,37 +2,38 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Lattice and Periodic Quantizer Records (v1.2.2: Single-Lattice n = 17..23, Track 1A Zero-MC Multi-Shell Deeb Proofs, Track 1B Multi-Coset Periodic Quantizers n = 7, 9..20, and Zero-MC Proofs G(NR_16) < G(BW_16) and G(D_7^+) < G(E_7^*))" src="assets/hero-light.svg" width="100%">
+    <img alt="Lattice and Periodic Quantizer Records (v1.3.0: Single-Lattice n = 17..23, 32, 64, Track 1A Zero-MC Multi-Shell Deeb Proofs, Track 1B Multi-Coset Periodic Quantizers n = 7, 9..20, 32, 64, and Zero-MC Proofs G(NR_16) < G(BW_16) and G(D_7^+) < G(E_7^*))" src="assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.2.2"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.2.2"></a>
+  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.3.0"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.3.0"></a>
   <a href="https://doi.org/10.5281/zenodo.25025975"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25025975-e5a000?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/lattice-quantizer-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/lattice-quantizer-records/verify.yml?branch=main&style=flat-square&label=CI" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0_%2F_Apache--2.0_%2F_CC--BY-3085ff?style=flat-square" alt="Hybrid License"></a>
   <a href="https://jordanendres.com/records#lattice-quantizers"><img src="https://img.shields.io/badge/Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
-  <a href="https://jordanendres.com/papers/lattice-quantizer-records.pdf"><img src="https://img.shields.io/badge/Preprint-11_pp_PDF-8b5cf6?style=flat-square" alt="Preprint PDF"></a>
+  <a href="https://jordanendres.com/papers/lattice-quantizer-records.pdf"><img src="https://img.shields.io/badge/Preprint-13_pp_PDF-8b5cf6?style=flat-square" alt="Preprint PDF"></a>
 </p>
 
 <!-- fleet:constellation:start -->
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar I · Geometry](https://jordanendres.com/records) · Related: [`lattice-simd`](https://github.com/inSeas0n/lattice-simd) · [`spherical-codes-records`](https://github.com/inSeas0n/spherical-codes-records) · [`lattice-covering-records`](https://github.com/inSeas0n/lattice-covering-records) · [Agent Index](llms.txt) · [All 16 Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
-# Lattice & Periodic Vector Quantizer Records (`v1.2.2`)
+# Lattice & Periodic Vector Quantizer Records (`v1.3.0`)
 
-This repository advances high-dimensional Euclidean vector quantization across two **strictly separated epistemic tiers**: (A) **Zero-Monte-Carlo mathematical proofs** certifying $`G(D_7^+) < G(E_7^{\ast})`$ in pure Lean 4 + Mathlib, $`G(\mathrm{NR}_{16}) < G(BW_{16})`$ via Arb/`__int128`/Lean 4, and Multi-Shell Deeb local optimality for $`\Lambda_{22}, \Lambda_{23}^{\ast}, \Lambda_{22}^{\ast}`$; and (B) **unbiased FP64 Monte Carlo empirical frontier records** for single lattices (`n = 17..23`) and multi-coset periodic quantizers beating single-lattice SOTA in `10` dimensions (`n = 7, 9..17`).
+This repository advances high-dimensional Euclidean vector quantization across two **strictly separated epistemic tiers**: (A) **Zero-Monte-Carlo mathematical proofs** certifying $`G(D_7^+) < G(E_7^{\ast})`$ in pure Lean 4 + Mathlib, $`G(\mathrm{NR}_{16}) < G(BW_{16})`$ via Arb/`__int128`/Lean 4, and Multi-Shell Deeb local optimality for $`\Lambda_{22}, \Lambda_{23}^{\ast}, \Lambda_{22}^{\ast}`$; and (B) **unbiased FP64 Monte Carlo empirical frontier records** for single lattices (`n = 17..23`, `10.87B` 19D benchmark, plus `32D`/`64D` Construction-C lattices) and multi-coset periodic non-lattice quantizers beating single-lattice SOTA in `11` dimensions (`n = 7, 9..17, 32`), including `BCH32_K32` (`0.0653361`) and `NR32_C_K8` (`0.0653426`) beating both $`BW_{32}`$ (`>111σ`) and Torquato's 32D generic upper bound (`>78σ`).
 
 > **Strict Epistemic Separation:** Zero-MC formal proofs (`docs/PROOFS.md`) and unbiased FP64 Monte Carlo estimates (`docs/RECORDS.md`) are never merged into combined certified totals; global *lattice* optimality remains open in $`n \ge 5`$.
 
 | Track / Result | Epistemic Tier | Verification Stack | Key Verified Bound / Estimate |
 | :--- | :---: | :--- | :--- |
 | **7D Separation $`G(D_7^+) < G(E_7^{\ast})`$** | `ZERO-MC PROOF` | 100% Pure Lean 4.36.0 + Mathlib (`0` Arb/C++) | $`G(D_7^+) = 178{,}751/2{,}457{,}600 < 72{,}747{,}945{,}969/10^{12} < G(E_7^{\ast})`$ (`19` Mathlib + `22` Init thms) |
-| **16D Separation $`G(\mathrm{NR}_{16}) < G(BW_{16})`$** | `ZERO-MC PROOF` | 400-bit Arb + `__int128` (`17.18B` boxes) + Lean 4 | $`G(\mathrm{NR}_{16}) \le 0.068106535 < 0.068124209 \le G(BW_{16})`$; exact $`\Theta(\mathrm{NR}_{16}) = 2\pi^8/315`$ |
+| **16D Separation $`G(\mathrm{NR}_{16}) < G(BW_{16})`$** | `ZERO-MC PROOF` | 400-bit Arb + `__int128` (`17.18B` boxes) + Lean 4 | $`G(\mathrm{NR}_{16}) \le 0.068106535 < 0.068124209 \le G(BW_{16})`$; exact $`\Theta(\mathrm{NR}_{16}) = 2\pi^8/315`$ (`37.57%` thinner) |
 | **Track 1A Multi-Shell Deeb** | `ZERO-MC PROOF` | Lean 4.36.0 (`18,303` jobs) + 400/160-bit Arb | Strict local min: $`\Lambda_{22}`$ (`>=+3.14%`), $`\Lambda_{23}^{\ast}`$ (`>=+1.54%`), $`\Lambda_{22}^{\ast}`$ (`>=+0.73%`) |
 | **CRN / Babai-CV Identities** | `ZERO-MC PROOF` | Pure `Init`-only Lean 4.36.0 (`0` axioms) | `11` estimator & $`\mathfrak{sl}(n)`$ descent theorems + failing negative gate |
-| **Single-Lattice Frontier (`n = 17..23`)** | `FP64 MONTE CARLO` | Exact Schnorr–Euchner CVP + Paired-CRN | 7 dims (`268.4M` $`n=17`$ agrees with Agrell $`z = -0.88`$; `11.6%`–`87.1%` CS85 gap closed) |
-| **Track 1B Periodic (`n = 7, 9..20`)** | `FP64 MONTE CARLO` | $`K`$-coset CVP + zero-CUDA NumPy cross-check | Beats single-lattice SOTA in `10` dims `n = 7, 9..17` (`8` new; `NR16` `-144.7σ`; `0/32` buckling) |
+| **Single-Lattice Frontier (`n = 17..23`)** | `FP64 MONTE CARLO` | Exact CVP + zero-tree-search RB (`10.87B` 19D) | 7 dims (`6.44B` $`n=17`$, `4.29B` $`n=18`$, `10.87B` $`n=19`$ = `0.067588466 ± 6.84e-8`); `11.6%`–`87.1%` CS85 gap closed |
+| **Track 1B Periodic (`n = 7, 9..20`)** | `FP64 MONTE CARLO` | $`K`$-coset CVP + `67.1M` `NR17` FWHT showdown | Beats single-lattice SOTA in `10` dims `n = 7, 9..17` (`NR16` `-144.7σ`, `NR17_3L` `0.0680906`); `18D–20D` SOTA holds |
+| **32D/64D Construction-C (`n = 32, 64`)** | `FP64 MONTE CARLO` | Exact warp-shuffle `RM(3,5)`/`RM(4,6)` DP (`<=7.1e-15`) | 32D: `BW32_idx2_d12` (`0.0655205`, `+25.8σ` < $`BW_{32}`$), non-lattice `BCH32_K32` (`0.0653361`, `+82.9σ` < Torquato UB) & `NR32_C_K8` (`0.0653426`); 64D: `L64_Tr3_Tr5_K1024` (`0.0627132`) |
 
 <p align="center">
   <picture>
@@ -61,7 +62,7 @@ lean lean/D7PlusSeparationCert.lean && ! lean lean/D7PlusSeparationCert_Neg.lean
 
 - **[`docs/PROOFS.md`](docs/PROOFS.md)** — Complete Zero-MC proof inventory (Track 1A Multi-Shell Deeb, $`G(\mathrm{NR}_{16}) < G(BW_{16})`$, exact $`\Theta(\mathrm{NR}_{16})`$, pure-Lean $`G(D_7^+) < G(E_7^{\ast})`$), matrix/codebook conventions, layout, and all 13 literature references.
 - **[`docs/RECORDS.md`](docs/RECORDS.md)** — Complete FP64 Monte Carlo numerical frontier tables (`n = 17..23` single-lattice, `268.4M` Agrell audit, Paired-CRN $`s^{\ast}`$ brackets, $`\mathrm{Aut}`$-irrep curvature, and all 13 Track 1B periodic quantizers).
-- **[`paper/main.tex`](paper/main.tex) ([14 pp PDF](https://jordanendres.com/papers/lattice-quantizer-records.pdf))** — arXiv-ready technical monograph (`CC-BY-4.0`).
+- **[`paper/main.tex`](paper/main.tex) ([13 pp PDF](https://jordanendres.com/papers/lattice-quantizer-records.pdf))** — arXiv-ready technical monograph (`CC-BY-4.0`).
 - **Sub-Package Proof Guides:** [`multishell_deeb/README.md`](multishell_deeb/README.md) · [`nr16_bw16_proof/README.md`](nr16_bw16_proof/README.md) · [`llms.txt`](llms.txt) · [`AGENTS.md`](AGENTS.md).
 
 ## Citation

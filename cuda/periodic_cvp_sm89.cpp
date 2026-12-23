@@ -10,6 +10,11 @@
 //   int pcvp_paired_crn_fp64(...);
 //   int pcvp_nr16_fwht_fp64(...);
 //   int pcvp_nr17_fwht_fp64(...);
+//   int pcvp_nr17_paired_crn_fp64(...);
+//   int pcvp_constC_32d_viterbi_fp64(...);
+//   int pcvp_constC_32d_eval_points_fp64(...);
+//   int pcvp_constC_64d_viterbi_fp64(...);
+//   int pcvp_constC_64d_eval_points_fp64(...);
 
 #define NOMINMAX
 #include <windows.h>
@@ -50,6 +55,11 @@ struct PeriodicCudaRuntime {
     CUfunction fn_paired_crn = nullptr;
     CUfunction fn_nr16_fwht = nullptr;
     CUfunction fn_nr17_fwht = nullptr;
+    CUfunction fn_nr17_crn = nullptr;
+    CUfunction fn_c32_viterbi = nullptr;
+    CUfunction fn_c32_points = nullptr;
+    CUfunction fn_c64_viterbi = nullptr;
+    CUfunction fn_c64_points = nullptr;
 
     int (*nvrtcCreateProgram)(nvrtcProgram*, const char*, const char*, int, const char* const*, const char* const*) = nullptr;
     int (*nvrtcCompileProgram)(nvrtcProgram, int, const char* const*) = nullptr;
@@ -92,6 +102,12 @@ struct PeriodicCudaRuntime {
     CUdeviceptr d_ltrans = 0;   size_t cap_ltrans = 0;
     CUdeviceptr d_loffs = 0;    size_t cap_loffs = 0;
     CUdeviceptr d_scales = 0;   size_t cap_scales = 0;
+    CUdeviceptr d_cfgM = 0;     size_t cap_cfgM = 0;
+    CUdeviceptr d_cfgtidx = 0;  size_t cap_cfgtidx = 0;
+    CUdeviceptr d_c32_cw = 0;   size_t cap_c32_cw = 0;
+    CUdeviceptr d_c32_cm = 0;   size_t cap_c32_cm = 0;
+    CUdeviceptr d_c32_pts = 0;  size_t cap_c32_pts = 0;
+    CUdeviceptr d_c32_out = 0;  size_t cap_c32_out = 0;
 
     template <typename F>
     bool load_sym(HMODULE m, const char* name, F& fn) {
@@ -116,11 +132,16 @@ struct PeriodicCudaRuntime {
             return 0;
         }
         if (!cu_path) return -4;
-        std::string nvrtc_dir = "C:\\Users\\jdend\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\cuda_v13";
+        std::string nvrtc_dir;
         char env_buf[MAX_PATH] = {};
-        DWORD n = GetEnvironmentVariableA("LOCALAPPDATA", env_buf, MAX_PATH);
+        DWORD n = GetEnvironmentVariableA("NVRTC_DIR", env_buf, MAX_PATH);
         if (n > 0 && n < MAX_PATH) {
-            nvrtc_dir = std::string(env_buf) + "\\Programs\\Ollama\\lib\\ollama\\cuda_v13";
+            nvrtc_dir = std::string(env_buf);
+        } else {
+            n = GetEnvironmentVariableA("LOCALAPPDATA", env_buf, MAX_PATH);
+            if (n > 0 && n < MAX_PATH) {
+                nvrtc_dir = std::string(env_buf) + "\\Programs\\Ollama\\lib\\ollama\\cuda_v13";
+            }
         }
         SetDllDirectoryA(nvrtc_dir.c_str());
         h_builtins = LoadLibraryA((nvrtc_dir + "\\nvrtc-builtins64_130.dll").c_str());
@@ -204,6 +225,21 @@ struct PeriodicCudaRuntime {
         if ((rc = cuModuleGetFunction(&fn_nr17_fwht, mod, "nr17_multilayer_fwht_fp64")) != 0) {
             cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -15;
         }
+        if ((rc = cuModuleGetFunction(&fn_nr17_crn, mod, "nr17_paired_crn_fwht_fp64")) != 0) {
+            cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -16;
+        }
+        if ((rc = cuModuleGetFunction(&fn_c32_viterbi, mod, "constC_32d_viterbi_fp64")) != 0) {
+            cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -17;
+        }
+        if ((rc = cuModuleGetFunction(&fn_c32_points, mod, "constC_32d_eval_points_fp64")) != 0) {
+            cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -18;
+        }
+        if ((rc = cuModuleGetFunction(&fn_c64_viterbi, mod, "constC_64d_viterbi_fp64")) != 0) {
+            cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -19;
+        }
+        if ((rc = cuModuleGetFunction(&fn_c64_points, mod, "constC_64d_eval_points_fp64")) != 0) {
+            cuCtxDestroy_v2(ctx); ctx = nullptr; mod = nullptr; return -20;
+        }
 
         initialized = true;
         ref_count = 1;
@@ -233,6 +269,12 @@ struct PeriodicCudaRuntime {
         free_buf(d_ltrans, cap_ltrans);
         free_buf(d_loffs, cap_loffs);
         free_buf(d_scales, cap_scales);
+        free_buf(d_cfgM, cap_cfgM);
+        free_buf(d_cfgtidx, cap_cfgtidx);
+        free_buf(d_c32_cw, cap_c32_cw);
+        free_buf(d_c32_cm, cap_c32_cm);
+        free_buf(d_c32_pts, cap_c32_pts);
+        free_buf(d_c32_out, cap_c32_out);
         if (ctx) cuCtxDestroy_v2(ctx);
         ctx = nullptr;
         mod = nullptr;
@@ -241,6 +283,11 @@ struct PeriodicCudaRuntime {
         fn_paired_crn = nullptr;
         fn_nr16_fwht = nullptr;
         fn_nr17_fwht = nullptr;
+        fn_nr17_crn = nullptr;
+        fn_c32_viterbi = nullptr;
+        fn_c32_points = nullptr;
+        fn_c64_viterbi = nullptr;
+        fn_c64_points = nullptr;
         initialized = false;
         ref_count = 0;
     }
@@ -658,6 +705,361 @@ __declspec(dllexport) int pcvp_nr17_fwht_fp64(
     if (rc != 0) return rc;
 
     if ((rc = g_rt.cuMemcpyDtoH_v2(scale_stats_out, g_rt.d_stats, sz_st)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int pcvp_nr17_paired_crn_fp64(
+    int num_configs,
+    int num_blocks,
+    int threads_per_block,
+    int pairs_per_thread,
+    uint64_t base_seed,
+    const uint32_t* all_trans_in,
+    const int32_t* cfg_M_in,
+    const int32_t* cfg_tidx_in,
+    const double* cfg_offs_in,
+    const double* cfg_period_in,
+    double* cfg_stats_out,
+    double* out_ms
+) {
+    std::lock_guard<std::mutex> lock(g_rt.mu);
+    if (!g_rt.initialized) return -100;
+    if (num_configs < 1 || num_configs > 12 || num_blocks < 1 ||
+        threads_per_block < 1 || threads_per_block > 1024 || pairs_per_thread < 1) {
+        return -101;
+    }
+    if (!all_trans_in || !cfg_M_in || !cfg_tidx_in || !cfg_offs_in || !cfg_period_in || !cfg_stats_out) {
+        return -102;
+    }
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t sz_tr = 8 * sizeof(uint32_t);
+    size_t sz_M = (size_t)num_configs * sizeof(int32_t);
+    size_t sz_ti = (size_t)num_configs * 8 * sizeof(int32_t);
+    size_t sz_of = (size_t)num_configs * 8 * sizeof(double);
+    size_t sz_pe = (size_t)num_configs * sizeof(double);
+    size_t sz_st = (size_t)num_configs * 5 * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_ltrans, g_rt.cap_ltrans, sz_tr)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_cfgM, g_rt.cap_cfgM, sz_M)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_cfgtidx, g_rt.cap_cfgtidx, sz_ti)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_loffs, g_rt.cap_loffs, sz_of)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_scales, g_rt.cap_scales, sz_pe)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_stats, g_rt.cap_stats, sz_st)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_ltrans, all_trans_in, sz_tr)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_cfgM, cfg_M_in, sz_M)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_cfgtidx, cfg_tidx_in, sz_ti)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_loffs, cfg_offs_in, sz_of)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_scales, cfg_period_in, sz_pe)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_st)) != 0) return rc;
+
+    void* args[] = {
+        &num_configs, &pairs_per_thread, &base_seed,
+        &g_rt.d_ltrans, &g_rt.d_cfgM, &g_rt.d_cfgtidx,
+        &g_rt.d_loffs, &g_rt.d_scales, &g_rt.d_stats
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_nr17_crn,
+        (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        0u, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(cfg_stats_out, g_rt.d_stats, sz_st)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int pcvp_constC_32d_viterbi_fp64(
+    int num_configs,
+    int num_codewords,
+    int num_blocks,
+    int threads_per_block,
+    int pairs_per_warp,
+    uint64_t base_seed,
+    const uint32_t* codewords_in,
+    const uint32_t* cfg_masks_in,
+    const double* inv_norm_in,
+    double* cfg_stats_out,
+    double* out_ms
+) {
+    std::lock_guard<std::mutex> lock(g_rt.mu);
+    if (!g_rt.initialized) return -100;
+    if (num_configs < 1 || num_configs > 16 || num_codewords < 1 || num_codewords > 65536 ||
+        num_blocks < 1 || threads_per_block < 32 || threads_per_block > 1024 ||
+        (threads_per_block & 31) != 0 || pairs_per_warp < 1) {
+        return -101;
+    }
+    if (!codewords_in || !cfg_masks_in || !inv_norm_in || !cfg_stats_out) return -102;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t sz_cw = (size_t)num_codewords * sizeof(uint32_t);
+    size_t sz_in = (size_t)num_configs * sizeof(double);
+    size_t sz_st = (size_t)num_configs * 5 * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_cw, g_rt.cap_c32_cw, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_cm, g_rt.cap_c32_cm, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_scales, g_rt.cap_scales, sz_in)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_stats, g_rt.cap_stats, sz_st)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_cw, codewords_in, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_cm, cfg_masks_in, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_scales, inv_norm_in, sz_in)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_st)) != 0) return rc;
+
+    void* args[] = {
+        &num_configs, &num_codewords, &pairs_per_warp, &base_seed,
+        &g_rt.d_c32_cw, &g_rt.d_c32_cm, &g_rt.d_scales, &g_rt.d_stats
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_c32_viterbi,
+        (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        0u, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(cfg_stats_out, g_rt.d_stats, sz_st)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int pcvp_constC_32d_eval_points_fp64(
+    int num_points,
+    int num_configs,
+    int num_codewords,
+    const double* points_in,
+    const uint32_t* codewords_in,
+    const uint32_t* cfg_masks_in,
+    double* d2_out,
+    double* out_ms
+) {
+    std::lock_guard<std::mutex> lock(g_rt.mu);
+    if (!g_rt.initialized) return -100;
+    if (num_points < 1 || num_configs < 1 || num_configs > 16 ||
+        num_codewords < 1 || num_codewords > 65536) {
+        return -101;
+    }
+    if (!points_in || !codewords_in || !cfg_masks_in || !d2_out) return -102;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t sz_pts = (size_t)num_points * 32 * sizeof(double);
+    size_t sz_cw = (size_t)num_codewords * sizeof(uint32_t);
+    size_t sz_out = (size_t)num_points * (size_t)num_configs * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_pts, g_rt.cap_c32_pts, sz_pts)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_cw, g_rt.cap_c32_cw, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_cm, g_rt.cap_c32_cm, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_out, g_rt.cap_c32_out, sz_out)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_pts, points_in, sz_pts)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_cw, codewords_in, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_cm, cfg_masks_in, sz_cw)) != 0) return rc;
+
+    int warps_per_block = 4;
+    int threads_per_block = warps_per_block * 32;
+    int num_blocks = (num_points + warps_per_block - 1) / warps_per_block;
+
+    void* args[] = {
+        &num_points, &num_configs, &num_codewords,
+        &g_rt.d_c32_pts, &g_rt.d_c32_cw, &g_rt.d_c32_cm, &g_rt.d_c32_out
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_c32_points,
+        (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        0u, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(d2_out, g_rt.d_c32_out, sz_out)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int pcvp_constC_64d_viterbi_fp64(
+    int num_configs,
+    int num_codewords,
+    int num_blocks,
+    int threads_per_block,
+    int pairs_per_warp,
+    uint64_t base_seed,
+    const uint64_t* codewords_in,
+    const uint32_t* cfg_masks_in,
+    const double* inv_norm_in,
+    double* cfg_stats_out,
+    double* out_ms
+) {
+    std::lock_guard<std::mutex> lock(g_rt.mu);
+    if (!g_rt.initialized) return -100;
+    if (num_configs < 1 || num_configs > 8 || num_codewords < 1 || num_codewords > 131072 ||
+        num_blocks < 1 || threads_per_block < 32 || threads_per_block > 1024 ||
+        (threads_per_block & 31) != 0 || pairs_per_warp < 1) {
+        return -101;
+    }
+    if (!codewords_in || !cfg_masks_in || !inv_norm_in || !cfg_stats_out) return -102;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t sz_cw = (size_t)num_codewords * sizeof(uint64_t);
+    size_t sz_cm = (size_t)num_codewords * sizeof(uint32_t);
+    size_t sz_in = (size_t)num_configs * sizeof(double);
+    size_t sz_st = (size_t)num_configs * 5 * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_cw, g_rt.cap_c32_cw, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_cm, g_rt.cap_c32_cm, sz_cm)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_scales, g_rt.cap_scales, sz_in)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_stats, g_rt.cap_stats, sz_st)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_cw, codewords_in, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_cm, cfg_masks_in, sz_cm)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_scales, inv_norm_in, sz_in)) != 0) return rc;
+    if ((rc = g_rt.cuMemsetD8_v2(g_rt.d_stats, 0, sz_st)) != 0) return rc;
+
+    void* args[] = {
+        &num_configs, &num_codewords, &pairs_per_warp, &base_seed,
+        &g_rt.d_c32_cw, &g_rt.d_c32_cm, &g_rt.d_scales, &g_rt.d_stats
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_c64_viterbi,
+        (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        0u, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(cfg_stats_out, g_rt.d_stats, sz_st)) != 0) return rc;
+    return 0;
+}
+
+__declspec(dllexport) int pcvp_constC_64d_eval_points_fp64(
+    int num_points,
+    int num_configs,
+    int num_codewords,
+    const double* points_in,
+    const uint64_t* codewords_in,
+    const uint32_t* cfg_masks_in,
+    double* d2_out,
+    double* out_ms
+) {
+    std::lock_guard<std::mutex> lock(g_rt.mu);
+    if (!g_rt.initialized) return -100;
+    if (num_points < 1 || num_configs < 1 || num_configs > 8 ||
+        num_codewords < 1 || num_codewords > 131072) {
+        return -101;
+    }
+    if (!points_in || !codewords_in || !cfg_masks_in || !d2_out) return -102;
+    g_rt.cuCtxSetCurrent(g_rt.ctx);
+
+    size_t sz_pts = (size_t)num_points * 64 * sizeof(double);
+    size_t sz_cw = (size_t)num_codewords * sizeof(uint64_t);
+    size_t sz_cm = (size_t)num_codewords * sizeof(uint32_t);
+    size_t sz_out = (size_t)num_points * (size_t)num_configs * sizeof(double);
+
+    int rc = 0;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_pts, g_rt.cap_c32_pts, sz_pts)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_cw, g_rt.cap_c32_cw, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_cm, g_rt.cap_c32_cm, sz_cm)) != 0) return rc;
+    if ((rc = g_rt.ensure_buf(g_rt.d_c32_out, g_rt.cap_c32_out, sz_out)) != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_pts, points_in, sz_pts)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_cw, codewords_in, sz_cw)) != 0) return rc;
+    if ((rc = g_rt.cuMemcpyHtoD_v2(g_rt.d_c32_cm, cfg_masks_in, sz_cm)) != 0) return rc;
+
+    int warps_per_block = 4;
+    int threads_per_block = warps_per_block * 32;
+    int num_blocks = (num_points + warps_per_block - 1) / warps_per_block;
+
+    void* args[] = {
+        &num_points, &num_configs, &num_codewords,
+        &g_rt.d_c32_pts, &g_rt.d_c32_cw, &g_rt.d_c32_cm, &g_rt.d_c32_out
+    };
+
+    CUevent ev0 = nullptr, ev1 = nullptr;
+    g_rt.cuEventCreate(&ev0, 0);
+    g_rt.cuEventCreate(&ev1, 0);
+    g_rt.cuEventRecord(ev0, nullptr);
+
+    rc = g_rt.cuLaunchKernel(
+        g_rt.fn_c64_points,
+        (unsigned)num_blocks, 1, 1,
+        (unsigned)threads_per_block, 1, 1,
+        0u, nullptr, args, nullptr
+    );
+    if (rc == 0) {
+        g_rt.cuEventRecord(ev1, nullptr);
+        rc = g_rt.cuEventSynchronize(ev1);
+        float ms = 0.0f;
+        g_rt.cuEventElapsedTime(&ms, ev0, ev1);
+        if (out_ms) *out_ms = (double)ms;
+    }
+    g_rt.cuEventDestroy_v2(ev0);
+    g_rt.cuEventDestroy_v2(ev1);
+    if (rc != 0) return rc;
+
+    if ((rc = g_rt.cuMemcpyDtoH_v2(d2_out, g_rt.d_c32_out, sz_out)) != 0) return rc;
     return 0;
 }
 

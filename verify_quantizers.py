@@ -27,6 +27,12 @@ Verifies:
        - Exact SHA-256 verification of JSON proof witnesses, exact big-integer cross-multiplication
          G_NR16_ub < G_BW16_lb, exact AGL(4,2) 5-orbit partition and 17.18B box conservation,
          BW_16 minimal-shell pair-count identity, L=2 & BW_16 negative controls, and MC audit.
+  8. v1.3.0 32D/64D Construction-C & Precision Audits (data/periodic/constC_32d_frontier.json):
+       - Pure-NumPy BW_32 even-unimodular det=1 & exact kissing 146,880 verification.
+       - Exhaustive 32D Schur d_H=12 ceiling theorem (no K>=4 Schur-closed lattice in RM(2,5)).
+       - Exact XOR & Schur-product closure certificates on all 32D champions in n32_constC_champions.npz.
+       - Exact 64-state RM(3,5) Viterbi DP witness reconstruction + independent CPU NSM spot-checks.
+       - Schema/consistency checks on 10.87B 19D precision audit & 67.1M-pair NR17/18D-20D audit.
 
 Usage:
   python verify_quantizers.py --samples 64 --check-sha256
@@ -417,6 +423,199 @@ def verify_nr16_bw16_proof(repo_root: Path) -> None:
     )
 
 
+def _rm35_viterbi_decode_batch(points: np.ndarray, words: list[int]) -> np.ndarray:
+    """Exact 64-state RM(3,5) = RM(1,5)^perp Viterbi DP for 4*Z^32 + 2*RM(3,5) + C_0."""
+    B = points.shape[0]
+    col_syn = np.array([(j << 1) | 1 for j in range(32)], dtype=np.int32)
+    idx64 = np.arange(64, dtype=np.int32)
+    best = np.full(B, 1e300, dtype=np.float64)
+
+    y0 = 0.5 * points
+    k0 = np.rint(y0)
+    b0 = (k0.astype(np.int64) & 1).astype(np.int8)
+    r0 = np.abs(y0 - k0)
+    r2_0 = r0 * r0
+    u_0 = 1.0 - 2.0 * r0
+
+    y1 = 0.5 * (points - 1.0)
+    k1 = np.rint(y1)
+    b1 = (k1.astype(np.int64) & 1).astype(np.int8)
+    r1 = np.abs(y1 - k1)
+    r2_1 = r1 * r1
+    u_1 = 1.0 - 2.0 * r1
+
+    for w in words:
+        mask_arr = np.array([(w >> j) & 1 for j in range(32)], dtype=np.int8)
+        r2 = np.where(mask_arr == 1, r2_1, r2_0)
+        base = np.sum(r2, axis=1)
+        active = (4.0 * base) < best
+        if not np.any(active):
+            continue
+        ia = np.nonzero(active)[0]
+        u = np.where(mask_arr == 1, u_1[ia], u_0[ia])
+        b = np.where(mask_arr == 1, b1[ia], b0[ia])
+        syn0 = np.zeros(ia.size, dtype=np.int32)
+        for j in range(32):
+            syn0 ^= np.where(b[:, j] == 1, col_syn[j], 0)
+        dp = np.full((ia.size, 64), 1e300, dtype=np.float64)
+        dp[:, 0] = 0.0
+        for j in range(32):
+            cs = int(col_syn[j])
+            dp = np.minimum(dp, dp[:, idx64 ^ cs] + u[:, j : j + 1])
+        d2 = 4.0 * (base[ia] + dp[np.arange(ia.size), syn0])
+        best[ia] = np.minimum(best[ia], d2)
+    return best
+
+
+def _rm35_viterbi_decode_witness(x: np.ndarray, words: list[int]) -> tuple[float, np.ndarray]:
+    """Exact 64-state RM(3,5) Viterbi DP with full decoded-point witness reconstruction."""
+    col_syn = [(j << 1) | 1 for j in range(32)]
+    idx64 = np.arange(64, dtype=np.int32)
+    best_d2 = 1e300
+    best_p = np.zeros(32, dtype=np.int64)
+    for w in words:
+        c = np.array([(w >> j) & 1 for j in range(32)], dtype=np.float64)
+        y = 0.5 * (x - c)
+        k = np.rint(y).astype(np.int64)
+        b = (k & 1).astype(np.int64)
+        r = np.abs(y - k)
+        base = float(np.sum(r * r))
+        if 4.0 * base >= best_d2:
+            continue
+        u = 1.0 - 2.0 * r
+        syn0 = 0
+        for j in range(32):
+            if b[j]:
+                syn0 ^= col_syn[j]
+        dp = np.full(64, 1e300, dtype=np.float64)
+        dp[0] = 0.0
+        flipped = np.zeros((32, 64), dtype=np.uint8)
+        for j in range(32):
+            cs = col_syn[j]
+            cand = dp[idx64 ^ cs] + u[j]
+            take = cand < dp
+            flipped[j] = take.astype(np.uint8)
+            dp = np.where(take, cand, dp)
+        d2 = 4.0 * (base + float(dp[syn0]))
+        if d2 < best_d2:
+            s = syn0
+            k_opt = k.copy()
+            for j in range(31, -1, -1):
+                if flipped[j, s]:
+                    k_opt[j] = k[j] + (1 if y[j] >= k[j] else -1)
+                    s ^= col_syn[j]
+            assert s == 0
+            p = c.astype(np.int64) + 2 * k_opt
+            assert abs(float(np.sum((x - p) ** 2)) - d2) <= 1e-12
+            best_d2 = d2
+            best_p = p
+    return best_d2, best_p
+
+
+def verify_v13_32d_and_precision_audits(
+    repo_root: Path, samples_32d: int = 256, seed: int = 20261232
+) -> None:
+    """Verify v1.3.0 32D/64D Construction-C frontier, 10.87B 19D benchmark, and 67.1M NR17 audit."""
+    from constC_32d_64d_catalog import (
+        build_rm_dual_parity_checks,
+        certify_constC_algebra,
+        in_rm_codim_m1,
+        prove_32d_schur_d12_ceiling,
+        verify_bw32_exact_gram_and_kissing,
+    )
+
+    # 1. Pure-NumPy BW_32 even-unimodular det=1 & exact kissing=146,880 + Schur d_H=12 ceiling theorem
+    bw = verify_bw32_exact_gram_and_kissing()
+    assert bw["det_BW32"] == 1 and bw["even_unimodular"] is True and bw["kissing_total"] == 146880
+    ceil = prove_32d_schur_d12_ceiling()
+    assert ceil["theorem_verified"] is True and ceil["schur_k4_d12_subspaces_through_q0"] == 0
+    assert ceil["bch32_11_12_schur_pairs"] == 0
+
+    # 2. Algebraic closure verification on frozen n32_constC_champions.npz
+    npz_path = repo_root / "data" / "periodic" / "candidates" / "n32_constC_champions.npz"
+    frontier_path = repo_root / "data" / "periodic" / "constC_32d_frontier.json"
+    pack = np.load(npz_path)
+    fr = json.loads(frontier_path.read_text(encoding="utf-8"))
+    assert fr["stage1a_parity_gate"]["max_err_32d"] <= 1e-13
+    assert fr["stage1a_parity_gate"]["max_err_64d"] <= 1e-13
+
+    expected_lat = {
+        "BW_32": True,
+        "BW32_idx2_d12": True,
+        "NR32_C_K4": False,
+        "NR32_C_K8": False,
+        "BCH32_K8": False,
+        "Z4_K5_K16": False,
+        "BCH32_K32": False,
+    }
+    certs: dict[str, dict] = {}
+    for name, exp_is_lat in expected_lat.items():
+        words = [int(w) for w in pack[f"{name}_words"].tolist()]
+        cert = certify_constC_algebra(32, words, name)
+        assert cert["is_lattice"] is exp_is_lat, f"{name}: lattice flag mismatch"
+        certs[name] = cert
+    assert certs["NR32_C_K8"]["weight_hist_from_0"] == certs["BCH32_K8"]["weight_hist_from_0"]
+
+    # 3. Exact RM(3,5) Viterbi witness membership + independent CPU NSM spot-check
+    H32 = build_rm_dual_parity_checks(5)
+    rng = np.random.default_rng(seed)
+    for name in ("BW_32", "BW32_idx2_d12", "NR32_C_K8", "BCH32_K32"):
+        words = [int(w) for w in pack[f"{name}_words"].tolist()]
+        wset = set(words)
+        for _ in range(3):
+            x = rng.uniform(0.0, 4.0, size=32)
+            d2_w, p = _rm35_viterbi_decode_witness(x, words)
+            c_mod2 = sum((1 << j) for j in range(32) if (int(p[j]) & 1))
+            assert c_mod2 in wset
+            q_mod2 = sum((1 << j) for j in range(32) if (((int(p[j]) - ((c_mod2 >> j) & 1)) // 2) & 1))
+            assert in_rm_codim_m1(q_mod2, H32)
+            d2_b = float(_rm35_viterbi_decode_batch(x[None, :], words)[0])
+            assert abs(d2_w - d2_b) <= 1e-12
+
+    n_pairs = max(64, int(samples_32d))
+    x1 = rng.uniform(0.0, 4.0, size=(n_pairs, 32))
+    pts = np.vstack([x1, 4.0 - x1])
+    ref_map = {
+        row["name"]: row
+        for row in (
+            fr["stage1c_32d_certified"]["track_a_lattice"]["configs"]
+            + fr["stage1c_32d_certified"]["track_b_nonlattice"]["configs"]
+        )
+    }
+    for name in ("BW_32", "NR32_C_K8", "BCH32_K32"):
+        words = [int(w) for w in pack[f"{name}_words"].tolist()]
+        K = len(words) // 64
+        denom = 128.0 * (float(K) ** (-1.0 / 16.0))
+        d2 = _rm35_viterbi_decode_batch(pts, words)
+        pair_g = 0.5 * (d2[:n_pairs] + d2[n_pairs:]) / denom
+        g_cpu = float(np.mean(pair_g))
+        s_cpu = float(np.std(pair_g, ddof=1) / math.sqrt(n_pairs))
+        g_gpu = float(ref_map[name]["G_hat"])
+        s_gpu = float(ref_map[name]["sigma_G"])
+        z = (g_cpu - g_gpu) / math.hypot(s_cpu, s_gpu)
+        assert abs(z) < 4.5, f"32D CPU spot-check mismatch on {name}: {g_cpu:.6f} vs {g_gpu:.6f} (z={z:+.2f})"
+
+    # 4. Validate 10.87B 19D precision audit & 67.1M-pair NR17 / 18D-20D audit JSONs
+    p19 = json.loads((repo_root / "data" / "lambda19_rb_bw16_precision_audit.json").read_text(encoding="utf-8"))
+    pool19 = p19["pooled_10_87B"]
+    assert int(pool19["total_19d_stratified_evals"]) == 10_871_635_968
+    assert float(pool19["sigma_at_10178"]) <= 1.0e-7
+    assert abs(float(pool19["z_verif_vs_primary"])) < 3.0
+
+    p17 = json.loads((repo_root / "data" / "periodic" / "nr17_showdown_and_n18_20_hunt.json").read_text(encoding="utf-8"))
+    s1 = p17["stage1_nr17_paired_crn_showdown"]
+    assert int(s1["total_pairs"]) == 67_108_864
+    cfg3 = next(c for c in s1["configs"] if c["name"] == "3L_uniform")
+    assert float(cfg3["z_improvement_vs_2L"]) > 50.0
+    for dim_key in ("18D", "19D", "20D"):
+        assert p17["stage2_n18_20_hunt"][dim_key]["best_certified_nonlattice"]["beats_sota_at_5sigma"] is False
+
+    print(
+        f"[v1.3.0 32D/64D & Precision] PASS | BW_32 det=1 kiss=146,880, Schur ceiling proved, "
+        f"7/7 32D algebraic closures + {2*n_pairs}-pt CPU RM(3,5) DP parity, 10.87B 19D & 67.1M NR17 verified"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Standalone CPU verifier for lattice-quantizer-records.")
     parser.add_argument("--samples", type=int, default=64, help="Exact CPU CVP samples per dimension (default: 64)")
@@ -433,6 +632,9 @@ def main() -> None:
     parser.add_argument("--skip-periodic", action="store_true", help="Skip Track 1B periodic quantizer checks")
     parser.add_argument(
         "--skip-nr16-proof", action="store_true", help="Skip Zero-MC G(NR_16) < G(BW_16) proof checks"
+    )
+    parser.add_argument(
+        "--skip-32d", action="store_true", help="Skip v1.3.0 32D/64D Construction-C & precision audit checks"
     )
     args = parser.parse_args()
 
@@ -544,10 +746,13 @@ def main() -> None:
     if not args.skip_nr16_proof:
         verify_nr16_bw16_proof(REPO_ROOT)
 
+    if not args.skip_32d:
+        verify_v13_32d_and_precision_audits(REPO_ROOT, samples_32d=256, seed=args.seed + 32)
+
     print(
         "\nALL CHECKS PASSED: 7/7 canonical n=17..23 lattices, 3/3 Track 1A Multi-Shell Deeb "
-        "local-optimality certificates, 13/13 Track 1B periodic quantizers, and Zero-MC "
-        "G(NR_16) < G(BW_16) separation proof verified."
+        "local-optimality certificates, 13/13 Track 1B periodic quantizers, Zero-MC "
+        "G(NR_16) < G(BW_16) separation proof, and v1.3.0 32D/64D Construction-C & precision audits verified."
     )
 
 

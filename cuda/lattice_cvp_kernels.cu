@@ -1083,3 +1083,251 @@ extern "C" __global__ void lambda18_rb_bw16_fp64(
         atomicAdd(&g_s_stats_out[idx], s_sred[idx]);
     }
 }
+
+// Kernel 7: Exact Zero-Tree-Search Stratified-3D BW16-Subtracted Lambda_19*(s) Evaluator.
+// Exact 32-coset D2^8 min-plus butterfly of L_bw = 2*D16 + RM(1,4) paired with 3x3x3 stratified
+// orthogonal BCC (sqrt(2)*D3*) closed-form 12-rint 3D decoder and exact Danskin pathwise dphi/ds.
+// Shared memory: (2 * MAX_S + 2 + MAX_S * 6) doubles = 258 doubles.
+extern "C" __global__ void lambda19_rb_bw16_fp64(
+    int num_s,
+    int samples_per_thread,
+    unsigned long long base_seed,
+    const double* __restrict__ g_s_grid,      // [num_s]
+    double* __restrict__ g_global_out,        // [3]: sum_qmin, sum_qmin2, count
+    double* __restrict__ g_s_stats_out        // [num_s, 6]: phi, phi2, phi*qmin, dphi, dphi2, dphi*qmin
+) {
+    extern __shared__ double smem[];
+    double* s_sgrid  = smem;                  // [MAX_S]
+    double* s_s2grid = s_sgrid + MAX_S;       // [MAX_S]
+    double* s_gred   = s_s2grid + MAX_S;      // [2]
+    double* s_sred   = s_gred + 2;            // [MAX_S * 6]
+
+    int tid = threadIdx.x;
+    for (int idx = tid; idx < num_s; idx += blockDim.x) {
+        double sv = g_s_grid[idx];
+        s_sgrid[idx] = sv;
+        s_s2grid[idx] = sv * sv;
+    }
+    for (int idx = tid; idx < 2; idx += blockDim.x) s_gred[idx] = 0.0;
+    for (int idx = tid; idx < num_s * 6; idx += blockDim.x) s_sred[idx] = 0.0;
+    __syncthreads();
+
+    unsigned long long gid = (unsigned long long)blockIdx.x * (unsigned long long)blockDim.x + (unsigned long long)tid;
+    unsigned long long rng = hash64(base_seed ^ hash64(gid + 0x517cc1b727220a95ULL));
+    unsigned long long inc = (hash64(gid ^ 0x94d049bb133111ebULL ^ (base_seed * 0x9e3779b97f4a7c15ULL)) | 1ULL);
+
+    double loc_qmin = 0.0;
+    double loc_qmin2 = 0.0;
+    double loc_phi[MAX_S];
+    double loc_phi2[MAX_S];
+    double loc_phi_q[MAX_S];
+    double loc_dphi[MAX_S];
+    double loc_dphi2[MAX_S];
+    double loc_dphi_q[MAX_S];
+    for (int j = 0; j < num_s; ++j) {
+        loc_phi[j] = 0.0;
+        loc_phi2[j] = 0.0;
+        loc_phi_q[j] = 0.0;
+        loc_dphi[j] = 0.0;
+        loc_dphi2[j] = 0.0;
+        loc_dphi_q[j] = 0.0;
+    }
+
+    double x[16];
+    double e_near[2][16];
+    double df_flip[2][16];
+
+    for (int s = 0; s < samples_per_thread; ++s) {
+        #pragma unroll
+        for (int i = 0; i < 16; ++i) x[i] = 4.0 * rand_u01_d(rng, inc);
+        double r3_0 = rand_u01_d(rng, inc);
+        double r3_1 = rand_u01_d(rng, inc);
+        double r3_2 = rand_u01_d(rng, inc);
+
+        unsigned int pm0 = 0u, pm1 = 0u;
+        bw16_prep_coords(x, e_near, df_flip, pm0, pm1);
+
+        double q16[8] = {1e300, 1e300, 1e300, 1e300, 1e300, 1e300, 1e300, 1e300};
+
+        // Exact 32-coset D2^8 3-stage min-plus butterfly for (gA, gB, gC)
+        for (int ci = 0; ci < 32; ++ci) {
+            unsigned int m = (ci < 16) ? RM14_POS16[ci] : (RM14_POS16[ci - 16] ^ 0xFFFFu);
+            unsigned int pbits = (pm1 & m) | (pm0 & (~m));
+
+            double ce[8], co[8];
+            #pragma unroll
+            for (int k = 0; k < 8; ++k) {
+                int i0 = 2 * k;
+                int i1 = i0 + 1;
+                int b0 = (m >> i0) & 1u;
+                int b1 = (m >> i1) & 1u;
+                double sb = e_near[b0][i0] + e_near[b1][i1];
+                double mb = fmin(df_flip[b0][i0], df_flip[b1][i1]);
+                unsigned int pk = ((pbits >> i0) ^ (pbits >> i1)) & 1u;
+                ce[k] = (pk == 0u) ? sb : (sb + mb);
+                co[k] = (pk == 1u) ? sb : (sb + mb);
+            }
+
+            // Stage 1: merge (2j, 2j+1) -> s1[j][p_sum][pC]
+            double s1[4][2][2];
+            #pragma unroll
+            for (int j = 0; j < 4; ++j) {
+                double a0 = ce[2 * j],     a1 = co[2 * j];
+                double b0 = ce[2 * j + 1], b1 = co[2 * j + 1];
+                s1[j][0][0] = a0 + b0;
+                s1[j][0][1] = a1 + b1;
+                s1[j][1][0] = a1 + b0;
+                s1[j][1][1] = a0 + b1;
+            }
+
+            // Stage 2: merge (0, 1) -> h0[ps][pb][pc], (2, 3) -> h1[ps][pb][pc]
+            double h0[2][2][2], h1[2][2][2];
+            #pragma unroll
+            for (int ps = 0; ps < 2; ++ps) {
+                #pragma unroll
+                for (int pb = 0; pb < 2; ++pb) {
+                    int pu = ps ^ pb;
+                    #pragma unroll
+                    for (int pc = 0; pc < 2; ++pc) {
+                        h0[ps][pb][pc] = fmin(s1[0][pu][0] + s1[1][pb][pc],
+                                              s1[0][pu][1] + s1[1][pb][pc ^ 1]);
+                        h1[ps][pb][pc] = fmin(s1[2][pu][0] + s1[3][pb][pc],
+                                              s1[2][pu][1] + s1[3][pb][pc ^ 1]);
+                    }
+                }
+            }
+
+            int c_pA = ((m & 1u) + ((m >> 8) & 1u) + (__popc(m & 0xFF00u) >> 1)) & 1;
+            int c_pB = ((m & 1u) + ((m >> 12) & 1u) + (__popc(m & 0xF0F0u) >> 1)) & 1;
+            int c_pC = ((m & 1u) + ((m >> 6) & 1u) + (__popc(m & 0xCCCCu) >> 1)) & 1;
+
+            // Stage 3: merge h0, h1 with p_sum0 == p_sum1 == pA_v
+            #pragma unroll
+            for (int pA_v = 0; pA_v < 2; ++pA_v) {
+                #pragma unroll
+                for (int pB_v = 0; pB_v < 2; ++pB_v) {
+                    #pragma unroll
+                    for (int pC_v = 0; pC_v < 2; ++pC_v) {
+                        double c00 = h0[pA_v][0][0] + h1[pA_v][pB_v][pC_v];
+                        double c01 = h0[pA_v][0][1] + h1[pA_v][pB_v][pC_v ^ 1];
+                        double c10 = h0[pA_v][1][0] + h1[pA_v][pB_v ^ 1][pC_v];
+                        double c11 = h0[pA_v][1][1] + h1[pA_v][pB_v ^ 1][pC_v ^ 1];
+                        double best = fmin(fmin(c00, c01), fmin(c10, c11));
+                        int slot = (pA_v ^ c_pA) + ((pB_v ^ c_pB) << 1) + ((pC_v ^ c_pC) << 2);
+                        if (best < q16[slot]) q16[slot] = best;
+                    }
+                }
+            }
+        }
+
+        double qmin = fmin(
+            fmin(fmin(q16[0], q16[1]), fmin(q16[2], q16[3])),
+            fmin(fmin(q16[4], q16[5]), fmin(q16[6], q16[7]))
+        );
+        double dq0 = q16[0] - qmin;
+        double dq1 = q16[1] - qmin;
+        double dq2 = q16[2] - qmin;
+        double dq3 = q16[3] - qmin;
+        double dq4 = q16[4] - qmin;
+        double dq5 = q16[5] - qmin;
+        double dq6 = q16[6] - qmin;
+        double dq7 = q16[7] - qmin;
+        loc_qmin += qmin;
+        loc_qmin2 += qmin * qmin;
+
+        // Precompute 1D residuals for 3x3x3 stratified orthogonal BCC on [0, 2)^3 (36 rints total)
+        double d2_0[3][4], d2_1[3][4], d2_2[3][4];
+        #pragma unroll
+        for (int idx = 0; idx < 3; ++idx) {
+            double u0 = (2.0 / 3.0) * (r3_0 + (double)idx);
+            double u1 = (2.0 / 3.0) * (r3_1 + (double)idx);
+            double u2 = (2.0 / 3.0) * (r3_2 + (double)idx);
+            #pragma unroll
+            for (int q = 0; q < 4; ++q) {
+                double sh = 0.5 * (double)q;
+                double w0 = u0 - sh; double r0 = w0 - 2.0 * rint(w0 * 0.5); d2_0[idx][q] = r0 * r0;
+                double w1 = u1 - sh; double r1 = w1 - 2.0 * rint(w1 * 0.5); d2_1[idx][q] = r1 * r1;
+                double w2 = u2 - sh; double r2 = w2 - 2.0 * rint(w2 * 0.5); d2_2[idx][q] = r2 * r2;
+            }
+        }
+
+        double phi_acc[MAX_S];
+        double q3_acc[MAX_S];
+        for (int j = 0; j < num_s; ++j) {
+            phi_acc[j] = 0.0;
+            q3_acc[j] = 0.0;
+        }
+
+        // Exact 3x3x3 = 27-point stratification (gcd(3,2)=1 => zero (1,1,1)-aliasing redundancy!)
+        for (int ia = 0; ia < 3; ++ia) {
+            for (int ib = 0; ib < 3; ++ib) {
+                for (int ic = 0; ic < 3; ++ic) {
+                    double q3u[8];
+                    q3u[0] = 2.0 * fmin(d2_0[ia][0] + d2_1[ib][0] + d2_2[ic][0],
+                                        d2_0[ia][2] + d2_1[ib][2] + d2_2[ic][2]);
+                    q3u[1] = 2.0 * fmin(d2_0[ia][1] + d2_1[ib][1] + d2_2[ic][1],
+                                        d2_0[ia][3] + d2_1[ib][3] + d2_2[ic][3]);
+                    q3u[2] = 2.0 * fmin(d2_0[ia][0] + d2_1[ib][2] + d2_2[ic][0],
+                                        d2_0[ia][2] + d2_1[ib][0] + d2_2[ic][2]);
+                    q3u[3] = 2.0 * fmin(d2_0[ia][1] + d2_1[ib][3] + d2_2[ic][1],
+                                        d2_0[ia][3] + d2_1[ib][1] + d2_2[ic][3]);
+                    q3u[4] = 2.0 * fmin(d2_0[ia][3] + d2_1[ib][1] + d2_2[ic][1],
+                                        d2_0[ia][1] + d2_1[ib][3] + d2_2[ic][3]);
+                    q3u[5] = 2.0 * fmin(d2_0[ia][0] + d2_1[ib][2] + d2_2[ic][2],
+                                        d2_0[ia][2] + d2_1[ib][0] + d2_2[ic][0]);
+                    q3u[6] = 2.0 * fmin(d2_0[ia][3] + d2_1[ib][3] + d2_2[ic][1],
+                                        d2_0[ia][1] + d2_1[ib][1] + d2_2[ic][3]);
+                    q3u[7] = 2.0 * fmin(d2_0[ia][0] + d2_1[ib][0] + d2_2[ic][2],
+                                        d2_0[ia][2] + d2_1[ib][2] + d2_2[ic][0]);
+
+                    for (int j = 0; j < num_s; ++j) {
+                        double s2 = s_s2grid[j];
+                        double bv = fma(s2, q3u[0], dq0); double bq = q3u[0];
+                        double v1 = fma(s2, q3u[1], dq1); if (v1 < bv) { bv = v1; bq = q3u[1]; }
+                        double v2 = fma(s2, q3u[2], dq2); if (v2 < bv) { bv = v2; bq = q3u[2]; }
+                        double v3 = fma(s2, q3u[3], dq3); if (v3 < bv) { bv = v3; bq = q3u[3]; }
+                        double v4 = fma(s2, q3u[4], dq4); if (v4 < bv) { bv = v4; bq = q3u[4]; }
+                        double v5 = fma(s2, q3u[5], dq5); if (v5 < bv) { bv = v5; bq = q3u[5]; }
+                        double v6 = fma(s2, q3u[6], dq6); if (v6 < bv) { bv = v6; bq = q3u[6]; }
+                        double v7 = fma(s2, q3u[7], dq7); if (v7 < bv) { bv = v7; bq = q3u[7]; }
+                        phi_acc[j] += bv;
+                        q3_acc[j] += bq;
+                    }
+                }
+            }
+        }
+
+        for (int j = 0; j < num_s; ++j) {
+            double phi = phi_acc[j] * (1.0 / 27.0);
+            double dphi = (2.0 * s_sgrid[j] * (1.0 / 27.0)) * q3_acc[j];
+            loc_phi[j] += phi;
+            loc_phi2[j] += phi * phi;
+            loc_phi_q[j] += phi * qmin;
+            loc_dphi[j] += dphi;
+            loc_dphi2[j] += dphi * dphi;
+            loc_dphi_q[j] += dphi * qmin;
+        }
+    }
+
+    atomicAdd(&s_gred[0], loc_qmin);
+    atomicAdd(&s_gred[1], loc_qmin2);
+    for (int j = 0; j < num_s; ++j) {
+        double* dst = s_sred + j * 6;
+        atomicAdd(&dst[0], loc_phi[j]);
+        atomicAdd(&dst[1], loc_phi2[j]);
+        atomicAdd(&dst[2], loc_phi_q[j]);
+        atomicAdd(&dst[3], loc_dphi[j]);
+        atomicAdd(&dst[4], loc_dphi2[j]);
+        atomicAdd(&dst[5], loc_dphi_q[j]);
+    }
+    __syncthreads();
+
+    if (tid == 0) {
+        atomicAdd(&g_global_out[0], s_gred[0]);
+        atomicAdd(&g_global_out[1], s_gred[1]);
+        atomicAdd(&g_global_out[2], (double)((unsigned long long)blockDim.x * (unsigned long long)samples_per_thread));
+    }
+    for (int idx = tid; idx < num_s * 6; idx += blockDim.x) {
+        atomicAdd(&g_s_stats_out[idx], s_sred[idx]);
+    }
+}
