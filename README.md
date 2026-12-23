@@ -2,24 +2,24 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Lattice and Periodic Quantizer Records (v1.2.1: Single-Lattice n = 17..23, Track 1A Zero-MC Multi-Shell Deeb Proofs, Track 1B Multi-Coset Periodic Quantizers n = 7, 9..20, and Zero-MC Proofs G(NR_16) < G(BW_16) and G(D_7^+) < G(E_7^*))" src="assets/hero-light.svg" width="100%">
+    <img alt="Lattice and Periodic Quantizer Records (v1.2.2: Single-Lattice n = 17..23, Track 1A Zero-MC Multi-Shell Deeb Proofs, Track 1B Multi-Coset Periodic Quantizers n = 7, 9..20, and Zero-MC Proofs G(NR_16) < G(BW_16) and G(D_7^+) < G(E_7^*))" src="assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.2.1"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.2.1"></a>
-  <a href="https://doi.org/10.5281/zenodo.25100226"><img src="https://img.shields.io/badge/v1.2.1_DOI-10.5281%2Fzenodo.25100226-e5a000?style=flat-square" alt="v1.2.1 DOI"></a>
+  <a href="https://github.com/inSeas0n/lattice-quantizer-records/releases/tag/v1.2.2"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-quantizer-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.2.2"></a>
+  <a href="https://doi.org/10.5281/zenodo.25025975"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25025975-e5a000?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/lattice-quantizer-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/lattice-quantizer-records/verify.yml?branch=main&style=flat-square&label=CI" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0_%2F_Apache--2.0_%2F_CC--BY-3085ff?style=flat-square" alt="Hybrid License"></a>
   <a href="https://jordanendres.com/records#lattice-quantizers"><img src="https://img.shields.io/badge/Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
-  <a href="https://jordanendres.com/papers/lattice-quantizer-records.pdf"><img src="https://img.shields.io/badge/Preprint-14_pp_PDF-8b5cf6?style=flat-square" alt="Preprint PDF"></a>
+  <a href="https://jordanendres.com/papers/lattice-quantizer-records.pdf"><img src="https://img.shields.io/badge/Preprint-11_pp_PDF-8b5cf6?style=flat-square" alt="Preprint PDF"></a>
 </p>
 
 <!-- fleet:constellation:start -->
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar I · Geometry](https://jordanendres.com/records) · Related: [`lattice-simd`](https://github.com/inSeas0n/lattice-simd) · [`spherical-codes-records`](https://github.com/inSeas0n/spherical-codes-records) · [`lattice-covering-records`](https://github.com/inSeas0n/lattice-covering-records) · [Agent Index](llms.txt) · [All 16 Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
-# Lattice & Periodic Vector Quantizer Records (`v1.2.1`)
+# Lattice & Periodic Vector Quantizer Records (`v1.2.2`)
 
 This repository advances high-dimensional Euclidean vector quantization across two **strictly separated epistemic tiers**: (A) **Zero-Monte-Carlo mathematical proofs** certifying $`G(D_7^+) < G(E_7^{\ast})`$ in pure Lean 4 + Mathlib, $`G(\mathrm{NR}_{16}) < G(BW_{16})`$ via Arb/`__int128`/Lean 4, and Multi-Shell Deeb local optimality for $`\Lambda_{22}, \Lambda_{23}^{\ast}, \Lambda_{22}^{\ast}`$; and (B) **unbiased FP64 Monte Carlo empirical frontier records** for single lattices (`n = 17..23`) and multi-coset periodic quantizers beating single-lattice SOTA in `10` dimensions (`n = 7, 9..17`).
 

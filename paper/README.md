@@ -1,6 +1,6 @@
 # Preprint Manuscript (`paper/`)
 
-This directory contains the arXiv-ready LaTeX preprint source for **v1.2.1** of `lattice-quantizer-records`, licensed under **CC-BY-4.0** (see [`../LICENSE-DOCS-CC-BY-4.0`](../LICENSE-DOCS-CC-BY-4.0)).
+This directory contains the arXiv-ready LaTeX preprint source for **v1.2.2** of `lattice-quantizer-records`, licensed under **CC-BY-4.0** (see [`../LICENSE-DOCS-CC-BY-4.0`](../LICENSE-DOCS-CC-BY-4.0)).
 
 ## Files
 
