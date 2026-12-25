@@ -137,10 +137,14 @@ def test_lean_lexical_hygiene_all_modules() -> None:
             for fname in filenames:
                 if fname.endswith(".lean"):
                     lean_files.append(Path(dirpath) / fname)
-    assert len(lean_files) >= 39
+    assert len(lean_files) >= 43
     assert (REPO_ROOT / "lean" / "NR16SeparationCert.lean").exists()
     assert (REPO_ROOT / "lean" / "D7PlusSeparationCert.lean").exists()
     assert (REPO_ROOT / "lean" / "D7PlusSeparationCert_Neg.lean").exists()
+    assert (REPO_ROOT / "lean" / "Schur32CeilingCert.lean").exists()
+    assert (REPO_ROOT / "lean" / "Schur32CeilingCert_Neg.lean").exists()
+    assert (REPO_ROOT / "lean" / "SteinerDichotomyCert.lean").exists()
+    assert (REPO_ROOT / "lean" / "SteinerDichotomyCert_Neg.lean").exists()
     assert (REPO_ROOT / "multishell_deeb" / "lean" / "LatticeQuantizer" / "NR16VsBW16.lean").exists()
     assert (REPO_ROOT / "multishell_deeb" / "lean" / "LatticeQuantizer" / "D7PlusVsE7Dual.lean").exists()
     assert (REPO_ROOT / "multishell_deeb" / "lean" / "D7PlusVsE7DualAxioms.lean").exists()
@@ -247,6 +251,30 @@ def test_track1b_zoo_constructors_and_v12_precision_audits() -> None:
 
 def test_nr16_bw16_zero_mc_separation_proof() -> None:
     verify_nr16_bw16_proof(REPO_ROOT)
+
+
+def test_v13_metadata_doi_parity() -> None:
+    """Enforce version (1.3.0) and minted Zenodo DOI parity across README, CFF, CodeMeta, Palomar & paper."""
+    expected_doi = "10.5281/zenodo.25552938"
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    cff = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    codemeta = json.loads((REPO_ROOT / "codemeta.json").read_text(encoding="utf-8"))
+    fyaml = (REPO_ROOT / "formalization.yaml").read_text(encoding="utf-8")
+    paper_readme = (REPO_ROOT / "paper" / "README.md").read_text(encoding="utf-8")
+    comp = json.loads((REPO_ROOT / "comparator.json").read_text(encoding="utf-8"))
+
+    assert expected_doi in readme and "version      = {1.3.0}" in readme
+    assert f'doi: "{expected_doi}"' in cff and 'version: "1.3.0"' in cff
+    assert codemeta["version"] == "1.3.0" and codemeta["identifier"] == f"https://doi.org/{expected_doi}"
+    assert f"https://doi.org/{expected_doi}" in fyaml
+    assert "v1.3.0" in paper_readme and expected_doi in paper_readme
+    assert set(comp["standalone_pure_init_certs"]) >= {
+        "lean/LatticeQuantizerCRN.lean",
+        "lean/NR16SeparationCert.lean",
+        "lean/D7PlusSeparationCert.lean",
+        "lean/Schur32CeilingCert.lean",
+        "lean/SteinerDichotomyCert.lean",
+    }
 
 
 def _parse_lean_int_matrix(src: str, def_name: str, style: str) -> list[list[int]]:

@@ -30,7 +30,7 @@ This repository advances high-dimensional Euclidean vector quantization across t
 | **7D Separation $`G(D_7^+) < G(E_7^{\ast})`$** | `ZERO-MC PROOF` | 100% Pure Lean 4.36.0 + Mathlib (`0` Arb/C++) | $`G(D_7^+) = 178{,}751/2{,}457{,}600 < 72{,}747{,}945{,}969/10^{12} < G(E_7^{\ast})`$ (`19` Mathlib + `22` Init thms) |
 | **16D Separation $`G(\mathrm{NR}_{16}) < G(BW_{16})`$** | `ZERO-MC PROOF` | 400-bit Arb + `__int128` (`17.18B` boxes) + Lean 4 | $`G(\mathrm{NR}_{16}) \le 0.068106535 < 0.068124209 \le G(BW_{16})`$; exact $`\Theta(\mathrm{NR}_{16}) = 2\pi^8/315`$ (`37.57%` thinner) |
 | **Track 1A Multi-Shell Deeb** | `ZERO-MC PROOF` | Lean 4.36.0 (`18,303` jobs) + 400/160-bit Arb | Strict local min: $`\Lambda_{22}`$ (`>=+3.14%`), $`\Lambda_{23}^{\ast}`$ (`>=+1.54%`), $`\Lambda_{22}^{\ast}`$ (`>=+0.73%`) |
-| **CRN / Babai-CV Identities** | `ZERO-MC PROOF` | Pure `Init`-only Lean 4.36.0 (`0` axioms) | `11` estimator & $`\mathfrak{sl}(n)`$ descent theorems + failing negative gate |
+| **CRN, Steiner & 32D/64D Schur Certs** | `ZERO-MC PROOF` | Pure `Init`-only Lean 4.36.0 (`<= {propext}`) | `5` standalone certs (`CRN`, `NR16`, `D7+`, `196,560`-vec Steiner `n=16..23`, 32D Schur `d_H=12` ceiling + `BW_32` kissing `146,880` + 64D closure) + `5` failing `_Neg` gates |
 | **Single-Lattice Frontier (`n = 17..23`)** | `FP64 MONTE CARLO` | Exact CVP + zero-tree-search RB (`10.87B` 19D) | 7 dims (`6.44B` $`n=17`$, `4.29B` $`n=18`$, `10.87B` $`n=19`$ = `0.067588466 ± 6.84e-8`); `11.6%`–`87.1%` CS85 gap closed |
 | **Track 1B Periodic (`n = 7, 9..20`)** | `FP64 MONTE CARLO` | $`K`$-coset CVP + `67.1M` `NR17` FWHT showdown | Beats single-lattice SOTA in `10` dims `n = 7, 9..17` (`NR16` `-144.7σ`, `NR17_3L` `0.0680906`); `18D–20D` SOTA holds |
 | **32D/64D Construction-C (`n = 32, 64`)** | `FP64 MONTE CARLO` | Exact warp-shuffle `RM(3,5)`/`RM(4,6)` DP (`<=7.1e-15`) | 32D: `BW32_idx2_d12` (`0.0655205`, `+25.8σ` < $`BW_{32}`$), non-lattice `BCH32_K32` (`0.0653361`, `+82.9σ` < Torquato UB) & `NR32_C_K8` (`0.0653426`); 64D: `L64_Tr3_Tr5_K1024` (`0.0627132`) |
@@ -52,10 +52,12 @@ python3 verify_quantizers.py --samples 32 --periodic-samples 4 --check-sha256
 # 2. Full lint + pytest suite (incl. Lean lexical hygiene across lean/ and multishell_deeb/lean/)
 uv sync --dev && uv run pytest tests/ -v
 
-# 3. Pure Init-only Lean 4.36.0 positive + failing negative certificates (zero Mathlib)
-lean lean/LatticeQuantizerCRN.lean && ! lean lean/LatticeQuantizerCRN_Neg.lean
-lean lean/NR16SeparationCert.lean && ! lean lean/NR16SeparationCert_Neg.lean
-lean lean/D7PlusSeparationCert.lean && ! lean lean/D7PlusSeparationCert_Neg.lean
+# 3. Pure Init-only Lean 4.36.0 positive + failing negative certificates (zero Mathlib, zero Classical.choice)
+lean -DwarningAsError=true -Dwarn.sorry=true lean/LatticeQuantizerCRN.lean && ! lean lean/LatticeQuantizerCRN_Neg.lean
+lean -DwarningAsError=true -Dwarn.sorry=true lean/NR16SeparationCert.lean && ! lean lean/NR16SeparationCert_Neg.lean
+lean -DwarningAsError=true -Dwarn.sorry=true lean/D7PlusSeparationCert.lean && ! lean lean/D7PlusSeparationCert_Neg.lean
+lean -DwarningAsError=true -Dwarn.sorry=true lean/Schur32CeilingCert.lean && ! lean lean/Schur32CeilingCert_Neg.lean
+lean -DwarningAsError=true -Dwarn.sorry=true lean/SteinerDichotomyCert.lean && ! lean lean/SteinerDichotomyCert_Neg.lean
 ```
 
 ## Deep-Dive Documentation
@@ -68,21 +70,21 @@ lean lean/D7PlusSeparationCert.lean && ! lean lean/D7PlusSeparationCert_Neg.lean
 ## Citation
 
 **Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · `jdendres93@gmail.com`)<br>
-**DOIs:** `v1.2.1` [`10.5281/zenodo.25100226`](https://doi.org/10.5281/zenodo.25100226) · Concept [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975) *(prior: `v1.2.0` [`25079969`](https://doi.org/10.5281/zenodo.25079969), `v1.1.0` [`25057862`](https://doi.org/10.5281/zenodo.25057862), `v1.0.1` [`25025976`](https://doi.org/10.5281/zenodo.25025976))* · Metadata: [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
+**DOIs:** `v1.3.0` [`10.5281/zenodo.25552938`](https://doi.org/10.5281/zenodo.25552938) · Concept [`10.5281/zenodo.25025975`](https://doi.org/10.5281/zenodo.25025975) *(prior: `v1.2.1` [`25100226`](https://doi.org/10.5281/zenodo.25100226), `v1.2.0` [`25079969`](https://doi.org/10.5281/zenodo.25079969), `v1.1.0` [`25057862`](https://doi.org/10.5281/zenodo.25057862), `v1.0.1` [`25025976`](https://doi.org/10.5281/zenodo.25025976))* · Metadata: [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
 
 <details>
-<summary><strong>BibTeX (v1.2.1)</strong></summary>
+<summary><strong>BibTeX (v1.3.0)</strong></summary>
 
 ```bibtex
 @dataset{endres2026latticequantizers,
   author       = {Jordan D. Endres},
-  title        = {High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section Anisotropy (n = 17..23), Formal Multi-Shell Deeb Proofs, and Zero-MC Proofs G(NR_16) < G(BW_16) and G(D_7^+) < G(E_7^*)},
+  title        = {High-Dimensional Lattice and Periodic Vector Quantizers: Leech-Section Anisotropy (n = 17..23), Formal Multi-Shell Deeb Proofs, Zero-MC Proofs G(NR_16) < G(BW_16) and G(D_7^+) < G(E_7^*), and 32D/64D Construction-C Records},
   year         = {2026},
   month        = dec,
-  version      = {1.2.1},
+  version      = {1.3.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25100226},
-  url          = {https://doi.org/10.5281/zenodo.25100226}
+  doi          = {10.5281/zenodo.25552938},
+  url          = {https://doi.org/10.5281/zenodo.25552938}
 }
 ```
 

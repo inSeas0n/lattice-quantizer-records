@@ -48,7 +48,9 @@
   "standalone_pure_init_certs": [
     "lean/LatticeQuantizerCRN.lean",
     "lean/NR16SeparationCert.lean",
-    "lean/D7PlusSeparationCert.lean"
+    "lean/D7PlusSeparationCert.lean",
+    "lean/Schur32CeilingCert.lean",
+    "lean/SteinerDichotomyCert.lean"
   ],
   "paranoid_kernel_receipt": {
     "lean_check_level": "KERNEL_PARANOID",
@@ -63,7 +65,7 @@
       "lean4lean:incompatible_olean_header_v4.37.0",
       "ndjson-replay:mathlib_closure_skipped"
     ],
-    "note": "Mathlib4 transitive closure exceeds 300 MB per theorem so NDJSON replay is skipped on multishell_deeb/lean (checked via lean-kernel-challenge); all 3 standalone Pure-Init certificates in lean/ replay cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "note": "Mathlib4 transitive closure exceeds 300 MB per theorem so NDJSON replay is skipped on multishell_deeb/lean (checked via lean-kernel-challenge); all 5 standalone Pure-Init certificates in lean/ replay cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
     "verify_command": "agy-verify publish-audit --repo lattice-quantizer-records --paranoid --palomar-ready --pretty"
   }
 }

@@ -24,3 +24,24 @@ jobs:
         run: python verify_quantizers.py --samples 32 --periodic-samples 4 --check-sha256
       - name: Run pytest suite
         run: pytest tests/ -q
+
+  lean-pure-init:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and pinned Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify all 5 standalone Pure-Init Lean 4.36.0 certificates and 5 failing negative controls
+        run: |
+          lean --version
+          for mod in LatticeQuantizerCRN NR16SeparationCert D7PlusSeparationCert Schur32CeilingCert SteinerDichotomyCert; do
+            echo "=== Positive: lean/${mod}.lean ==="
+            lean -DwarningAsError=true -Dwarn.sorry=true "lean/${mod}.lean"
+            echo "=== Negative (must fail): lean/${mod}_Neg.lean ==="
+            if lean -DwarningAsError=true -Dwarn.sorry=true "lean/${mod}_Neg.lean"; then
+              echo "ERROR: negative control lean/${mod}_Neg.lean unexpectedly succeeded!"
+              exit 1
+            fi
+          done
